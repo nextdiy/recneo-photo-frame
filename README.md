@@ -2,7 +2,7 @@
 
 ### Add white borders, camera EXIF frames, and 35mm film borders to photos in your browser.
 
-MIT License · [English](https://recneo.com/) · [日本語](https://recneo.com/ja/) · [한국어](https://recneo.com/ko/)
+MIT License · README: English · [日本語](./README.ja.md) · [한국어](./README.ko.md)
 
 ![Recneo photo frame studio](./assets/preview.jpg)
 
