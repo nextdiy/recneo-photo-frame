@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무료 온라인 포토 프레임 · EXIF 프레임 · 흰 테두리 | Recneo</title>
+  <meta name="description" content="미니멀 화이트, 카메라 EXIF 프레임, 35mm 필름, 시네마틱, 에디토리얼 등 7가지 사진 프레임을 무료로 만드는 무설치 웹 스튜디오. 서버 업로드 없음, 원본 해상도 저장." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/ko/photo-frame" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/photo-frame" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/photo-frame" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/photo-frame" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/photo-frame" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="무료 온라인 포토 프레임 · EXIF 프레임 · 흰 테두리 | Recneo" />
+  <meta property="og:description" content="미니멀 화이트, 카메라 EXIF 프레임, 35mm 필름, 시네마틱, 에디토리얼 등 7가지 사진 프레임을 무료로 만드는 무설치 웹 스튜디오. 서버 업로드 없음, 원본 해상도 저장." />
+  <meta property="og:url" content="https://recneo.com/ko/photo-frame" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="무료 온라인 포토 프레임 · EXIF 프레임 · 흰 테두리 | Recneo" />
+  <meta name="twitter:description" content="미니멀 화이트, 카메라 EXIF 프레임, 35mm 필름, 시네마틱, 에디토리얼 등 7가지 사진 프레임을 무료로 만드는 무설치 웹 스튜디오. 서버 업로드 없음, 원본 해상도 저장." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Recneo 무료 포토 프레임 스튜디오",
+    "url": "https://recneo.com/ko/photo-frame",
+    "inLanguage": "ko",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+    "browserRequirements": "HTML5 Canvas 지원 최신 웹 브라우저",
+    "description": "미니멀 화이트, 카메라 EXIF 프레임, 2.39:1 시네마틱, 35mm 필름, 에디토리얼, 유리 블러, 갤러리 프린트 7종 템플릿을 제공하는 100% 브라우저 로컬 사진 프레임 도구.",
+    "featureList": [
+      "7가지 전문 사진 프레임 템플릿 (미니멀 화이트, EXIF, 시네마틱, 35mm 필름, 에디토리얼, 유리 블러, 갤러리)",
+      "카메라 모델, 초점거리, 조리개, 셔터스피드, ISO 로컬 EXIF 자동 추출",
+      "원본, 1:1, 4:5, 3:2, 16:9 자르기 없는 여백 비율 지원",
+      "균일 여백 및 4면 개별 두께 조절, 사용자 지정 색상 지원",
+      "원본 해상도 무손실 PNG 및 품질 조절 JPEG 로컬 저장"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "어떤 사진 프레임 템플릿을 무료로 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "미니멀 화이트, 클래식 EXIF 프레임, 2.39:1 시네마틱, 35mm 필름, 에디토리얼, 유리 블러(Frosted Glass), 갤러리 프린트 7종을 모두 무료로 사용할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "카메라 EXIF 정보가 자동으로 표시되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. JPEG, PNG, WebP, HEIC 사진을 불러오면 카메라 모델, 초점거리, 조리개, 셔터스피드, ISO를 브라우저에서 자동 추출해 EXIF 프레임과 유리 블러 템플릿에 표시합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "PC와 모바일(아이폰·안드로이드) 모두 지원하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 앱 설치나 회원가입 없이 Safari, Chrome, Edge, Firefox 등 모든 최신 브라우저에서 바로 사용할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "워터마크가 붙거나 해상도가 낮아지나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 워터마크가 전혀 없으며 무손실 PNG 또는 60~100% 품질 조절 JPEG로 원본 해상도 그대로 저장됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "사진이 외부 서버로 업로드되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 모든 이미지 처리는 100% 브라우저 내부에서 로컬로 실행됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "사진의 EXIF 정보나 GPS 위치정보를 제거하거나 수정할 수도 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 상단 메뉴의 EXIF 제거 페이지에서 여러 장의 메타데이터를 일괄 무손실 삭제하거나, EXIF 확인·편집 페이지에서 모든 태그를 조회하고 수정할 수 있습니다."
+        }
+      }
+    ]
+  }
+]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Performance & Typography -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" fetchpriority="high" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: #D6D4CE; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 10px; width: 10px; background: #0E0E0E; border-radius: 0px; margin-top: -4.5px; transition: transform 0.15s ease; }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+    input[type="range"]::-moz-range-track { height: 1px; background: #D6D4CE; }
+    input[type="range"]::-moz-range-thumb { height: 10px; width: 10px; background: #0E0E0E; border: none; border-radius: 0px; transition: transform 0.15s ease; }
+    summary::-webkit-details-marker { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <a href="/ko/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+
+      <nav class="hidden sm:flex items-center gap-7 lg:gap-10 text-[13px] font-normal text-muted">
+        <a href="/ko/photo-frame" class="text-ink font-medium whitespace-nowrap">포토 프레임</a>
+        <a href="/ko/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">EXIF 제거</a>
+        <a href="/ko/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF 확인·편집</a>
+      </nav>
+
+      <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="메뉴">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/ko/" class="py-2 text-left text-muted hover:text-ink">홈</a>
+        <a href="/ko/photo-frame" class="py-2 text-left text-ink font-normal">포토 프레임</a>
+        <a href="/ko/remove-exif" class="py-2 text-left text-muted hover:text-ink">EXIF 제거</a>
+        <a href="/ko/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF 확인·편집</a>
+        <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-4 text-[13px] font-mono text-muted">
+          <a href="/photo-frame" hreflang="en" class="hover:text-ink">EN</a>
+          <a href="/ja/photo-frame" hreflang="ja" class="hover:text-ink">日本語</a>
+          <span class="text-ink">한국어</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-5 pb-10 lg:pt-6 lg:pb-12">
+      <div class="mb-4 pb-3 border-b border-hairline/70 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h1 class="text-[20px] sm:text-[24px] font-light tracking-tight text-ink">무료 포토 프레임 · 사진 테두리 스튜디오</h1>
+          <p class="text-[13px] font-light text-muted mt-0.5">흰 테두리, 카메라 EXIF 프레임, 35mm 필름, 에디토리얼 등 7가지 템플릿을 브라우저에서 원본 해상도로 내보내세요.</p>
+        </div>
+        <p class="text-[11px] font-mono text-muted">7가지 템플릿 · 무설치 · 서버 업로드 없음</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-8 flex flex-col">
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-1 p-1 bg-stoneBg border border-hairline/80 overflow-x-auto no-scrollbar max-w-full" role="tablist" aria-label="프레임 템플릿">
+              <button onclick="setWbTemplate('minimal')" data-tpl="minimal" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] bg-white text-ink font-medium shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all">미니멀 화이트</button>
+              <button onclick="setWbTemplate('exif')" data-tpl="exif" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">EXIF 프레임</button>
+              <button onclick="setWbTemplate('cinematic')" data-tpl="cinematic" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">시네마틱</button>
+              <button onclick="setWbTemplate('film')" data-tpl="film" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">35mm 필름</button>
+              <button onclick="setWbTemplate('editorial')" data-tpl="editorial" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">에디토리얼</button>
+              <button onclick="setWbTemplate('glass')" data-tpl="glass" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">유리 블러</button>
+              <button onclick="setWbTemplate('gallery')" data-tpl="gallery" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">갤러리 프린트</button>
+            </div>
+          </div>
+
+          <div
+            id="wb-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-[#F4F3EF] min-h-[440px] lg:min-h-[620px] p-8 sm:p-14 flex items-center justify-center relative overflow-hidden transition-colors"
+          >
+            <img id="wb-glass-bg" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" crossorigin="anonymous" alt="" aria-hidden="true" class="hidden absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60 transition-opacity duration-500" />
+            <div id="wb-frame" class="relative z-10 shadow-[0_24px_60px_rgba(0,0,0,0.09)] transition-all duration-300 flex flex-col justify-center overflow-hidden max-w-full" style="padding: 36px; background-color: #FFFFFF;">
+              <div id="wb-top-bar" class="hidden items-center justify-between text-[9px] font-mono mb-3"></div>
+              <div class="overflow-hidden flex-1 min-h-0 flex items-center justify-center">
+                <img id="wb-img" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" crossorigin="anonymous" alt="Recneo 포토 프레임 미리보기" class="max-h-[430px] w-auto max-w-full object-contain block" />
+              </div>
+              <div id="wb-bottom-bar" class="hidden pt-3.5"></div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <label for="wb-file" class="inline-flex items-center gap-2 px-4 py-2 bg-stoneBg hover:bg-[#ECEAE4] border border-hairline text-[12px] text-ink cursor-pointer transition-colors">
+              <input id="wb-file" type="file" accept="image/*" onchange="handleFileSelect(event)" class="hidden" />
+              <svg class="w-3.5 h-3.5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
+              </svg>
+              <span>사진 선택</span>
+              <span class="text-muted font-light hidden sm:inline">· 드래그 앤 드롭으로 EXIF 자동 인식</span>
+            </label>
+
+            <div class="flex items-center gap-3">
+              <span class="text-[11px] font-mono text-muted">샘플</span>
+              <button onclick="setWbSample(0)" class="wb-s w-9 h-9 overflow-hidden border border-ink transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="건축 샘플"/></button>
+              <button onclick="setWbSample(1)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="풍경 샘플"/></button>
+              <button onclick="setWbSample(2)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="스트리트 샘플"/></button>
+              <button onclick="setWbSample(3)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="인물 샘플"/></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 30%: Inspector -->
+        <aside class="lg:col-span-4 lg:pl-4 space-y-7">
+          <div class="hidden lg:flex items-center justify-between h-[38px] -mb-3 text-[11px] font-mono text-muted">
+            <span class="uppercase tracking-widest">프레임 설정</span>
+          </div>
+
+
+          <!-- Aspect Ratio -->
+          <div class="pb-6 border-b border-hairline space-y-3">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">화면 비율 (자르기 없는 여백)</div>
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[12px] font-mono">
+              <button onclick="setWbRatio('original')" data-r="original" class="wb-r pb-1 text-ink border-b border-ink transition-all">원본</button>
+              <button onclick="setWbRatio('1:1')" data-r="1:1" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">1:1</button>
+              <button onclick="setWbRatio('4:5')" data-r="4:5" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">4:5</button>
+              <button onclick="setWbRatio('3:2')" data-r="3:2" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">3:2</button>
+              <button onclick="setWbRatio('16:9')" data-r="16:9" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">16:9</button>
+            </div>
+          </div>
+
+          <!-- Border Color -->
+          <div class="pb-6 border-b border-hairline space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">테두리 색상</span>
+              <div class="flex items-center gap-2">
+                <label class="relative w-4 h-4 border border-neutral-300 cursor-pointer shrink-0 overflow-hidden hover:scale-105 transition-transform" title="사용자 지정 색상">
+                  <span id="wb-color-swatch" class="block w-full h-full" style="background-color: #FFFFFF;"></span>
+                  <input id="wb-color-picker" type="color" value="#FFFFFF" oninput="setWbColor(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" aria-label="테두리 색상 선택" />
+                </label>
+                <input id="wb-hex" type="text" maxlength="7" value="#FFFFFF" onchange="setWbColor(this.value)" class="w-[54px] text-right font-mono text-[11px] text-ink border-b border-hairline focus:outline-none uppercase" />
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="setWbColor('#FFFFFF')" title="순백색" class="w-6 h-6 bg-[#FFFFFF] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#F6F4EE')" title="웜 페이퍼" class="w-6 h-6 bg-[#F6F4EE] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#E8E5DD')" title="스톤" class="w-6 h-6 bg-[#E8E5DD] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#1D1D1F')" title="차콜" class="w-6 h-6 bg-[#1D1D1F] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#0B0B0C')" title="옵시디언" class="w-6 h-6 bg-[#0B0B0C] border border-neutral-300 hover:scale-105 transition-transform"></button>
+            </div>
+          </div>
+
+          <!-- Border Width -->
+          <div class="pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">테두리 두께</span>
+              <label class="text-[11px] text-muted flex items-center gap-1.5 cursor-pointer">
+                <input id="wb-ind-toggle" type="checkbox" onchange="toggleWbIndependent(this.checked)" class="accent-ink" />
+                <span>4면 개별 조절</span>
+              </label>
+            </div>
+            <div id="wb-uni" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>균일 여백</span><span id="wb-uni-val">10%</span>
+              </div>
+              <input id="wb-uni-range" type="range" min="0" max="25" value="10" oninput="setWbUniform(this.value)" class="w-full" />
+            </div>
+            <div id="wb-ind" class="hidden grid grid-cols-2 gap-4 text-[11px] font-mono text-muted">
+              <div><div class="flex justify-between mb-1"><span>위</span><span id="v-t">36</span></div><input id="r-t" type="range" min="0" max="90" value="36" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>오른쪽</span><span id="v-r">36</span></div><input id="r-r" type="range" min="0" max="90" value="36" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>아래</span><span id="v-b">36</span></div><input id="r-b" type="range" min="0" max="110" value="36" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>왼쪽</span><span id="v-l">36</span></div><input id="r-l" type="range" min="0" max="90" value="36" oninput="setWbInd()" class="w-full"/></div>
+            </div>
+          </div>
+
+          <div id="wb-meta-section" class="hidden pb-6 border-b border-hairline space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="wb-meta-heading" class="text-[11px] font-mono uppercase tracking-widest text-muted">카메라 EXIF 정보</span>
+              <div class="flex items-center gap-2.5">
+                <span id="wb-exif-badge" class="text-[10px] font-mono text-muted">샘플 EXIF</span>
+                <button id="wb-exif-reset" type="button" onclick="resetTemplateMeta()" class="hidden text-[10px] font-mono text-ink underline underline-offset-2 hover:opacity-65 transition-opacity">초기화</button>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div id="wb-meta-row-1" class="space-y-1">
+                <label for="wb-meta-left" id="wb-meta-left-label" class="block text-[10px] font-mono text-muted">카메라 모델</label>
+                <input id="wb-meta-left" type="text" maxlength="64" oninput="setMetaField('left', this.value)" placeholder="예: LEICA Q3" class="w-full py-1 bg-transparent text-[12px] font-mono text-ink border-b border-hairline focus:border-ink focus:outline-none transition-colors" />
+              </div>
+              <div id="wb-meta-row-2" class="space-y-1">
+                <label for="wb-meta-right" id="wb-meta-right-label" class="block text-[10px] font-mono text-muted">촬영 설정</label>
+                <input id="wb-meta-right" type="text" maxlength="80" oninput="setMetaField('right', this.value)" placeholder="예: 28mm · f/2.8 · 1/500s · ISO 100" class="w-full py-1 bg-transparent text-[12px] font-mono text-ink border-b border-hairline focus:border-ink focus:outline-none transition-colors" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Settings -->
+          <div class="pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">저장 설정</span>
+              <div class="flex items-center gap-4 text-[12px] font-mono">
+                <button onclick="setExportFormat('jpeg')" data-fmt="jpeg" class="wb-fmt pb-0.5 text-ink border-b border-ink transition-all">JPEG</button>
+                <button onclick="setExportFormat('png')" data-fmt="png" class="wb-fmt pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all">PNG</button>
+              </div>
+            </div>
+            <div id="wb-quality-wrap" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>품질</span><span id="wb-quality-val" class="text-ink">95%</span>
+              </div>
+              <input id="wb-quality-range" type="range" min="60" max="100" step="1" value="95" oninput="setExportQuality(this.value)" class="w-full" />
+            </div>
+            <div id="wb-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">
+              <span>압축</span><span class="text-ink">무손실 (Lossless)</span>
+            </div>
+            <div class="space-y-1.5 pt-1 text-[11px] font-mono text-muted">
+              <div class="flex justify-between"><span>원본</span><span id="wb-img-meta">—</span></div>
+              <div class="flex justify-between"><span>출력 크기</span><span id="wb-out-size" class="text-ink">—</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button id="wb-export-btn" onclick="exportFramedImage()" class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors">이미지 저장</button>
+            <p class="text-center font-mono text-[10px] text-muted">브라우저 로컬 처리 · 서버 업로드 없음</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Below the Fold: Guide & FAQ -->
+    <section class="border-t border-hairline mt-16 py-20 lg:py-28">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">Recneo 포토 프레임 사용 방법</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink leading-relaxed">
+              <li>01 — 기기에서 사진을 선택하거나 캔버스에 끌어다 놓습니다.</li>
+              <li>02 — 미니멀 화이트, EXIF 프레임, 35mm 필름 등 7가지 스타일 중 원하는 템플릿을 고릅니다.</li>
+              <li>03 — 비율과 여백 두께, 색상을 조절하고 원본 해상도 PNG 또는 JPEG로 저장합니다.</li>
+            </ol>
+            <p class="text-[13px] font-light text-muted leading-relaxed pt-2">
+              전용 도구 페이지도 바로 이용하세요: <a href="/ko/white-border" class="text-ink underline underline-offset-2">인스타 흰 테두리</a> · <a href="/ko/exif-frame" class="text-ink underline underline-offset-2">EXIF 프레임</a> · <a href="/ko/film-frame" class="text-ink underline underline-offset-2">35mm 필름</a> · <a href="/ko/remove-exif" class="text-ink underline underline-offset-2">EXIF 제거</a>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>어떤 사진 프레임 템플릿을 무료로 쓸 수 있나요?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">미니멀 화이트, 클래식 EXIF 프레임, 2.39:1 시네마틱, 35mm 필름, 에디토리얼, 유리 블러(Frosted Glass), 갤러리 프린트 7종을 모두 무료로 사용할 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>카메라 EXIF 정보가 자동으로 표시되나요?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. JPEG, PNG, WebP, HEIC 사진을 불러오면 카메라 모델, 초점거리, 조리개, 셔터스피드, ISO를 브라우저에서 자동 추출해 EXIF 프레임과 유리 블러 템플릿에 표시합니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>PC와 모바일(아이폰·안드로이드) 모두 지원하나요?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 앱 설치나 회원가입 없이 Safari, Chrome, Edge, Firefox 등 모든 최신 브라우저에서 바로 사용할 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>워터마크가 붙거나 해상도가 낮아지나요?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">아니요. 워터마크가 전혀 없으며 무손실 PNG 또는 60~100% 품질 조절 JPEG로 원본 해상도 그대로 저장됩니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>사진이 외부 서버로 업로드되나요?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">아니요. 모든 이미지 처리는 100% 브라우저 내부에서 로컬로 실행됩니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>사진의 EXIF 정보나 GPS 위치정보를 제거하거나 수정할 수도 있나요?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 상단 메뉴의 EXIF 제거 페이지에서 여러 장의 메타데이터를 일괄 무손실 삭제하거나, EXIF 확인·편집 페이지에서 모든 태그를 조회하고 수정할 수 있습니다.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/ko/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">모든 프레임을 나만의 시선으로. 서버 업로드 없는 무료 브라우저 사진 도구.</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">포토 프레임</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ko/photo-frame" class="block text-left text-ink font-normal">모든 프레임</a></li>
+            <li><a href="/ko/white-border" class="block text-left hover:text-ink transition-colors">인스타 흰 테두리</a></li>
+            <li><a href="/ko/exif-frame" class="block text-left hover:text-ink transition-colors">EXIF 프레임</a></li>
+            <li><a href="/ko/film-frame" class="block text-left hover:text-ink transition-colors">35mm 필름 프레임</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF 도구</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ko/remove-exif" class="block text-left hover:text-ink transition-colors">EXIF 제거</a></li>
+            <li><a href="/ko/remove-gps" class="block text-left hover:text-ink transition-colors">위치정보·GPS 삭제</a></li>
+            <li><a href="/ko/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF 확인·편집</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-3.5 font-mono text-[11px]">
+          <span>100% 로컬 처리 · 업로드 없음</span>
+          <span class="text-hairline">|</span>
+          <a href="/photo-frame" hreflang="en" class="hover:text-ink transition-colors">EN</a>
+          <a href="/ja/photo-frame" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <span class="text-ink">한국어</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script>window.RECNEO_STUDIO_CONFIG = {"lang":"ko","defaultTemplate":"minimal"};</script>
+  <script src="/frame-studio.js"></script>
+</body>
+</html>

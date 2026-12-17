@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remove EXIF Data &amp; Clear Photo Metadata Online — Recneo</title>
+  <meta name="description" content="Free online EXIF remover to remove EXIF data, clear GPS location, and strip camera metadata from JPEG, PNG, and WebP photos. Batch local browser—no upload." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/remove-exif" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/remove-exif" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/remove-exif" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/remove-exif" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/remove-exif" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="Remove EXIF Data &amp; Clear Photo Metadata Online — Recneo" />
+  <meta property="og:description" content="Strip EXIF data, GPS coordinates, XMP, and IPTC metadata from single or multiple photos locally in your browser. Free, private, lossless." />
+  <meta property="og:url" content="https://recneo.com/remove-exif" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Remove EXIF Data &amp; Clear Photo Metadata Online — Recneo" />
+  <meta name="twitter:description" content="Batch clear EXIF data and GPS location from photos locally in your browser without uploading or losing image quality." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Recneo Remove EXIF — Clear Photo Metadata Online",
+        "url": "https://recneo.com/remove-exif",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+        "browserRequirements": "Requires a modern web browser with File API support.",
+        "description": "Free client-side photo metadata remover that losslessly clears EXIF, GPS location, XMP, IPTC, and comment metadata from single or multiple JPEG, PNG, and WebP images directly in the browser without uploading files.",
+        "featureList": [
+          "Instant EXIF, GPS location, XMP, and IPTC detection",
+          "Lossless binary metadata stripping for JPEG, PNG, and WebP",
+          "Preserves original image pixels and ICC color profiles",
+          "Batch remove EXIF from multiple photos at once with ZIP download",
+          "100% local browser processing with zero server upload or sign-up"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How to clear EXIF data from a photo online without uploading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop or select your photos in Recneo Remove EXIF, review the detected GPS and camera metadata, and click Remove & Download. Everything runs locally inside your browser using binary stripping—your images never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How to batch clear EXIF data from multiple photos at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select or drag multiple JPEG, PNG, or WebP photos into the dropzone together, then click Remove & Download ZIP. Recneo strips every file locally in milliseconds and bundles the cleaned photos into one ZIP archive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should I remove EXIF data before sharing photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Photos taken on phones and cameras often store exact GPS coordinates, capture timestamps, device models, and editing software. Clearing EXIF data protects your home or shooting location before posting to social media, marketplaces, forums, or client galleries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can social media or AI tools like ChatGPT see photo EXIF metadata?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While some social platforms strip metadata on upload, direct file shares, messaging apps, cloud links, and AI tools can still receive embedded EXIF and GPS tags. Clearing EXIF data locally beforehand ensures sensitive metadata is never sent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does clearing EXIF data reduce image quality or change colors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. For JPEG, PNG, and WebP photos, Recneo strips only the metadata segments (EXIF, GPS, XMP, IPTC, and text comments) while keeping the original pixel bitstream and ICC color profile (sRGB / Display P3) untouched."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How to clear EXIF data on iPhone and Android without an app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open this page in Safari on iPhone or Chrome on Android, pick one or more photos from your photo library, tap Remove & Download, and save the cleaned files directly to your device—no app install or account required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I only want to remove GPS location and keep camera settings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Recneo Remove Location & GPS to strip only GPS coordinates from single or batch photos while preserving camera, lens, aperture, shutter speed, and ISO—or click Edit on any row to adjust individual fields in Recneo EXIF Editor."
+            }
+          }
+        ]
+      }
+    ]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">
+        RECNEO
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-7 lg:gap-10 text-[13px] font-normal text-muted">
+        <a href="/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">Photo Frame</a>
+        <a href="/remove-exif" class="text-ink font-medium whitespace-nowrap">Remove EXIF</a>
+        <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
+      </nav>
+
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/" class="py-2 text-left text-muted hover:text-ink">Home</a>
+        <a href="/photo-frame" class="py-2 text-left text-muted hover:text-ink">Photo Frame</a>
+        <a href="/remove-exif" class="py-2 text-left text-ink font-normal">Remove EXIF</a>
+        <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 pb-14 lg:pt-8 lg:pb-20">
+      <!-- Single-line Architectural Heading -->
+      <div class="mb-6 pb-4 border-b border-hairline/80 flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h1 class="text-[22px] sm:text-[26px] font-light tracking-tight text-ink">Remove EXIF Data &amp; Photo Metadata</h1>
+          <p class="text-[13px] font-light text-muted mt-1">Losslessly strip GPS location, camera info, XMP, and IPTC tags from single or multiple photos directly in your browser.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-mono text-muted">
+          <span>Zero upload</span>
+          <span>·</span>
+          <span>Lossless JPEG / PNG / WebP</span>
+          <span>·</span>
+          <span>Batch ZIP</span>
+        </div>
+      </div>
+
+      <!-- Split Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left 8 cols: Dropzone + File Queue -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Dropzone (Expands when empty, collapses to a slim bar when photos are loaded) -->
+          <div
+            id="rm-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center"
+          >
+            <input id="rm-files" type="file" accept="image/*" multiple onchange="handleFiles(this.files)" class="hidden" />
+
+            <!-- Empty State -->
+            <div id="rm-drop-empty" class="max-w-md mx-auto space-y-4">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">100% LOCAL · NO SERVER UPLOAD</div>
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">Drop photos here to inspect &amp; remove EXIF data</p>
+              <p class="text-[13px] font-light text-muted">Select one or multiple JPEG, PNG, or WebP files. Original pixels and ICC color profiles stay untouched.</p>
+              <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <label for="rm-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <span>Select Photos</span>
+                </label>
+                <button type="button" onclick="loadDemoExifPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  Try Demo Photo with GPS
+                </button>
+              </div>
+            </div>
+
+            <!-- Compact Bar State (When queue has photos) -->
+            <div id="rm-drop-compact" class="hidden flex flex-wrap items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <label for="rm-files" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-hairline hover:border-ink text-[12px] text-ink cursor-pointer transition-colors shrink-0">
+                  <span>+ Add more photos</span>
+                </label>
+                <span class="text-[12px] font-light text-muted truncate">or drop files anywhere here</span>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-muted hidden sm:inline">100% Local · Lossless</span>
+            </div>
+          </div>
+
+          <!-- Queue Header & Batch Actions -->
+          <div id="rm-queue-bar" class="hidden flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-hairline">
+            <div class="flex flex-wrap items-center gap-3 text-[12px] font-mono">
+              <span id="rm-count" class="text-ink">0 photos</span>
+              <span id="rm-gps-alert" class="hidden text-amber-700">GPS detected</span>
+              <span id="rm-saved-bytes" class="hidden text-emerald-700"></span>
+            </div>
+            <div class="flex items-center gap-4">
+              <button type="button" onclick="clearQueue()" class="text-[12px] font-mono text-muted hover:text-ink transition-colors">
+                Reset
+              </button>
+              <button id="rm-primary-btn" type="button" onclick="handlePrimaryAction()" class="px-5 py-2.5 bg-ink text-white text-[12px] tracking-wide hover:bg-neutral-800 transition-colors">
+                Remove &amp; Download
+              </button>
+            </div>
+          </div>
+
+          <!-- File List -->
+          <div id="rm-list" class="divide-y divide-hairline border-b border-hairline hidden"></div>
+        </div>
+
+        <!-- Right 4 cols: Summary Inspector & Cross-Tool Funnel -->
+        <aside class="lg:col-span-4 lg:pl-4 space-y-6">
+          <div class="border border-hairline p-6 space-y-4">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">What gets removed</div>
+            <ul class="space-y-2.5 text-[13px] font-light text-ink">
+              <li class="flex items-baseline justify-between gap-3">
+                <span>GPS coordinates &amp; altitude</span>
+                <span class="font-mono text-[10px] text-muted">GPS IFD</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-3">
+                <span>Camera, lens &amp; serial info</span>
+                <span class="font-mono text-[10px] text-muted">EXIF</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-3">
+                <span>Capture timestamps &amp; software</span>
+                <span class="font-mono text-[10px] text-muted">IFD0 / Exif</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-3">
+                <span>Lightroom / Adobe tags &amp; comments</span>
+                <span class="font-mono text-[10px] text-muted">XMP / IPTC / COM</span>
+              </li>
+            </ul>
+            <div class="pt-3 border-t border-hairline text-[12px] font-light text-muted">
+              <strong class="font-normal text-ink">Preserved:</strong> Original pixel bitstream and embedded ICC color profiles (sRGB / Display P3).
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Below the Fold: How It Works & FAQ -->
+    <section class="border-t border-hairline py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">How it works</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink">
+              <li>01 — Drop one or multiple photos to scan hidden EXIF &amp; GPS tags locally.</li>
+              <li>02 — Click Remove &amp; Download to strip metadata segments without re-compressing pixels.</li>
+              <li>03 — Save individual clean photos or a single batch ZIP archive directly to your device.</li>
+            </ol>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How to clear EXIF data from a photo online without uploading?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Drop or select your photos in Recneo Remove EXIF, review the detected GPS and camera metadata, and click Remove &amp; Download. Everything runs locally inside your browser using binary stripping—your images never leave your device.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How to batch clear EXIF data from multiple photos at once?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Select or drag multiple JPEG, PNG, or WebP photos into the dropzone together, then click Remove &amp; Download ZIP. Recneo strips every file locally in milliseconds and bundles the cleaned photos into one ZIP archive.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Why should I remove EXIF data before sharing photos?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Photos taken on phones and cameras often store exact GPS coordinates, capture timestamps, device models, and editing software. Clearing EXIF data protects your home or shooting location before posting to social media, marketplaces, forums, or client galleries.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Can social media or AI tools like ChatGPT see photo EXIF metadata?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">While some social platforms strip metadata on upload, direct file shares, messaging apps, cloud links, and AI tools can still receive embedded EXIF and GPS tags. Clearing EXIF data locally beforehand ensures sensitive metadata is never sent.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Does clearing EXIF data reduce image quality or change colors?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">No. For JPEG, PNG, and WebP photos, Recneo strips only the metadata segments (EXIF, GPS, XMP, IPTC, and text comments) while keeping the original pixel bitstream and ICC color profile (sRGB / Display P3) untouched.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How to clear EXIF data on iPhone and Android without an app?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Open this page in Safari on iPhone or Chrome on Android, pick one or more photos from your photo library, tap Remove &amp; Download, and save the cleaned files directly to your device—no app install or account required.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>What if I only want to remove GPS location and keep camera settings?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Open <a href="/remove-gps" class="text-ink underline underline-offset-2">Recneo Remove Location &amp; GPS</a> to strip only GPS coordinates from single or batch photos while preserving camera, lens, aperture, shutter speed, and ISO—or click Edit on any row to adjust individual fields in <a href="/exif-editor" class="text-ink underline underline-offset-2">Recneo EXIF Editor</a>.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">Make every frame yours. Privacy-first local browser photography tools.</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Frame</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/photo-frame" class="hover:text-ink transition-colors">All Frames</a></li>
+            <li><a href="/white-border" class="hover:text-ink transition-colors">White Border</a></li>
+            <li><a href="/exif-frame" class="hover:text-ink transition-colors">Camera EXIF Frame</a></li>
+            <li><a href="/film-frame" class="hover:text-ink transition-colors">35mm Film Border</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF Tools</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/remove-exif" class="text-ink font-normal">Remove EXIF</a></li>
+            <li><a href="/remove-gps" class="hover:text-ink transition-colors">Remove GPS</a></li>
+            <li><a href="/exif-editor" class="hover:text-ink transition-colors">EXIF Editor</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100% Client-Side · Zero Upload</span>
+          <span class="text-hairline">|</span>
+          <span class="text-ink">EN</span>
+          <a href="/ja/remove-exif" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <a href="/ko/remove-exif" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script src="/exif-engine.js"></script>
+  <script>
+    const queue = [];
+    let nextId = 1;
+    let toastTimer;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatBytes(n) {
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('rm-dropzone').classList.add('border-ink', 'bg-[#EFECE6]');
+    }
+    function handleDragLeave(e) {
+      document.getElementById('rm-dropzone').classList.remove('border-ink', 'bg-[#EFECE6]');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('rm-dropzone').classList.remove('border-ink', 'bg-[#EFECE6]');
+      handleFiles(e.dataTransfer.files);
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+      if (!files.length) return;
+
+      for (const file of files) {
+        const buffer = await file.arrayBuffer();
+        const meta = window.RecneoExif.readImageMetadata(buffer);
+        const thumbUrl = URL.createObjectURL(file);
+        queue.push({
+          id: nextId++,
+          name: file.name,
+          size: buffer.byteLength,
+          buffer,
+          meta,
+          thumbUrl,
+          cleaned: null,
+          postMeta: null
+        });
+      }
+
+      document.getElementById('rm-files').value = '';
+      renderQueue();
+      showToast(`Scanned ${files.length} photo${files.length > 1 ? 's' : ''} locally.`);
+    }
+
+    async function loadDemoExifPhoto() {
+      // Generate a crisp local sample JPEG via Canvas and inject realistic EXIF + GPS for instant hands-on testing
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 640;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 960, 640);
+      grad.addColorStop(0, '#E7E2D8');
+      grad.addColorStop(0.55, '#C9C2B6');
+      grad.addColorStop(1, '#585550');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 960, 640);
+      ctx.fillStyle = '#0E0E0E';
+      ctx.font = '300 32px Inter, sans-serif';
+      ctx.fillText('RECNEO DEMO SAMPLE', 64, 540);
+      ctx.font = '400 18px monospace';
+      ctx.fillStyle = '#3F3D3A';
+      ctx.fillText('LEICA Q3 · 28mm · f/2.8 · 1/500s · ISO 100 · GPS 35.0116° N, 135.7681° E', 64, 580);
+
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.92));
+      const baseBuf = await blob.arrayBuffer();
+      const withExif = window.RecneoExif.writeImageExif(baseBuf, {
+        make: 'LEICA CAMERA AG',
+        model: 'LEICA Q3',
+        lensModel: 'SUMMILUX 1:1.7/28 ASPH.',
+        focalLength: 28,
+        focalLength35: 28,
+        fNumber: 2.8,
+        exposureTime: '1/500',
+        iso: 100,
+        dateTimeOriginal: '2026:12:15 06:40:00',
+        artist: 'Demo Photographer',
+        software: 'Recneo Demo',
+        gpsLat: 35.0116,
+        gpsLng: 135.7681
+      });
+
+      const demoFile = new File([withExif.bytes], 'kyoto-sample-with-gps.jpg', { type: 'image/jpeg' });
+      await handleFiles([demoFile]);
+    }
+
+    async function stripItem(item) {
+      if (item.cleaned) return;
+      let res = window.RecneoExif.stripImageMetadata(item.buffer);
+
+      // Fallback for non-JPEG/PNG/WebP formats: clean Canvas re-encode to PNG
+      if (!res) {
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = item.thumbUrl;
+        });
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        const cleanBlob = await new Promise(r => c.toBlob(r, 'image/png'));
+        const cleanBuf = await cleanBlob.arrayBuffer();
+        res = {
+          bytes: new Uint8Array(cleanBuf),
+          mime: 'image/png',
+          ext: 'png',
+          lossless: false,
+          removedBytes: Math.max(0, item.size - cleanBuf.byteLength),
+          removedSegments: 1
+        };
+      }
+
+      const base = item.name.replace(/\.[^.]+$/, '') || 'photo';
+      item.cleaned = {
+        ...res,
+        downloadName: `${base}-clean.${res.ext}`
+      };
+      item.postMeta = window.RecneoExif.readImageMetadata(res.bytes.buffer.slice(res.bytes.byteOffset, res.bytes.byteOffset + res.bytes.byteLength));
+    }
+
+    async function stripSingle(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item) return;
+      await stripItem(item);
+      renderQueue();
+      downloadSingle(id);
+    }
+
+    async function handlePrimaryAction() {
+      if (!queue.length) return;
+      const hadUncleaned = queue.some(x => !x.cleaned);
+      if (hadUncleaned) {
+        for (const item of queue) {
+          await stripItem(item);
+        }
+        renderQueue();
+      }
+      downloadAllCleaned();
+    }
+
+    function downloadSingle(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item || !item.cleaned) return;
+      const blob = new Blob([item.cleaned.bytes], { type: item.cleaned.mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = item.cleaned.downloadName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function downloadAllCleaned() {
+      const cleanedItems = queue.filter(x => x.cleaned);
+      if (!cleanedItems.length) return;
+      if (cleanedItems.length === 1) {
+        downloadSingle(cleanedItems[0].id);
+        return;
+      }
+      // Deduplicate ZIP entry names if needed
+      const used = new Map();
+      const zipEntries = cleanedItems.map(item => {
+        let name = item.cleaned.downloadName;
+        if (used.has(name)) {
+          const n = used.get(name) + 1;
+          used.set(name, n);
+          name = name.replace(/(\.[^.]+)$/, `-${n}$1`);
+        } else {
+          used.set(name, 1);
+        }
+        return { name, bytes: item.cleaned.bytes };
+      });
+
+      const zipBlob = window.RecneoExif.createZipBlob(zipEntries);
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `recneo-cleaned-photos-${cleanedItems.length}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`Downloaded ${cleanedItems.length} cleaned photos as ZIP.`);
+    }
+
+    async function openInEditor(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item) return;
+      // Open tab synchronously within user gesture to prevent popup blockers
+      const tab = window.open('about:blank', '_blank');
+      const mimeMap = { JPEG: 'image/jpeg', PNG: 'image/png', WEBP: 'image/webp' };
+      const mime = mimeMap[item.meta.format] || 'image/jpeg';
+
+      let targetUrl = '/exif-editor';
+      try {
+        const handoffId = await window.RecneoExif.saveHandoffPhoto(item.name, mime, item.buffer);
+        targetUrl = `/exif-editor?handoff=${encodeURIComponent(handoffId)}`;
+      } catch (_) {
+        // Fallback: still open editor cleanly if IndexedDB is unavailable
+      }
+
+      if (tab) {
+        tab.location.replace(targetUrl);
+      } else {
+        window.open(targetUrl, '_blank');
+      }
+    }
+
+    function removeItem(id) {
+      const idx = queue.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      URL.revokeObjectURL(queue[idx].thumbUrl);
+      queue.splice(idx, 1);
+      renderQueue();
+    }
+
+    function clearQueue() {
+      queue.forEach(item => URL.revokeObjectURL(item.thumbUrl));
+      queue.length = 0;
+      renderQueue();
+    }
+
+    function renderQueue() {
+      const dropzone = document.getElementById('rm-dropzone');
+      const dropEmpty = document.getElementById('rm-drop-empty');
+      const dropCompact = document.getElementById('rm-drop-compact');
+      const bar = document.getElementById('rm-queue-bar');
+      const list = document.getElementById('rm-list');
+      const countEl = document.getElementById('rm-count');
+      const gpsAlert = document.getElementById('rm-gps-alert');
+      const savedEl = document.getElementById('rm-saved-bytes');
+      const primaryBtn = document.getElementById('rm-primary-btn');
+
+      const hasItems = queue.length > 0;
+      dropEmpty.classList.toggle('hidden', hasItems);
+      dropCompact.classList.toggle('hidden', !hasItems);
+      dropzone.className = hasItems
+        ? 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3'
+        : 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center';
+
+      if (!hasItems) {
+        bar.classList.add('hidden');
+        list.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      list.classList.remove('hidden');
+      countEl.textContent = `${queue.length} photo${queue.length > 1 ? 's' : ''}`;
+
+      const uncleanedCount = queue.filter(x => !x.cleaned).length;
+      const uncleanedGps = queue.filter(x => !x.cleaned && x.meta.hasGps).length;
+      gpsAlert.classList.toggle('hidden', uncleanedGps === 0);
+      if (uncleanedGps > 0) {
+        gpsAlert.textContent = `● GPS found in ${uncleanedGps} photo${uncleanedGps > 1 ? 's' : ''}`;
+      }
+
+      const cleanedCount = queue.length - uncleanedCount;
+      const totalSaved = queue.reduce((sum, x) => sum + (x.cleaned ? x.cleaned.removedBytes : 0), 0);
+      savedEl.classList.toggle('hidden', cleanedCount === 0);
+      if (cleanedCount > 0) {
+        savedEl.textContent = uncleanedCount === 0
+          ? `● All cleaned · -${formatBytes(totalSaved)}`
+          : `Cleaned ${cleanedCount}/${queue.length} · -${formatBytes(totalSaved)}`;
+      }
+
+      if (uncleanedCount > 0) {
+        primaryBtn.textContent = queue.length > 1
+          ? `Remove & Download ZIP (${queue.length})`
+          : 'Remove & Download';
+      } else {
+        primaryBtn.textContent = queue.length > 1
+          ? `Download ZIP (${queue.length})`
+          : 'Download Clean Photo';
+      }
+
+      list.innerHTML = queue.map(item => {
+        const m = item.meta;
+        const badges = [];
+        if (item.cleaned) {
+          badges.push(`<span class="px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-mono">CLEANED · 0 EXIF</span>`);
+          badges.push(`<span class="text-[11px] font-mono text-muted">-${formatBytes(item.cleaned.removedBytes)} · ${item.cleaned.lossless ? 'Lossless' : 'Canvas PNG'}</span>`);
+        } else {
+          if (m.hasGps) {
+            const coord = (m.gps && m.gps.lat !== null && m.gps.lng !== null) ? ` (${m.gps.lat.toFixed(4)}, ${m.gps.lng.toFixed(4)})` : '';
+            badges.push(`<span class="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-mono">GPS LOCATION${escapeHtml(coord)}</span>`);
+          }
+          if (m.hasExif) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-ink text-[10px] font-mono">EXIF${m.tagCount ? ` (${m.tagCount} tags)` : ''}</span>`);
+          if (m.hasXmp) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">XMP</span>`);
+          if (m.hasIptc) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">IPTC</span>`);
+          if (m.hasComment) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">TEXT/COM</span>`);
+          if (!m.hasMetadata) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">Already clean</span>`);
+        }
+
+        const camDetail = !item.cleaned && (m.cameraLabel || m.settingsLine)
+          ? `<div class="text-[11px] font-mono text-muted truncate">${escapeHtml([m.cameraLabel, m.settingsLine].filter(Boolean).join(' · '))}</div>`
+          : '';
+
+        return `
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-14 h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-[14px] text-ink truncate">${escapeHtml(item.name)}</span>
+                  <span class="text-[10px] font-mono text-muted shrink-0">${m.format} · ${formatBytes(item.size)}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">${badges.join('')}</div>
+                ${camDetail}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${item.cleaned
+                ? `<button type="button" onclick="downloadSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">Download</button>`
+                : `<button type="button" onclick="openInEditor(${item.id})" class="px-2 py-1.5 text-[12px] text-muted hover:text-ink transition-colors">Edit</button><button type="button" onclick="stripSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">Remove &amp; Save</button>`
+              }
+              <button type="button" onclick="removeItem(${item.id})" class="p-1.5 text-muted hover:text-ink text-[12px]" aria-label="Remove">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>無料フォトフレーム・白枠・EXIFフレーム作成ツール｜Recneo</title>
+  <meta name="description" content="白枠・カメラEXIFフレーム・35mmフィルム枠・シネマティック・エディトリアルなど7種類の写真フレームをブラウザで無料作成。登録不要・サーバー送信なし・高画質PNG/JPEG保存。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/ja/photo-frame" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/photo-frame" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/photo-frame" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/photo-frame" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/photo-frame" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="無料フォトフレーム・白枠・EXIFフレーム作成ツール｜Recneo" />
+  <meta property="og:description" content="白枠・カメラEXIFフレーム・35mmフィルム枠・シネマティック・エディトリアルなど7種類の写真フレームをブラウザで無料作成。登録不要・サーバー送信なし・高画質PNG/JPEG保存。" />
+  <meta property="og:url" content="https://recneo.com/ja/photo-frame" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="無料フォトフレーム・白枠・EXIFフレーム作成ツール｜Recneo" />
+  <meta name="twitter:description" content="白枠・カメラEXIFフレーム・35mmフィルム枠・シネマティック・エディトリアルなど7種類の写真フレームをブラウザで無料作成。登録不要・サーバー送信なし・高画質PNG/JPEG保存。" />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Recneo 無料フォトフレーム作成スタジオ",
+    "url": "https://recneo.com/ja/photo-frame",
+    "inLanguage": "ja",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+    "browserRequirements": "HTML5 Canvas対応のモダンブラウザ",
+    "description": "ミニマル白枠、カメラEXIFフレーム、35mmフィルム枠、シネマティック、エディトリアル、すりガラス、ギャラリー印刷の7種類を備えたブラウザ完結の無料フォトフレーム作成ツール。",
+    "featureList": [
+      "7種類のプロ仕様テンプレート（ミニマル白枠・EXIFフレーム・シネマティック・35mmフィルム・エディトリアル・すりガラス・ギャラリー印刷）",
+      "カメラ機種・焦点距離・F値・シャッター速度・ISOのローカルEXIF自動検出",
+      "元の比率・1:1・4:5・3:2・16:9アスペクト比対応（切り抜きなし）",
+      "均等余白・上下左右4辺個別調整とカスタムカラーピッカー",
+      "元解像度の無劣化PNG・高品質JPEG書き出し（サーバー送信なし）"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "どのような写真フレームテンプレートが使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ミニマル白枠、カメラEXIFフレーム、2.39:1シネマティック、35mmフィルム、エディトリアル、すりガラス（ぼかし背景）、ギャラリー印刷の7種類をすべて無料で利用できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "カメラのEXIF情報は自動で読み込まれますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。JPEG・PNG・WebP・HEICなどの写真を読み込むと、カメラ機種・焦点距離・F値・シャッター速度・ISOをブラウザ内で自動検出し、EXIFフレームやすりガラス枠に反映します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "iPhone・Android・Mac・Windowsすべてで使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。インストールや登録は不要で、Safari・Chrome・Edge・Firefoxなどのモダンブラウザからそのまま利用できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "書き出し時に透かし（ウォーターマーク）や画質圧縮は入りますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。透かしは一切入りません。無劣化PNGまたは60〜100%で品質調整できるJPEG形式で、元解像度のまま書き出せます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "写真はサーバーにアップロードされますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。すべての画像処理は100%お使いのブラウザ内で完結し、データが外部に送信されることはありません。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "写真のEXIFやGPS位置情報を削除・編集することもできますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。同じRecneoサイト内の「EXIF削除」ページで一括無劣化削除、「EXIF確認・編集」ページで全タグの閲覧・編集やGPSのみの削除が可能です。"
+        }
+      }
+    ]
+  }
+]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Performance & Typography -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" fetchpriority="high" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: #D6D4CE; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 10px; width: 10px; background: #0E0E0E; border-radius: 0px; margin-top: -4.5px; transition: transform 0.15s ease; }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+    input[type="range"]::-moz-range-track { height: 1px; background: #D6D4CE; }
+    input[type="range"]::-moz-range-thumb { height: 10px; width: 10px; background: #0E0E0E; border: none; border-radius: 0px; transition: transform 0.15s ease; }
+    summary::-webkit-details-marker { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <a href="/ja/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+
+      <nav class="hidden sm:flex items-center gap-7 lg:gap-10 text-[13px] font-normal text-muted">
+        <a href="/ja/photo-frame" class="text-ink font-medium whitespace-nowrap">フォトフレーム</a>
+        <a href="/ja/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">EXIF削除</a>
+        <a href="/ja/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF確認・編集</a>
+      </nav>
+
+      <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/ja/" class="py-2 text-left text-muted hover:text-ink">ホーム</a>
+        <a href="/ja/photo-frame" class="py-2 text-left text-ink font-normal">フォトフレーム</a>
+        <a href="/ja/remove-exif" class="py-2 text-left text-muted hover:text-ink">EXIF削除</a>
+        <a href="/ja/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF確認・編集</a>
+        <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-4 text-[13px] font-mono text-muted"><a href="/photo-frame" hreflang="en" class="hover:text-ink">EN</a><span class="text-ink">日本語</span><a href="/ko/photo-frame" hreflang="ko" class="hover:text-ink">한국어</a></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-5 pb-10 lg:pt-6 lg:pb-12">
+      <div class="mb-4 pb-3 border-b border-hairline/70 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h1 class="text-[20px] sm:text-[24px] font-light tracking-tight text-ink">無料フォトフレーム・写真枠スタジオ</h1>
+          <p class="text-[13px] font-light text-muted mt-0.5">ミニマル白枠・EXIFフレーム・35mmフィルム・エディトリアルなど7種類の写真枠をブラウザ内で高画質書き出し。</p>
+        </div>
+        <p class="text-[11px] font-mono text-muted">7種類のテンプレート · 登録不要 · サーバー送信なし</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left 70% -->
+        <div class="lg:col-span-8 flex flex-col">
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-1 p-1 bg-stoneBg border border-hairline/80 overflow-x-auto no-scrollbar max-w-full" role="tablist" aria-label="フレームテンプレート">
+              <button onclick="setWbTemplate('minimal')" data-tpl="minimal" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] bg-white text-ink font-medium shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all">ミニマル白枠</button>
+              <button onclick="setWbTemplate('exif')" data-tpl="exif" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">EXIFフレーム</button>
+              <button onclick="setWbTemplate('cinematic')" data-tpl="cinematic" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">シネマティック</button>
+              <button onclick="setWbTemplate('film')" data-tpl="film" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">35mmフィルム</button>
+              <button onclick="setWbTemplate('editorial')" data-tpl="editorial" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">エディトリアル</button>
+              <button onclick="setWbTemplate('glass')" data-tpl="glass" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">すりガラス</button>
+              <button onclick="setWbTemplate('gallery')" data-tpl="gallery" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">ギャラリー印刷</button>
+            </div>
+          </div>
+
+          <div
+            id="wb-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-[#F4F3EF] min-h-[440px] lg:min-h-[620px] p-8 sm:p-14 flex items-center justify-center relative overflow-hidden transition-colors"
+          >
+            <img id="wb-glass-bg" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" crossorigin="anonymous" alt="" aria-hidden="true" class="hidden absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60 transition-opacity duration-500" />
+            <div id="wb-frame" class="relative z-10 shadow-[0_24px_60px_rgba(0,0,0,0.09)] transition-all duration-300 flex flex-col justify-center overflow-hidden max-w-full" style="padding: 36px; background-color: #FFFFFF;">
+              <div id="wb-top-bar" class="hidden items-center justify-between text-[9px] font-mono mb-3"></div>
+              <div class="overflow-hidden flex-1 min-h-0 flex items-center justify-center">
+                <img id="wb-img" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" crossorigin="anonymous" alt="Recneo フォトフレームのプレビュー" class="max-h-[430px] w-auto max-w-full object-contain block" />
+              </div>
+              <div id="wb-bottom-bar" class="hidden pt-3.5"></div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <label for="wb-file" class="inline-flex items-center gap-2 px-4 py-2 bg-stoneBg hover:bg-[#ECEAE4] border border-hairline text-[12px] text-ink cursor-pointer transition-colors">
+              <input id="wb-file" type="file" accept="image/*" onchange="handleFileSelect(event)" class="hidden" />
+              <svg class="w-3.5 h-3.5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
+              </svg>
+              <span>写真を選択</span>
+              <span class="text-muted font-light hidden sm:inline">· ドラッグ＆ドロップでEXIF自動検出</span>
+            </label>
+
+            <div class="flex items-center gap-3">
+              <span class="text-[11px] font-mono text-muted">サンプル</span>
+              <button onclick="setWbSample(0)" class="wb-s w-9 h-9 overflow-hidden border border-ink transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="建築サンプル"/></button>
+              <button onclick="setWbSample(1)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="風景サンプル"/></button>
+              <button onclick="setWbSample(2)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="ストリートサンプル"/></button>
+              <button onclick="setWbSample(3)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="ポートレートサンプル"/></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 30%: Inspector -->
+        <aside class="lg:col-span-4 lg:pl-4 space-y-7">
+          <div class="hidden lg:flex items-center justify-between h-[38px] -mb-3 text-[11px] font-mono text-muted">
+            <span class="uppercase tracking-widest">フレーム設定</span>
+          </div>
+
+
+          <!-- Aspect Ratio -->
+          <div class="pb-6 border-b border-hairline space-y-3">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">アスペクト比（余白パディング）</div>
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[12px] font-mono">
+              <button onclick="setWbRatio('original')" data-r="original" class="wb-r pb-1 text-ink border-b border-ink transition-all">元の比率</button>
+              <button onclick="setWbRatio('1:1')" data-r="1:1" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">1:1</button>
+              <button onclick="setWbRatio('4:5')" data-r="4:5" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">4:5</button>
+              <button onclick="setWbRatio('3:2')" data-r="3:2" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">3:2</button>
+              <button onclick="setWbRatio('16:9')" data-r="16:9" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">16:9</button>
+            </div>
+          </div>
+
+          <!-- Border Color -->
+          <div class="pb-6 border-b border-hairline space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">枠の色</span>
+              <div class="flex items-center gap-2">
+                <label class="relative w-4 h-4 border border-neutral-300 cursor-pointer shrink-0 overflow-hidden hover:scale-105 transition-transform" title="カスタムカラー">
+                  <span id="wb-color-swatch" class="block w-full h-full" style="background-color: #FFFFFF;"></span>
+                  <input id="wb-color-picker" type="color" value="#FFFFFF" oninput="setWbColor(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" aria-label="枠の色を選択" />
+                </label>
+                <input id="wb-hex" type="text" maxlength="7" value="#FFFFFF" onchange="setWbColor(this.value)" class="w-[54px] text-right font-mono text-[11px] text-ink border-b border-hairline focus:outline-none uppercase" />
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="setWbColor('#FFFFFF')" title="純白" class="w-6 h-6 bg-[#FFFFFF] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#F6F4EE')" title="生成り" class="w-6 h-6 bg-[#F6F4EE] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#E8E5DD')" title="ストーン" class="w-6 h-6 bg-[#E8E5DD] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#1D1D1F')" title="チャコール" class="w-6 h-6 bg-[#1D1D1F] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#0B0B0C')" title="ブラック" class="w-6 h-6 bg-[#0B0B0C] border border-neutral-300 hover:scale-105 transition-transform"></button>
+            </div>
+          </div>
+
+          <!-- Border Width -->
+          <div class="pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">枠の太さ</span>
+              <label class="text-[11px] text-muted flex items-center gap-1.5 cursor-pointer">
+                <input id="wb-ind-toggle" type="checkbox" onchange="toggleWbIndependent(this.checked)" class="accent-ink" />
+                <span>4辺を個別に調整</span>
+              </label>
+            </div>
+            <div id="wb-uni" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>均等</span><span id="wb-uni-val">10%</span>
+              </div>
+              <input id="wb-uni-range" type="range" min="0" max="25" value="10" oninput="setWbUniform(this.value)" class="w-full" />
+            </div>
+            <div id="wb-ind" class="hidden grid grid-cols-2 gap-4 text-[11px] font-mono text-muted">
+              <div><div class="flex justify-between mb-1"><span>上</span><span id="v-t">36</span></div><input id="r-t" type="range" min="0" max="90" value="36" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>右</span><span id="v-r">36</span></div><input id="r-r" type="range" min="0" max="90" value="36" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>下</span><span id="v-b">36</span></div><input id="r-b" type="range" min="0" max="110" value="36" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>左</span><span id="v-l">36</span></div><input id="r-l" type="range" min="0" max="90" value="36" oninput="setWbInd()" class="w-full"/></div>
+            </div>
+          </div>
+
+          <div id="wb-meta-section" class="hidden pb-6 border-b border-hairline space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="wb-meta-heading" class="text-[11px] font-mono uppercase tracking-widest text-muted">カメラEXIF情報</span>
+              <div class="flex items-center gap-2.5">
+                <span id="wb-exif-badge" class="text-[10px] font-mono text-muted">サンプルEXIF</span>
+                <button id="wb-exif-reset" type="button" onclick="resetTemplateMeta()" class="hidden text-[10px] font-mono text-ink underline underline-offset-2 hover:opacity-65 transition-opacity">リセット</button>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div id="wb-meta-row-1" class="space-y-1">
+                <label for="wb-meta-left" id="wb-meta-left-label" class="block text-[10px] font-mono text-muted">カメラ機種</label>
+                <input id="wb-meta-left" type="text" maxlength="64" oninput="setMetaField('left', this.value)" placeholder="例: LEICA Q3" class="w-full py-1 bg-transparent text-[12px] font-mono text-ink border-b border-hairline focus:border-ink focus:outline-none transition-colors" />
+              </div>
+              <div id="wb-meta-row-2" class="space-y-1">
+                <label for="wb-meta-right" id="wb-meta-right-label" class="block text-[10px] font-mono text-muted">撮影設定</label>
+                <input id="wb-meta-right" type="text" maxlength="80" oninput="setMetaField('right', this.value)" placeholder="例: 28mm · f/2.8 · 1/500s · ISO 100" class="w-full py-1 bg-transparent text-[12px] font-mono text-ink border-b border-hairline focus:border-ink focus:outline-none transition-colors" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Settings -->
+          <div class="pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">書き出し設定</span>
+              <div class="flex items-center gap-4 text-[12px] font-mono">
+                <button onclick="setExportFormat('jpeg')" data-fmt="jpeg" class="wb-fmt pb-0.5 text-ink border-b border-ink transition-all">JPEG</button>
+                <button onclick="setExportFormat('png')" data-fmt="png" class="wb-fmt pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all">PNG</button>
+              </div>
+            </div>
+            <div id="wb-quality-wrap" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>画質</span><span id="wb-quality-val" class="text-ink">95%</span>
+              </div>
+              <input id="wb-quality-range" type="range" min="60" max="100" step="1" value="95" oninput="setExportQuality(this.value)" class="w-full" />
+            </div>
+            <div id="wb-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">
+              <span>圧縮</span><span class="text-ink">無劣化（Lossless）</span>
+            </div>
+            <div class="space-y-1.5 pt-1 text-[11px] font-mono text-muted">
+              <div class="flex justify-between"><span>元画像</span><span id="wb-img-meta">—</span></div>
+              <div class="flex justify-between"><span>出力サイズ</span><span id="wb-out-size" class="text-ink">—</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button id="wb-export-btn" onclick="exportFramedImage()" class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors">画像を保存</button>
+            <p class="text-center font-mono text-[10px] text-muted">ブラウザ内ローカル処理 · サーバー送信なし</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Below the Fold: Guide & FAQ -->
+    <section class="border-t border-hairline mt-16 py-20 lg:py-28">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">Recneoフォトフレームの使い方</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink leading-relaxed">
+              <li>01 — 端末から写真を選択するかキャンバスへドロップします。</li>
+              <li>02 — 白枠・EXIFフレーム・35mmフィルム・エディトリアルなど7種類からスタイルを選びます。</li>
+              <li>03 — アスペクト比・枠の色・余白幅を整え、元解像度のPNGまたはJPEGで保存します。</li>
+            </ol>
+            <p class="text-[13px] font-light text-muted leading-relaxed pt-2">
+              用途別の専用ページもご用意しています：<a href="/ja/white-border" class="text-ink underline underline-offset-2">インスタ白枠</a>・<a href="/ja/exif-frame" class="text-ink underline underline-offset-2">EXIFフレーム</a>・<a href="/ja/film-frame" class="text-ink underline underline-offset-2">35mmフィルム枠</a>・<a href="/ja/remove-exif" class="text-ink underline underline-offset-2">EXIF削除</a>。
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>どのような写真フレームテンプレートが使えますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">ミニマル白枠、カメラEXIFフレーム、2.39:1シネマティック、35mmフィルム、エディトリアル、すりガラス（ぼかし背景）、ギャラリー印刷の7種類をすべて無料で利用できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>カメラのEXIF情報は自動で読み込まれますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。JPEG・PNG・WebP・HEICなどの写真を読み込むと、カメラ機種・焦点距離・F値・シャッター速度・ISOをブラウザ内で自動検出し、EXIFフレームやすりガラス枠に反映します。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>iPhone・Android・Mac・Windowsすべてで使えますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。インストールや登録は不要で、Safari・Chrome・Edge・Firefoxなどのモダンブラウザからそのまま利用できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>書き出し時に透かし（ウォーターマーク）や画質圧縮は入りますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。透かしは一切入りません。無劣化PNGまたは60〜100%で品質調整できるJPEG形式で、元解像度のまま書き出せます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>写真はサーバーにアップロードされますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。すべての画像処理は100%お使いのブラウザ内で完結し、データが外部に送信されることはありません。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>写真のEXIFやGPS位置情報を削除・編集することもできますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。同じRecneoサイト内の「EXIF削除」ページで一括無劣化削除、「EXIF確認・編集」ページで全タグの閲覧・編集やGPSのみの削除が可能です。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/ja/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">一枚ごとに、美しい余白を。サーバー送信なしの無料ブラウザ写真ツール。</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">フォトフレーム</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ja/photo-frame" class="block text-left text-ink font-normal">すべてのフレーム</a></li>
+            <li><a href="/ja/white-border" class="block text-left hover:text-ink transition-colors">画像・写真に白枠</a></li>
+            <li><a href="/ja/exif-frame" class="block text-left hover:text-ink transition-colors">EXIFフレーム作成</a></li>
+            <li><a href="/ja/film-frame" class="block text-left hover:text-ink transition-colors">35mmフィルム枠</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIFツール</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ja/remove-exif" class="block text-left hover:text-ink transition-colors">EXIF削除</a></li>
+            <li><a href="/ja/remove-gps" class="block text-left hover:text-ink transition-colors">位置情報・GPS削除</a></li>
+            <li><a href="/ja/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF確認・編集</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100%ブラウザ内処理 · アップロード不要</span>
+          <span class="text-hairline">|</span>
+          <a href="/photo-frame" hreflang="en" class="hover:text-ink transition-colors">EN</a>
+          <span class="text-ink">日本語</span>
+          <a href="/ko/photo-frame" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script>window.RECNEO_STUDIO_CONFIG = {"lang":"ja","defaultTemplate":"minimal"};</script>
+  <script src="/frame-studio.js"></script>
+</body>
+</html>

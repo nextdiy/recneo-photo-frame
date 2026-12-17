@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Recneo</title>
+  <rect width="64" height="64" rx="8" fill="#f7f6f3"/>
+  <path fill="#0d0d0c" d="M4 60V10a6 6 0 0 1 6-6h37a13 13 0 0 1 13 13v10a13 13 0 0 1-13 13h-8l20 20H39L20 40v20Z"/>
+  <rect x="12" y="12" width="40" height="18" rx="1.75" fill="#f7f6f3"/>
+  <circle cx="43" cy="21" r="5.5" fill="#fe4304"/>
+</svg>

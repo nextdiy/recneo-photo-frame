@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>写真の位置情報・GPS削除ツール（カメラEXIF保持・無料）｜Recneo</title>
+  <meta name="description" content="写真に記録されたGPS位置情報（ジオタグ）だけをブラウザ内で無劣化削除。カメラ・レンズ・F値・ISO設定を残したまま一括ZIP保存でき、サーバー送信なしで安心。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/ja/remove-gps" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/remove-gps" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/remove-gps" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/remove-gps" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/remove-gps" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="写真の位置情報・GPS削除ツール（カメラEXIF保持・無料）｜Recneo" />
+  <meta property="og:description" content="写真に記録されたGPS位置情報（ジオタグ）だけをブラウザ内で無劣化削除。カメラ・レンズ・F値・ISO設定を残したまま一括ZIP保存でき、サーバー送信なしで安心。" />
+  <meta property="og:url" content="https://recneo.com/ja/remove-gps" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="写真の位置情報・GPS削除ツール（カメラEXIF保持・無料）｜Recneo" />
+  <meta name="twitter:description" content="写真に記録されたGPS位置情報（ジオタグ）だけをブラウザ内で無劣化削除。カメラ・レンズ・F値・ISO設定を残したまま一括ZIP保存でき、サーバー送信なしで安心。" />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Recneo 写真の位置情報・GPS削除ツール",
+    "url": "https://recneo.com/ja/remove-gps",
+    "inLanguage": "ja",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+    "browserRequirements": "File API対応のモダンブラウザ",
+    "description": "写真に埋め込まれたGPS位置情報（ジオタグ）だけをブラウザ内で無劣化削除できる無料ツール。カメラ・レンズ・露出のEXIF情報を残したまま、単体または複数枚一括ZIP保存に対応。",
+    "featureList": [
+      "GPS緯度・経度・標高のローカル即時検出",
+      "カメラ機種・レンズ・F値・シャッター速度・ISOを保持したままGPSのみ削除",
+      "全EXIF一括消去モードへのワンクリック切り替え",
+      "JPEG・PNGの画素データとICCプロファイルを無劣化保持",
+      "複数枚一括処理＆ZIPダウンロード（サーバー送信なし）"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "カメラ設定を残したまま写真のGPS位置情報だけを削除できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。このページの標準モード（GPSのみ削除）では、緯度・経度・標高などの位置情報だけを除去し、カメラ機種・レンズ・F値・シャッター速度・ISO・撮影日時・著作権EXIFはそのまま保持します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "写真に位置情報（ジオタグ）が含まれているか確認する方法は？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "写真をドラッグ＆ドロップするだけでブラウザがGPS IFDをローカル解析し、位置情報があれば正確な緯度・経度を表示、なければ「GPSなし」と即座に表示します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "位置情報を削除すると画質が落ちますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。JPEGおよびPNGでは画像のピクセルデータを再圧縮せず、EXIFバイナリ領域のみを書き換えるため無劣化のまま保存されます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "複数の写真からまとめて位置情報を一括削除できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。複数枚の写真をまとめてドロップし「GPS削除してZIP保存」をクリックすると、すべての位置情報をブラウザ内で一括除去して1つのZIPでダウンロードできます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "iPhoneやAndroidでアプリなしに写真の位置情報を消す方法は？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "iPhoneのSafariまたはAndroidのChromeでrecneo.com/ja/remove-gpsを開き、写真を選んで「GPS削除して保存」をタップするだけです。サーバー送信もアカウント登録も不要です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "位置情報の検査や削除時に写真がサーバーへ送信されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。位置情報の確認から削除・ZIP生成まですべて端末のブラウザ内で完結するため、写真や座標データが外部へ送信されることはありません。"
+        }
+      }
+    ]
+  }
+]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Performance & Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+            studioPanel: '#111113',
+            studioLine: '#222225',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <a href="/ja/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+
+      <nav class="hidden sm:flex items-center gap-7 lg:gap-10 text-[13px] font-normal text-muted">
+        <a href="/ja/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">フォトフレーム</a>
+        <a href="/ja/remove-exif" class="text-ink font-medium whitespace-nowrap">EXIF削除</a>
+        <a href="/ja/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF確認・編集</a>
+      </nav>
+
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/ja/" class="py-2 text-left text-muted hover:text-ink">ホーム</a>
+        <a href="/ja/photo-frame" class="py-2 text-left text-muted hover:text-ink">フォトフレーム</a>
+        <a href="/ja/remove-exif" class="py-2 text-left text-ink font-normal">EXIF削除</a>
+        <a href="/ja/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF確認・編集</a>
+        <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-4 text-[13px] font-mono text-muted"><a href="/remove-gps" hreflang="en" class="hover:text-ink">EN</a><span class="text-ink">日本語</span><a href="/ko/remove-gps" hreflang="ko" class="hover:text-ink">한국어</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 pb-14 lg:pt-8 lg:pb-20">
+      <div class="mb-6 pb-4 border-b border-hairline/80 flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h1 class="text-[22px] sm:text-[26px] font-light tracking-tight text-ink">写真の位置情報・GPS削除ツール</h1>
+          <p class="text-[13px] font-light text-muted mt-1">カメラ機種・レンズ・露出のEXIF情報を残したまま、隠れたGPS位置情報だけをブラウザ内で無劣化削除します。</p>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-mono text-muted">
+          <span>アップロード不要</span><span>·</span><span>カメラEXIF保持</span><span>·</span><span>一括ZIP</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-1 p-1 bg-stoneBg border border-hairline/80" role="tablist" aria-label="削除モード">
+              <button type="button" onclick="setGpsMode('gps_only')" data-mode="gps_only" class="gps-mode px-3.5 py-1.5 text-[12px] bg-white text-ink font-medium shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all">GPSのみ削除（カメラEXIF保持）</button>
+              <button type="button" onclick="setGpsMode('all')" data-mode="all" class="gps-mode px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">全EXIFを削除</button>
+            </div>
+          </div>
+
+          <div id="rm-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center">
+            <input id="rm-files" type="file" accept="image/*" multiple onchange="handleFiles(this.files)" class="hidden" />
+            <div id="rm-drop-empty" class="max-w-md mx-auto space-y-4">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">100% ブラウザ内処理 · サーバー送信なし</div>
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">写真をドロップしてGPS位置情報を確認＆削除</p>
+              <p class="text-[13px] font-light text-muted">埋め込まれた緯度・経度を瞬時に検出。カメラ設定と画質を保ったまま位置情報だけを消去します。</p>
+              <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <label for="rm-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors"><span>写真を選択</span></label>
+                <button type="button" onclick="loadDemoGpsPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">GPS入りデモ写真で試す</button>
+              </div>
+            </div>
+            <div id="rm-drop-compact" class="hidden flex flex-wrap items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <label for="rm-files" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-hairline hover:border-ink text-[12px] text-ink cursor-pointer transition-colors shrink-0"><span>+ 写真を追加</span></label>
+                <span class="text-[12px] font-light text-muted truncate">またはここにドラッグ＆ドロップ</span>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-muted hidden sm:inline">100% ローカル · 無劣化</span>
+            </div>
+          </div>
+
+          <div id="rm-queue-bar" class="hidden flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-hairline">
+            <div class="flex flex-wrap items-center gap-3 text-[12px] font-mono">
+              <span id="rm-count" class="text-ink">0枚の写真</span>
+              <span id="rm-gps-alert" class="hidden text-amber-700"></span>
+              <span id="rm-saved-bytes" class="hidden text-emerald-700"></span>
+            </div>
+            <div class="flex items-center gap-4">
+              <button type="button" onclick="clearQueue()" class="text-[12px] font-mono text-muted hover:text-ink transition-colors">リセット</button>
+              <button id="rm-primary-btn" type="button" onclick="handlePrimaryAction()" class="px-5 py-2.5 bg-ink text-white text-[12px] tracking-wide hover:bg-neutral-800 transition-colors">GPS削除して保存</button>
+            </div>
+          </div>
+
+          <div id="rm-list" class="divide-y divide-hairline border-b border-hairline hidden"></div>
+        </div>
+
+        <aside class="lg:col-span-4 lg:pl-4 space-y-6">
+          <div class="border border-hairline p-6 space-y-4">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">GPSのみ削除モード（標準）</div>
+            <ul class="space-y-2.5 text-[13px] font-light text-ink">
+              <li class="flex items-baseline justify-between gap-3"><span>緯度・経度（撮影場所）</span><span class="font-mono text-[10px] text-amber-700">削除</span></li>
+              <li class="flex items-baseline justify-between gap-3"><span>GPS標高・方角</span><span class="font-mono text-[10px] text-amber-700">削除</span></li>
+              <li class="flex items-baseline justify-between gap-3"><span>カメラ・レンズ・F値・ISO</span><span class="font-mono text-[10px] text-emerald-700">保持</span></li>
+              <li class="flex items-baseline justify-between gap-3"><span>画素データ・ICCプロファイル</span><span class="font-mono text-[10px] text-emerald-700">無劣化</span></li>
+            </ul>
+            <div class="pt-3 border-t border-hairline text-[12px] font-light text-muted">
+              自宅や秘密の撮影スポットを隠しつつ、カメラやレンズ設定は残して共有したい写真家に最適です。
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="border-t border-hairline py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">使い方</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink leading-relaxed">
+              <li>01 — 写真をドロップしてGPS位置情報の有無をローカルで検査します。</li>
+              <li>02 — 「GPSのみ削除（カメラEXIF保持）」または「全EXIFを削除」を選択します。</li>
+              <li>03 — 「GPS削除して保存」をクリックし、無劣化の画像または一括ZIPを保存します。</li>
+            </ol>
+          </div>
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>カメラ設定を残したまま写真のGPS位置情報だけを削除できますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。このページの標準モード（GPSのみ削除）では、緯度・経度・標高などの位置情報だけを除去し、カメラ機種・レンズ・F値・シャッター速度・ISO・撮影日時・著作権EXIFはそのまま保持します。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>写真に位置情報（ジオタグ）が含まれているか確認する方法は？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">写真をドラッグ＆ドロップするだけでブラウザがGPS IFDをローカル解析し、位置情報があれば正確な緯度・経度を表示、なければ「GPSなし」と即座に表示します。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>位置情報を削除すると画質が落ちますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。JPEGおよびPNGでは画像のピクセルデータを再圧縮せず、EXIFバイナリ領域のみを書き換えるため無劣化のまま保存されます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>複数の写真からまとめて位置情報を一括削除できますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。複数枚の写真をまとめてドロップし「GPS削除してZIP保存」をクリックすると、すべての位置情報をブラウザ内で一括除去して1つのZIPでダウンロードできます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>iPhoneやAndroidでアプリなしに写真の位置情報を消す方法は？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">iPhoneのSafariまたはAndroidのChromeでrecneo.com/ja/remove-gpsを開き、写真を選んで「GPS削除して保存」をタップするだけです。サーバー送信もアカウント登録も不要です。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>位置情報の検査や削除時に写真がサーバーへ送信されますか？</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。位置情報の確認から削除・ZIP生成まですべて端末のブラウザ内で完結するため、写真や座標データが外部へ送信されることはありません。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/ja/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">一枚ごとに、美しい余白を。サーバー送信なしの無料ブラウザ写真ツール。</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">フォトフレーム</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ja/photo-frame" class="block text-left hover:text-ink transition-colors">すべてのフレーム</a></li>
+            <li><a href="/ja/white-border" class="block text-left hover:text-ink transition-colors">画像・写真に白枠</a></li>
+            <li><a href="/ja/exif-frame" class="block text-left hover:text-ink transition-colors">EXIFフレーム作成</a></li>
+            <li><a href="/ja/film-frame" class="block text-left hover:text-ink transition-colors">35mmフィルム枠</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIFツール</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ja/remove-exif" class="block text-left hover:text-ink transition-colors">EXIF削除</a></li>
+            <li><a href="/ja/remove-gps" class="block text-left text-ink font-normal">位置情報・GPS削除</a></li>
+            <li><a href="/ja/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF確認・編集</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100%ブラウザ内処理 · アップロード不要</span>
+          <span class="text-hairline">|</span>
+          <a href="/remove-gps" hreflang="en" class="hover:text-ink transition-colors">EN</a>
+          <span class="text-ink">日本語</span>
+          <a href="/ko/remove-gps" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+  <script src="/exif-engine.js"></script>
+  <script>
+    const queue = [];
+    let nextId = 1;
+    let mode = 'gps_only'; // 'gps_only' | 'all'
+    let toastTimer;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatBytes(n) {
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function setGpsMode(nextMode) {
+      if (mode === nextMode) return;
+      mode = nextMode;
+      document.querySelectorAll('.gps-mode').forEach(b => {
+        b.className = b.dataset.mode === mode
+          ? 'gps-mode px-3.5 py-1.5 text-[12px] bg-white text-ink font-medium shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all'
+          : 'gps-mode px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all';
+      });
+      // Reset cleaned state so items re-process cleanly under new mode
+      queue.forEach(item => { item.cleaned = null; item.postMeta = null; });
+      renderQueue();
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('rm-dropzone').classList.add('border-ink', 'bg-[#EFECE6]');
+    }
+    function handleDragLeave(e) {
+      document.getElementById('rm-dropzone').classList.remove('border-ink', 'bg-[#EFECE6]');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('rm-dropzone').classList.remove('border-ink', 'bg-[#EFECE6]');
+      handleFiles(e.dataTransfer.files);
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+      if (!files.length) return;
+
+      for (const file of files) {
+        const buffer = await file.arrayBuffer();
+        const meta = window.RecneoExif.readImageMetadata(buffer);
+        const thumbUrl = URL.createObjectURL(file);
+        queue.push({ id: nextId++, name: file.name, size: buffer.byteLength, buffer, meta, thumbUrl, cleaned: null, postMeta: null });
+      }
+      document.getElementById('rm-files').value = '';
+      renderQueue();
+      showToast(`${files.length}枚のGPS位置情報をローカルで確認しました。`);
+    }
+
+    async function loadDemoGpsPhoto() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 640;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 960, 640);
+      grad.addColorStop(0, '#E7E2D8');
+      grad.addColorStop(0.55, '#C9C2B6');
+      grad.addColorStop(1, '#585550');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 960, 640);
+      ctx.fillStyle = '#0E0E0E';
+      ctx.font = '300 32px Inter, sans-serif';
+      ctx.fillText('GPS PRIVACY DEMO', 64, 540);
+      ctx.font = '400 18px monospace';
+      ctx.fillStyle = '#3F3D3A';
+      ctx.fillText('LEICA Q3 · 28mm · f/2.8 · 1/500s · ISO 100 · GPS 35.0116° N, 135.7681° E', 64, 580);
+
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.92));
+      const baseBuf = await blob.arrayBuffer();
+      const withExif = window.RecneoExif.writeImageExif(baseBuf, {
+        make: 'LEICA CAMERA AG',
+        model: 'LEICA Q3',
+        lensModel: 'SUMMILUX 1:1.7/28 ASPH.',
+        focalLength: 28,
+        focalLength35: 28,
+        fNumber: 2.8,
+        exposureTime: '1/500',
+        iso: 100,
+        dateTimeOriginal: '2026:12:15 06:40:00',
+        artist: 'Demo Photographer',
+        software: 'Recneo',
+        gpsLat: 35.0116,
+        gpsLng: 135.7681
+      });
+      await handleFiles([new File([withExif.bytes], 'kyoto-street-with-gps.jpg', { type: 'image/jpeg' })]);
+    }
+
+    async function processItem(item) {
+      if (item.cleaned) return;
+      let res = null;
+      let keptCameraExif = false;
+
+      if (mode === 'gps_only' && item.meta.losslessEditSupported && item.meta.hasExif) {
+        const f = item.meta.fields;
+        const shutterStr = window.RecneoExif.formatShutter(f.exposureTime).replace(/s$/, '');
+        res = window.RecneoExif.writeImageExif(item.buffer, {
+          ...f,
+          exposureTime: shutterStr,
+          gpsLat: '',
+          gpsLng: ''
+        });
+        if (res) keptCameraExif = true;
+      }
+
+      if (!res) {
+        res = window.RecneoExif.stripImageMetadata(item.buffer);
+      }
+
+      // Fallback for HEIC / other non-binary-strip formats
+      if (!res) {
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = item.thumbUrl;
+        });
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        const cleanBlob = await new Promise(r => c.toBlob(r, 'image/png'));
+        const cleanBuf = await cleanBlob.arrayBuffer();
+        res = { bytes: new Uint8Array(cleanBuf), mime: 'image/png', ext: 'png', lossless: false };
+      }
+
+      const base = item.name.replace(/\.[^.]+$/, '') || 'photo';
+      const suffix = keptCameraExif ? 'no-gps' : 'clean';
+      item.cleaned = {
+        ...res,
+        keptCameraExif,
+        downloadName: `${base}-${suffix}.${res.ext}`
+      };
+      item.postMeta = window.RecneoExif.readImageMetadata(res.bytes.buffer.slice(res.bytes.byteOffset, res.bytes.byteOffset + res.bytes.byteLength));
+    }
+
+    async function processSingle(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item) return;
+      await processItem(item);
+      renderQueue();
+      downloadSingle(id);
+    }
+
+    async function handlePrimaryAction() {
+      if (!queue.length) return;
+      const hadUncleaned = queue.some(x => !x.cleaned);
+      if (hadUncleaned) {
+        for (const item of queue) await processItem(item);
+        renderQueue();
+      }
+      downloadAllCleaned();
+    }
+
+    function downloadSingle(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item || !item.cleaned) return;
+      const blob = new Blob([item.cleaned.bytes], { type: item.cleaned.mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = item.cleaned.downloadName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function downloadAllCleaned() {
+      const cleanedItems = queue.filter(x => x.cleaned);
+      if (!cleanedItems.length) return;
+      if (cleanedItems.length === 1) {
+        downloadSingle(cleanedItems[0].id);
+        return;
+      }
+      const used = new Map();
+      const zipEntries = cleanedItems.map(item => {
+        let name = item.cleaned.downloadName;
+        if (used.has(name)) {
+          const n = used.get(name) + 1;
+          used.set(name, n);
+          name = name.replace(/(\.[^.]+)$/, `-${n}$1`);
+        } else {
+          used.set(name, 1);
+        }
+        return { name, bytes: item.cleaned.bytes };
+      });
+      const zipBlob = window.RecneoExif.createZipBlob(zipEntries);
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `recneo-no-gps-${cleanedItems.length}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`GPS削除済みの${cleanedItems.length}枚をZIPで保存しました。`);
+    }
+
+    async function openInEditor(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item) return;
+      const tab = window.open('about:blank', '_blank');
+      const mimeMap = { JPEG: 'image/jpeg', PNG: 'image/png', WEBP: 'image/webp' };
+      const mime = mimeMap[item.meta.format] || 'image/jpeg';
+      let targetUrl = '/ja/exif-editor';
+      try {
+        const handoffId = await window.RecneoExif.saveHandoffPhoto(item.name, mime, item.buffer);
+        targetUrl = `/ja/exif-editor?handoff=${encodeURIComponent(handoffId)}`;
+      } catch (_) {}
+      if (tab) tab.location.replace(targetUrl);
+      else window.open(targetUrl, '_blank');
+    }
+
+    function removeItem(id) {
+      const idx = queue.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      URL.revokeObjectURL(queue[idx].thumbUrl);
+      queue.splice(idx, 1);
+      renderQueue();
+    }
+
+    function clearQueue() {
+      queue.forEach(item => URL.revokeObjectURL(item.thumbUrl));
+      queue.length = 0;
+      renderQueue();
+    }
+
+    function renderQueue() {
+      const dropzone = document.getElementById('rm-dropzone');
+      const dropEmpty = document.getElementById('rm-drop-empty');
+      const dropCompact = document.getElementById('rm-drop-compact');
+      const bar = document.getElementById('rm-queue-bar');
+      const list = document.getElementById('rm-list');
+      const countEl = document.getElementById('rm-count');
+      const gpsAlert = document.getElementById('rm-gps-alert');
+      const savedEl = document.getElementById('rm-saved-bytes');
+      const primaryBtn = document.getElementById('rm-primary-btn');
+
+      const hasItems = queue.length > 0;
+      dropEmpty.classList.toggle('hidden', hasItems);
+      dropCompact.classList.toggle('hidden', !hasItems);
+      dropzone.className = hasItems
+        ? 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3'
+        : 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center';
+
+      if (!hasItems) {
+        bar.classList.add('hidden');
+        list.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      list.classList.remove('hidden');
+      countEl.textContent = `${queue.length}枚の写真`;
+
+      const uncleanedCount = queue.filter(x => !x.cleaned).length;
+      const uncleanedGps = queue.filter(x => !x.cleaned && x.meta.hasGps).length;
+      gpsAlert.classList.toggle('hidden', uncleanedGps === 0);
+      if (uncleanedGps > 0) {
+        gpsAlert.textContent = `● ${uncleanedGps}枚にGPS位置情報を検出`;
+      }
+
+      const cleanedCount = queue.length - uncleanedCount;
+      savedEl.classList.toggle('hidden', cleanedCount === 0);
+      if (cleanedCount > 0) {
+        savedEl.textContent = uncleanedCount === 0
+          ? `● GPS削除完了 (${cleanedCount}/${queue.length})`
+          : `処理完了 ${cleanedCount}/${queue.length}`;
+      }
+
+      if (uncleanedCount > 0) {
+        primaryBtn.textContent = queue.length > 1
+          ? `GPS削除してZIP保存 (${queue.length})`
+          : 'GPS削除して保存';
+      } else {
+        primaryBtn.textContent = queue.length > 1
+          ? `ZIPを保存 (${queue.length})`
+          : '保存';
+      }
+
+      list.innerHTML = queue.map(item => {
+        const m = item.meta;
+        const badges = [];
+        if (item.cleaned) {
+          badges.push(`<span class="px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-mono">GPS削除済み</span>`);
+          if (item.cleaned.keptCameraExif && item.postMeta && item.postMeta.hasExif) {
+            badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-ink text-[10px] font-mono">カメラEXIF保持</span>`);
+          } else {
+            badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">EXIF 0件</span>`);
+          }
+        } else {
+          if (m.hasGps) {
+            const coord = (m.gps && m.gps.lat !== null && m.gps.lng !== null) ? ` (${m.gps.lat.toFixed(4)}, ${m.gps.lng.toFixed(4)})` : '';
+            badges.push(`<span class="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-mono">GPS位置情報あり${escapeHtml(coord)}</span>`);
+          } else {
+            badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">GPSなし</span>`);
+          }
+          if (m.hasExif) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-ink text-[10px] font-mono">カメラEXIF (${m.tagCount}項目)</span>`);
+        }
+
+        const camDetail = (m.cameraLabel || m.settingsLine)
+          ? `<div class="text-[11px] font-mono text-muted truncate">${escapeHtml([m.cameraLabel, m.settingsLine].filter(Boolean).join(' · '))}</div>`
+          : '';
+
+        return `
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-14 h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-[14px] text-ink truncate">${escapeHtml(item.name)}</span>
+                  <span class="text-[10px] font-mono text-muted shrink-0">${m.format} · ${formatBytes(item.size)}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">${badges.join('')}</div>
+                ${camDetail}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${item.cleaned
+                ? `<button type="button" onclick="downloadSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">保存</button>`
+                : `<button type="button" onclick="openInEditor(${item.id})" class="px-2 py-1.5 text-[12px] text-muted hover:text-ink transition-colors">編集</button><button type="button" onclick="processSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">GPS削除</button>`
+              }
+              <button type="button" onclick="removeItem(${item.id})" class="p-1.5 text-muted hover:text-ink text-[12px]" aria-label="リストから外す">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

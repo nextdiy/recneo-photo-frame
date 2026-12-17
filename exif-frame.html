@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera EXIF Frame Generator (Fujifilm, Leica, Sony) — Recneo</title>
+  <meta name="description" content="Free online camera EXIF frame generator for Fujifilm, Leica, Sony, Canon, Nikon &amp; Ricoh. Auto-reads camera, lens, aperture, shutter &amp; ISO—zero upload, full-res." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/exif-frame" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/exif-frame" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/exif-frame" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/exif-frame" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/exif-frame" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="Camera EXIF Frame Generator (Fujifilm, Leica, Sony) — Recneo" />
+  <meta property="og:description" content="Add Fujifilm, Leica, Sony, and Ricoh camera EXIF frames and clean white borders to your photos locally in any browser. Auto-reads EXIF, editable text, full-res PNG/JPEG export." />
+  <meta property="og:url" content="https://recneo.com/exif-frame" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Camera EXIF Frame Generator (Fujifilm, Leica, Sony) — Recneo" />
+  <meta name="twitter:description" content="Free browser camera EXIF frame generator for Fujifilm, Leica, Sony &amp; more—auto-reads camera, focal length, aperture, shutter &amp; ISO locally with zero upload." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Recneo Camera EXIF Frame Generator",
+        "url": "https://recneo.com/exif-frame",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+        "browserRequirements": "Requires a modern web browser with HTML5 Canvas support.",
+        "description": "Free client-side camera EXIF frame generator that automatically reads camera make, model, focal length, aperture, shutter speed, and ISO locally in your browser and exports Leica-style EXIF photo borders at original resolution.",
+        "featureList": [
+          "Automatic local EXIF extraction for camera make, model, focal length, aperture, shutter speed, and ISO",
+          "Manual camera and shooting info editing for film scans or custom captions",
+          "Clean white, warm paper, stone, charcoal, and obsidian border colors",
+          "Original, 1:1, 4:5, 3:2, and 16:9 aspect ratios without cropping",
+          "Full-resolution lossless PNG and custom JPEG export directly in the browser"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I add camera settings to my photos online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop any photo into Recneo Camera EXIF Frame Generator. It automatically reads the embedded EXIF metadata—camera model, focal length, aperture, shutter speed, and ISO—and places it cleanly along the bottom border for instant full-resolution export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How to add a Fujifilm, Leica, or Sony EXIF photo border online for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop any photo from your Fujifilm, Leica, Sony, Ricoh GR, Canon, Nikon, or smartphone onto this page. Classic EXIF is loaded by default—your camera model and shooting settings populate automatically, and you can choose Pure White or Warm Paper, keep Original or switch to 4:5 for Instagram, and click Export Image."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which camera brands and EXIF fields are automatically detected?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Recneo parses standard EXIF metadata from Leica, Fujifilm, Sony, Canon, Nikon, Hasselblad, Ricoh, Olympus, Panasonic, and smartphones (iPhone / Android), extracting camera model, focal length (or 35mm equivalent), aperture (f-stop), shutter speed, and ISO."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my photo has no EXIF data, like film scans or screenshots?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can type or edit both the Camera and Shooting Info fields directly in the right-hand Inspector, or clear them completely before exporting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on Android, Windows, Mac, and iPhone without installing an app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Unlike iOS-only EXIF frame apps, Recneo runs natively in any desktop or mobile browser with no download, sign-up, or watermark."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does adding an EXIF frame upload or compress my photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Rendering happens 100% locally in your browser using HTML5 Canvas, and you can export lossless PNG or high-quality JPEG (up to 100%) at original resolution."
+            }
+          }
+        ]
+      }
+    ]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" fetchpriority="high" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: #D6D4CE; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 10px; width: 10px; background: #0E0E0E; border-radius: 0px; margin-top: -4.5px; transition: transform 0.15s ease; }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+    input[type="range"]::-moz-range-track { height: 1px; background: #D6D4CE; }
+    input[type="range"]::-moz-range-thumb { height: 10px; width: 10px; background: #0E0E0E; border: none; border-radius: 0px; transition: transform 0.15s ease; }
+    summary::-webkit-details-marker { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+
+      <nav class="hidden sm:flex items-center gap-7 lg:gap-10 text-[13px] font-normal text-muted">
+        <a href="/photo-frame" class="text-ink font-medium whitespace-nowrap">Photo Frame</a>
+        <a href="/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">Remove EXIF</a>
+        <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
+      </nav>
+
+      <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/" class="py-2 text-left text-muted hover:text-ink">Home</a>
+        <a href="/photo-frame" class="py-2 text-left text-ink font-normal">Photo Frame</a>
+        <a href="/remove-exif" class="py-2 text-left text-muted hover:text-ink">Remove EXIF</a>
+        <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-5 pb-10 lg:pt-6 lg:pb-12">
+      <div class="mb-4 pb-3 border-b border-hairline/70 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h1 class="text-[20px] sm:text-[24px] font-light tracking-tight text-ink">Camera EXIF Frame Generator</h1>
+          <p class="text-[13px] font-light text-muted mt-0.5">Auto-read camera model, focal length, aperture, shutter speed &amp; ISO for Fujifilm, Leica, Sony, Ricoh, Canon &amp; Nikon locally in your browser.</p>
+        </div>
+        <p class="text-[11px] font-mono text-muted">Auto EXIF · Zero upload · Full-res PNG/JPEG</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left 70%: Template Switcher + Airy Gallery Canvas -->
+        <div class="lg:col-span-8 flex flex-col">
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-1 p-1 bg-stoneBg border border-hairline/80 overflow-x-auto no-scrollbar max-w-full" role="tablist" aria-label="Frame templates">
+              <button onclick="setWbTemplate('exif')" data-tpl="exif" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] bg-white text-ink font-medium shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all">Classic EXIF</button>
+              <button onclick="setWbTemplate('glass')" data-tpl="glass" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">Frosted Glass</button>
+              <button onclick="setWbTemplate('minimal')" data-tpl="minimal" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">Minimal White</button>
+              <button onclick="setWbTemplate('film')" data-tpl="film" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">Film</button>
+              <button onclick="setWbTemplate('editorial')" data-tpl="editorial" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">Editorial</button>
+              <button onclick="setWbTemplate('cinematic')" data-tpl="cinematic" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">Cinematic</button>
+              <button onclick="setWbTemplate('gallery')" data-tpl="gallery" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] text-muted hover:text-ink transition-all">Gallery Print</button>
+            </div>
+          </div>
+
+          <div
+            id="wb-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-[#F4F3EF] min-h-[440px] lg:min-h-[620px] p-8 sm:p-14 flex items-center justify-center relative overflow-hidden transition-colors"
+          >
+            <img id="wb-glass-bg" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" crossorigin="anonymous" alt="" aria-hidden="true" class="hidden absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60 transition-opacity duration-500" />
+            <div id="wb-frame" class="relative z-10 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.09)] transition-all duration-300 flex flex-col justify-center overflow-hidden max-w-full" style="padding: 28px 28px 20px 28px; background-color: #FFFFFF;">
+              <div id="wb-top-bar" class="hidden items-center justify-between text-[9px] font-mono mb-3"></div>
+              <div class="overflow-hidden flex-1 flex items-center justify-center bg-neutral-200/60">
+                <img id="wb-img" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=82" crossorigin="anonymous" alt="Camera EXIF frame preview" class="max-h-[430px] w-auto max-w-full object-contain block" />
+              </div>
+              <div id="wb-bottom-bar" class="hidden pt-3.5"></div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <label for="wb-file" class="inline-flex items-center gap-2 px-4 py-2 bg-stoneBg hover:bg-[#ECEAE4] border border-hairline text-[12px] text-ink cursor-pointer transition-colors">
+              <input id="wb-file" type="file" accept="image/*" onchange="handleFileSelect(event)" class="hidden" />
+              <svg class="w-3.5 h-3.5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
+              </svg>
+              <span>Select local photo</span>
+              <span class="text-muted font-light hidden sm:inline">· auto-reads camera EXIF</span>
+            </label>
+
+            <div class="flex items-center gap-3">
+              <span class="text-[11px] font-mono text-muted">Try sample</span>
+              <button onclick="setWbSample(0)" class="wb-s w-9 h-9 overflow-hidden border border-ink transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="Hasselblad sample"/></button>
+              <button onclick="setWbSample(1)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="Fujifilm sample"/></button>
+              <button onclick="setWbSample(2)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="Ricoh sample"/></button>
+              <button onclick="setWbSample(3)" class="wb-s w-9 h-9 overflow-hidden border border-transparent opacity-55 hover:opacity-100 transition-all"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=70" class="w-full h-full object-cover" alt="Leica sample"/></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 30%: Inspector -->
+        <aside class="lg:col-span-4 lg:pl-4 space-y-7">
+          <div class="hidden lg:flex items-center justify-between h-[38px] -mb-3 text-[11px] font-mono text-muted">
+            <span class="uppercase tracking-widest">EXIF Inspector</span>
+          </div>
+
+          <!-- Camera EXIF / Frame Metadata (Elevated first for /exif-frame) -->
+          <div id="wb-meta-section" class="pb-6 border-b border-hairline space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="wb-meta-heading" class="text-[11px] font-mono uppercase tracking-widest text-muted">Camera EXIF</span>
+              <div class="flex items-center gap-2.5">
+                <span id="wb-exif-badge" class="text-[10px] font-mono text-muted">Sample EXIF</span>
+                <button id="wb-exif-reset" type="button" onclick="resetTemplateMeta()" class="hidden text-[10px] font-mono text-ink underline underline-offset-2 hover:opacity-65 transition-opacity">Reset</button>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div id="wb-meta-row-1" class="space-y-1">
+                <label for="wb-meta-left" id="wb-meta-left-label" class="block text-[10px] font-mono text-muted">Camera</label>
+                <input id="wb-meta-left" type="text" maxlength="64" oninput="setMetaField('left', this.value)" placeholder="e.g. LEICA Q3" class="w-full py-1 bg-transparent text-[12px] font-mono text-ink border-b border-hairline focus:border-ink focus:outline-none transition-colors" />
+              </div>
+              <div id="wb-meta-row-2" class="space-y-1">
+                <label for="wb-meta-right" id="wb-meta-right-label" class="block text-[10px] font-mono text-muted">Shooting Info</label>
+                <input id="wb-meta-right" type="text" maxlength="80" oninput="setMetaField('right', this.value)" placeholder="e.g. 28mm · f/2.8 · 1/500s · ISO 100" class="w-full py-1 bg-transparent text-[12px] font-mono text-ink border-b border-hairline focus:border-ink focus:outline-none transition-colors" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Aspect Ratio -->
+          <div class="pb-6 border-b border-hairline space-y-3">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">Aspect Ratio</div>
+            <div class="flex items-center justify-between text-[12px] font-mono">
+              <button onclick="setWbRatio('original')" data-r="original" class="wb-r pb-1 text-ink border-b border-ink transition-all">Original</button>
+              <button onclick="setWbRatio('1:1')" data-r="1:1" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">1:1</button>
+              <button onclick="setWbRatio('4:5')" data-r="4:5" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">4:5</button>
+              <button onclick="setWbRatio('3:2')" data-r="3:2" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">3:2</button>
+              <button onclick="setWbRatio('16:9')" data-r="16:9" class="wb-r pb-1 text-muted border-b border-transparent hover:text-ink transition-all">16:9</button>
+            </div>
+          </div>
+
+          <!-- Border Color -->
+          <div class="pb-6 border-b border-hairline space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">Border Color</span>
+              <div class="flex items-center gap-2">
+                <label class="relative w-4 h-4 border border-neutral-300 cursor-pointer shrink-0 overflow-hidden hover:scale-105 transition-transform" title="Custom Color">
+                  <span id="wb-color-swatch" class="block w-full h-full" style="background-color: #FFFFFF;"></span>
+                  <input id="wb-color-picker" type="color" value="#FFFFFF" oninput="setWbColor(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" aria-label="Pick border color" />
+                </label>
+                <input id="wb-hex" type="text" maxlength="7" value="#FFFFFF" onchange="setWbColor(this.value)" class="w-[54px] text-right font-mono text-[11px] text-ink border-b border-hairline focus:outline-none uppercase" />
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="setWbColor('#FFFFFF')" title="Pure White" class="w-6 h-6 bg-[#FFFFFF] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#F6F4EE')" title="Warm Paper" class="w-6 h-6 bg-[#F6F4EE] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#E8E5DD')" title="Stone" class="w-6 h-6 bg-[#E8E5DD] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#1D1D1F')" title="Charcoal" class="w-6 h-6 bg-[#1D1D1F] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              <button onclick="setWbColor('#0B0B0C')" title="Obsidian" class="w-6 h-6 bg-[#0B0B0C] border border-neutral-300 hover:scale-105 transition-transform"></button>
+            </div>
+          </div>
+
+          <!-- Border Width -->
+          <div class="pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">Border Width</span>
+              <label class="text-[11px] text-muted flex items-center gap-1.5 cursor-pointer">
+                <input id="wb-ind-toggle" type="checkbox" onchange="toggleWbIndependent(this.checked)" class="accent-ink" />
+                <span>4 Sides</span>
+              </label>
+            </div>
+            <div id="wb-uni" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>Uniform</span><span id="wb-uni-val">8%</span>
+              </div>
+              <input id="wb-uni-range" type="range" min="0" max="25" value="8" oninput="setWbUniform(this.value)" class="w-full" />
+            </div>
+            <div id="wb-ind" class="hidden grid grid-cols-2 gap-4 text-[11px] font-mono text-muted">
+              <div><div class="flex justify-between mb-1"><span>Top</span><span id="v-t">28</span></div><input id="r-t" type="range" min="0" max="90" value="28" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>Right</span><span id="v-r">28</span></div><input id="r-r" type="range" min="0" max="90" value="28" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>Bottom</span><span id="v-b">20</span></div><input id="r-b" type="range" min="0" max="110" value="20" oninput="setWbInd()" class="w-full"/></div>
+              <div><div class="flex justify-between mb-1"><span>Left</span><span id="v-l">28</span></div><input id="r-l" type="range" min="0" max="90" value="28" oninput="setWbInd()" class="w-full"/></div>
+            </div>
+          </div>
+
+          <!-- Export Settings -->
+          <div class="pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">Export</span>
+              <div class="flex items-center gap-4 text-[12px] font-mono">
+                <button onclick="setExportFormat('jpeg')" data-fmt="jpeg" class="wb-fmt pb-0.5 text-ink border-b border-ink transition-all">JPEG</button>
+                <button onclick="setExportFormat('png')" data-fmt="png" class="wb-fmt pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all">PNG</button>
+              </div>
+            </div>
+            <div id="wb-quality-wrap" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>Quality</span><span id="wb-quality-val" class="text-ink">95%</span>
+              </div>
+              <input id="wb-quality-range" type="range" min="60" max="100" step="1" value="95" oninput="setExportQuality(this.value)" class="w-full" />
+            </div>
+            <div id="wb-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">
+              <span>Compression</span><span class="text-ink">Lossless</span>
+            </div>
+            <div class="space-y-1.5 pt-1 text-[11px] font-mono text-muted">
+              <div class="flex justify-between"><span>Source</span><span id="wb-img-meta">—</span></div>
+              <div class="flex justify-between"><span>Output</span><span id="wb-out-size" class="text-ink">—</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button id="wb-export-btn" onclick="exportFramedImage()" class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors">Export Image</button>
+            <p class="text-center font-mono text-[10px] text-muted">Local Browser Export · Zero Upload</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Below the Fold: Tailored EXIF Frame Guide & FAQ -->
+    <section class="border-t border-hairline mt-16 py-20 lg:py-28">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">Camera EXIF Framing Guide</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink">
+              <li>01 — Drop a local JPEG, PNG, WebP, or HEIC photo onto the canvas.</li>
+              <li>02 — Camera model, focal length, aperture, shutter &amp; ISO populate automatically (edit freely if needed).</li>
+              <li>03 — Fine-tune border tone, aspect ratio (4:5 for Instagram or Original), and export at full resolution.</li>
+            </ol>
+            <div class="pt-4 border-t border-hairline/70 space-y-2">
+              <div class="text-[10px] font-mono uppercase tracking-widest text-muted">Auto-Detected Camera Brands</div>
+              <p class="text-[11px] font-mono text-ink/80 leading-relaxed">FUJIFILM · LEICA · SONY · RICOH GR · HASSELBLAD · CANON · NIKON · OLYMPUS · PANASONIC · IPHONE</p>
+            </div>
+            <p class="text-[13px] font-light text-muted leading-relaxed pt-1">
+              Want a clean border without EXIF text, or need to strip hidden GPS coordinates before sharing? Try <a href="/white-border" class="text-ink underline underline-offset-2">White Border</a>, <a href="/exif-editor" class="text-ink underline underline-offset-2">EXIF Editor</a>, or <a href="/remove-gps" class="text-ink underline underline-offset-2">Remove Location &amp; GPS</a>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How can I add camera settings to my photos online?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Drop any photo into Recneo Camera EXIF Frame Generator. It automatically reads the embedded EXIF metadata—camera model, focal length, aperture, shutter speed, and ISO—and places it cleanly along the bottom border for instant full-resolution export.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How to add a Fujifilm, Leica, or Sony EXIF photo border online for free?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Drop any photo from your Fujifilm, Leica, Sony, Ricoh GR, Canon, Nikon, or smartphone onto this page. Classic EXIF is loaded by default—your camera model and shooting settings populate automatically, and you can choose Pure White or Warm Paper, keep Original or switch to 4:5 for Instagram, and click Export Image.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Which camera brands and EXIF fields are automatically detected?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Recneo parses standard EXIF metadata from Leica, Fujifilm, Sony, Canon, Nikon, Hasselblad, Ricoh, Olympus, Panasonic, and smartphones (iPhone / Android), extracting camera model, focal length (or 35mm equivalent), aperture (f-stop), shutter speed, and ISO.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>What if my photo has no EXIF data, like film scans or screenshots?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">You can type or edit both the Camera and Shooting Info fields directly in the right-hand Inspector, or clear them completely before exporting.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Does it work on Android, Windows, Mac, and iPhone without installing an app?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Yes. Unlike iOS-only EXIF frame apps, Recneo runs natively in any desktop or mobile browser with no download, sign-up, or watermark.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Does adding an EXIF frame upload or compress my photo?</span>
+                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">No. Rendering happens 100% locally in your browser using HTML5 Canvas, and you can export lossless PNG or high-quality JPEG (up to 100%) at original resolution.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">Make every frame yours. Privacy-first local browser photography tools.</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Frame</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/photo-frame" class="block text-left hover:text-ink transition-colors">All Frames</a></li>
+            <li><a href="/white-border" class="block text-left hover:text-ink transition-colors">White Border</a></li>
+            <li><a href="/exif-frame" class="block text-left text-ink font-normal">Camera EXIF Frame</a></li>
+            <li><a href="/film-frame" class="block text-left hover:text-ink transition-colors">35mm Film Border</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF Tools</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/remove-exif" class="block text-left hover:text-ink transition-colors">Remove EXIF</a></li>
+            <li><a href="/remove-gps" class="block text-left hover:text-ink transition-colors">Remove GPS</a></li>
+            <li><a href="/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF Editor</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100% Client-Side · Zero Upload</span>
+          <span class="text-hairline">|</span>
+          <span class="text-ink">EN</span>
+          <a href="/ja/exif-frame" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <a href="/ko/exif-frame" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script>window.RECNEO_STUDIO_CONFIG = { defaultTemplate: 'exif' };</script>
+  <script src="/frame-studio.js"></script>
+</body>
+</html>

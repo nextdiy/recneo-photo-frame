@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recneo — Free Camera EXIF Frame &amp; Film Border Generator</title>
+  <meta name="description" content="Free online camera EXIF frame, white photo border, 35mm film border, and editorial mat generator. No sign-up or upload—full-res export in any browser." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="Recneo — Free Camera EXIF Frame &amp; Film Border Generator" />
+  <meta property="og:description" content="Free online camera EXIF frame, white photo border, 35mm film border, and editorial mat generator. No sign-up or upload—full-res export in any browser." />
+  <meta property="og:url" content="https://recneo.com/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Recneo — Free Camera EXIF Frame &amp; Film Border Generator" />
+  <meta name="twitter:description" content="Free online camera EXIF frame, white photo border, 35mm film border, and editorial mat generator. No sign-up or upload—full-res export in any browser." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Recneo",
+      "alternateName": "Recneo Camera EXIF Frame & Photo Border Generator",
+      "url": "https://recneo.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+      "browserRequirements": "Requires a modern web browser with HTML5 Canvas support.",
+      "description": "Free online camera EXIF frame, minimal white photo border, 35mm film border, and editorial mat generator with full-resolution local browser export and no server upload.",
+      "featureList": [
+        "Minimal White photo border",
+        "Classic EXIF camera frame with automatic local EXIF metadata reading",
+        "2.39:1 Cinematic matte",
+        "35mm Film negative border",
+        "Editorial monograph mat",
+        "Frosted Glass blur border",
+        "Gallery Print exhibition frame",
+        "Original, 1:1, 4:5, 3:2, and 16:9 aspect ratios",
+        "Full-resolution lossless PNG and custom JPEG local browser export"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Typography: Inter (Swiss Grotesk), Instrument Serif (Editorial Accents), JetBrains Mono (EXIF) -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=960&q=80" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+            studioPanel: '#111113',
+            studioLine: '#222225',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ultra-minimal range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 1px;
+      background: #D6D4CE;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      width: 10px;
+      background: #0E0E0E;
+      border-radius: 0px;
+      margin-top: -4.5px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 1px;
+      background: #D6D4CE;
+    }
+    input[type="range"]::-moz-range-thumb {
+      height: 10px;
+      width: 10px;
+      background: #0E0E0E;
+      border: none;
+      border-radius: 0px;
+      transition: transform 0.15s ease;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- NAVIGATION (64px, Ultra-Clean Architectural Header)                   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <!-- Left: Wordmark -->
+      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">
+        RECNEO
+      </a>
+
+      <!-- Right: 3 Core Tools (Tablet & Desktop) -->
+      <nav class="hidden sm:flex items-center gap-7 lg:gap-10 text-[13px] font-normal text-muted">
+        <a href="/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">Photo Frame</a>
+        <a href="/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">Remove EXIF</a>
+        <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
+      </nav>
+
+      <!-- Mobile Hamburger (< 640px) -->
+      <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/photo-frame" class="py-2 text-left text-ink font-normal">Photo Frame</a>
+        <a href="/remove-exif" class="py-2 text-left text-muted hover:text-ink">Remove EXIF</a>
+        <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HOMEPAGE (#/)                                                 -->
+  <!-- ===================================================================== -->
+  <main id="view-home">
+
+    <!-- 1. HERO — Full-Viewport Asymmetric Gallery Showcase -->
+    <section class="min-h-[calc(100vh-64px)] flex items-center border-b border-hairline bg-white">
+      <div class="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+
+          <!-- Left Column (Compact, Quiet, ~40%) -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-4">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">FREE ONLINE CAMERA EXIF FRAME STUDIO</div>
+              <h1 class="text-[48px] sm:text-[62px] lg:text-[72px] font-light tracking-tightest leading-[1.01] text-ink">
+                Make every<br/>frame yours.
+              </h1>
+            </div>
+
+            <p class="text-[15px] sm:text-[16px] font-light text-muted leading-relaxed max-w-[380px]">
+              Camera EXIF frames, minimal white borders, 35mm film frames, and editorial mats—free in your browser with no sign-up or upload.
+            </p>
+
+            <div class="flex items-center gap-8 pt-2">
+              <a href="/photo-frame" class="px-7 py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 transition-colors">
+                Start Creating
+              </a>
+              <button onclick="scrollToHomeSection('templates')" class="text-[13px] text-ink hover:opacity-60 transition-opacity flex items-center gap-2">
+                <span>Explore Templates</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column (Dominant Museum Exhibition Mat, ~60%) -->
+          <div class="lg:col-span-7">
+            <div class="bg-matBg p-8 sm:p-14 lg:p-16 flex items-center justify-center min-h-[400px] sm:min-h-[540px] transition-all duration-500">
+              <div id="hero-frame" class="w-full max-w-[490px] bg-white p-7 sm:p-9 shadow-[0_24px_64px_rgba(0,0,0,0.07)] transition-all duration-500">
+                <!-- Editorial Top -->
+                <div id="hero-ed-top" class="hidden justify-between text-[9px] font-mono tracking-widest text-muted mb-3">
+                  <span>PLATE 04</span>
+                  <span>KYOTO</span>
+                </div>
+                <!-- Film Top -->
+                <div id="hero-film-top" class="hidden justify-between text-[9px] font-mono text-amber-400/75 mb-2.5">
+                  <span>KODAK PORTRA 400</span>
+                  <span>36A</span>
+                </div>
+
+                <!-- Photograph -->
+                <div class="overflow-hidden bg-neutral-200 aspect-[4/3]">
+                  <img
+                    src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=960&q=80"
+                    alt="Kyoto morning light"
+                    width="960"
+                    height="720"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="w-full h-full object-cover"
+                    onerror="this.src='https://placehold.co/1400x1050/e6e4df/787672?text=Recneo'"
+                  />
+                </div>
+
+                <!-- EXIF Footer -->
+                <div id="hero-exif" class="hidden items-center justify-between pt-4 text-[10px] font-mono">
+                  <span class="font-medium tracking-wider text-ink">LEICA Q3</span>
+                  <span class="text-muted">28mm · f/2.8 · 1/500s · ISO 100</span>
+                </div>
+
+                <!-- Editorial Footer -->
+                <div id="hero-ed-bottom" class="hidden items-baseline justify-between pt-4">
+                  <span class="font-serif italic text-[19px] text-ink">Higashiyama, 06:40</span>
+                  <span class="text-[9px] font-mono text-muted">35.00° N</span>
+                </div>
+
+                <!-- Film Footer -->
+                <div id="hero-film-bottom" class="hidden justify-between text-[9px] font-mono text-amber-400/65 mt-2.5">
+                  <span>▶ 36</span>
+                  <span>35MM NEGATIVE</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Ultra-Clean Text-Only Tabs -->
+            <div class="mt-6 flex items-center justify-center gap-8 sm:gap-10 text-[13px]">
+              <button onclick="setHeroMode('minimal')" data-hero="minimal" class="hero-tab pb-1.5 text-ink border-b border-ink transition-all">Minimal</button>
+              <button onclick="setHeroMode('exif')" data-hero="exif" class="hero-tab pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">EXIF</button>
+              <button onclick="setHeroMode('film')" data-hero="film" class="hero-tab pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Film</button>
+              <button onclick="setHeroMode('editorial')" data-hero="editorial" class="hero-tab pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Editorial</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPLORE TOOLS — Visual-Only 3x2 Exhibition Grid -->
+    <section id="tools" class="py-28 lg:py-40 border-b border-hairline bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="mb-16 lg:mb-20">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-muted mb-3">RECNEO TOOLS</div>
+          <h2 class="text-[32px] sm:text-[42px] font-light tracking-tighter text-ink">Free camera EXIF frame &amp; border tools.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
+
+          <!-- 1. White Border -->
+          <article onclick="navigateTo('white-border')" class="group cursor-pointer">
+            <div class="bg-stoneBg aspect-[4/3] p-8 flex items-center justify-center mb-4 overflow-hidden">
+              <div class="bg-white p-5 shadow-sm w-full h-full flex items-center justify-center transition-transform duration-700 group-hover:scale-[1.02]">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Minimal white photo border frame example" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x900/e6e4df/787672?text=White+Border'"/>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[14px]">
+              <span class="text-ink">White Border</span>
+            </div>
+          </article>
+
+          <!-- 2. EXIF Frame -->
+          <article onclick="navigateTo('white-border', 'exif')" class="group cursor-pointer">
+            <div class="bg-stoneBg aspect-[4/3] p-8 flex items-center justify-center mb-4 overflow-hidden">
+              <div class="bg-white p-3.5 pb-2.5 shadow-sm w-full h-full flex flex-col transition-transform duration-700 group-hover:scale-[1.02]">
+                <div class="flex-1 overflow-hidden bg-neutral-200">
+                  <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Camera EXIF photo frame with lens and shooting settings" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x900/e6e4df/787672?text=EXIF+Frame'"/>
+                </div>
+                <div class="pt-2.5 flex justify-between text-[8px] font-mono">
+                  <span class="text-ink font-medium tracking-wider">FUJIFILM GFX</span>
+                  <span class="text-muted">50mm · f/4 · 1/500s</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[14px]">
+              <span class="text-ink">EXIF Frame</span>
+            </div>
+          </article>
+
+          <!-- 3. Film Frame -->
+          <article onclick="navigateTo('white-border', 'film')" class="group cursor-pointer">
+            <div class="bg-stoneBg aspect-[4/3] p-8 flex items-center justify-center mb-4 overflow-hidden">
+              <div class="bg-[#121214] px-3.5 py-3 shadow-sm w-full h-full flex flex-col justify-between transition-transform duration-700 group-hover:scale-[1.02]">
+                <div class="flex justify-between text-[7px] font-mono text-amber-400/75">
+                  <span>ILFORD HP5</span><span>36A</span>
+                </div>
+                <div class="flex-1 my-1.5 overflow-hidden">
+                  <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=800&q=80" alt="35mm film negative border photo frame" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x900/1a1a1a/787672?text=Film+Frame'"/>
+                </div>
+                <div class="flex justify-between text-[7px] font-mono text-amber-400/65">
+                  <span>▶ 36</span><span>35MM</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[14px]">
+              <span class="text-ink">Film Frame</span>
+            </div>
+          </article>
+
+          <!-- 4. Polaroid Frame (Coming Soon) -->
+          <article class="cursor-default" aria-disabled="true">
+            <div class="bg-stoneBg aspect-[4/3] p-6 flex items-center justify-center mb-4 overflow-hidden opacity-75">
+              <div class="bg-[#FAF9F6] p-2.5 pb-7 shadow-sm h-full aspect-[4/4.8] flex flex-col">
+                <div class="flex-1 overflow-hidden">
+                  <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Polaroid Frame" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/900x1100/e6e4df/787672?text=Polaroid'"/>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[14px]">
+              <span class="text-muted">Polaroid Frame</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Soon</span>
+            </div>
+          </article>
+
+          <!-- 5. Blur Border -->
+          <article onclick="navigateTo('tools', 'glass')" class="group cursor-pointer">
+            <div class="bg-stoneBg aspect-[4/3] p-8 flex items-center justify-center mb-4 overflow-hidden">
+              <div class="relative w-full h-full overflow-hidden flex items-center justify-center p-5 transition-transform duration-700 group-hover:scale-[1.02]">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="" class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl brightness-90" aria-hidden="true"/>
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Frosted glass blur photo border frame" class="relative z-10 max-h-full max-w-full object-cover shadow-lg" onerror="this.src='https://placehold.co/1200x900/e6e4df/787672?text=Blur+Border'"/>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[14px]">
+              <span class="text-ink">Blur Border</span>
+            </div>
+          </article>
+
+          <!-- 6. Camera Watermark (Coming Soon) -->
+          <article class="cursor-default" aria-disabled="true">
+            <div class="bg-stoneBg aspect-[4/3] p-8 flex items-center justify-center mb-4 overflow-hidden opacity-75">
+              <div class="relative w-full h-full overflow-hidden shadow-sm">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Camera Watermark" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x900/e6e4df/787672?text=Watermark'"/>
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/65 to-transparent px-4 py-3 flex justify-between items-center text-white">
+                  <span class="text-[9px] font-medium tracking-[0.22em]">LEICA M11</span>
+                  <span class="text-[8px] font-mono text-white/80">35mm f/1.4</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[14px]">
+              <span class="text-muted">Camera Watermark</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Soon</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ONE PHOTO. ENDLESS EXPRESSIONS. — Full-Width Gallery Centerpiece -->
+    <section class="py-28 lg:py-40 border-b border-hairline bg-stoneBg">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <h2 class="text-center text-[32px] sm:text-[44px] font-light tracking-tighter text-ink mb-14 lg:mb-16">
+          One photo. Endless expressions.
+        </h2>
+
+        <!-- Spacious Exhibition Stage -->
+        <div class="relative flex items-center justify-center min-h-[420px] sm:min-h-[580px] p-6 sm:p-12 overflow-hidden bg-[#EFECE6]">
+          <img loading="lazy" decoding="async"
+            id="expr-glass-bg"
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+            alt=""
+            class="hidden absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-55 transition-opacity duration-500"
+            aria-hidden="true"
+          />
+
+          <div id="expr-frame" class="relative z-10 w-full max-w-[680px] bg-white p-8 sm:p-12 shadow-[0_28px_72px_rgba(0,0,0,0.08)] transition-all duration-500">
+            <div id="expr-top" class="hidden justify-between text-[9px] font-mono mb-3"></div>
+            <div class="overflow-hidden bg-neutral-200 aspect-[3/2]">
+              <img loading="lazy" decoding="async"
+                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+                alt="Yosemite dusk"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/1400x933/e6e4df/787672?text=Yosemite'"
+              />
+            </div>
+            <div id="expr-bottom" class="hidden pt-4"></div>
+          </div>
+        </div>
+
+        <!-- 8 Minimal Text Buttons -->
+        <div class="mt-10 flex items-center justify-start sm:justify-center gap-7 sm:gap-9 overflow-x-auto no-scrollbar pb-2 text-[13px]">
+          <button onclick="setExpression('original')" data-expr="original" class="expr-tab shrink-0 pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Original</button>
+          <button onclick="setExpression('minimal')" data-expr="minimal" class="expr-tab shrink-0 pb-1.5 text-ink border-b border-ink transition-all">Minimal White</button>
+          <button onclick="setExpression('exif')" data-expr="exif" class="expr-tab shrink-0 pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Classic EXIF</button>
+          <button onclick="setExpression('cinematic')" data-expr="cinematic" class="expr-tab shrink-0 pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Cinematic</button>
+          <button onclick="setExpression('film')" data-expr="film" class="expr-tab shrink-0 pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Film</button>
+          <button onclick="setExpression('editorial')" data-expr="editorial" class="expr-tab shrink-0 pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Editorial</button>
+          <button onclick="setExpression('glass')" data-expr="glass" class="expr-tab shrink-0 pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Frosted Glass</button>
+          <button onclick="setExpression('gallery')" data-expr="gallery" class="expr-tab shrink-0 pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all">Gallery Print</button>
+        </div>
+        <div class="mt-6 text-center">
+          <button id="expr-open-btn" onclick="openCurrentExpression()" class="text-[12px] font-mono text-muted hover:text-ink transition-colors">
+            Open Minimal White →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RECNEO STUDIO PRO — Full-Width Deep Obsidian (#0B0B0C) -->
+    <section id="studio" class="py-28 lg:py-40 bg-obsidian text-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <!-- Centered Minimal Header -->
+        <div class="text-center max-w-[640px] mx-auto mb-16 lg:mb-20 space-y-4">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-neutral-500">RECNEO STUDIO — PRO</div>
+          <h2 class="text-[34px] sm:text-[48px] font-light tracking-tightest leading-[1.08] text-white">
+            More than a frame. A creative studio.
+          </h2>
+          <p class="text-[15px] font-light text-neutral-400">
+            Layers, typography, camera metadata, and glass materials.
+          </p>
+        </div>
+
+        <!-- Realistic Dark-Mode Pro Desktop Showcase -->
+        <div class="bg-studioPanel border border-studioLine overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.75)]">
+          <!-- Top Bar -->
+          <div class="h-11 px-4 border-b border-studioLine flex items-center justify-between text-[11px] font-mono">
+            <div class="flex items-center gap-3">
+              <div class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-neutral-800"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-neutral-800"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-neutral-800"></span>
+              </div>
+              <span id="studio-filename" class="text-neutral-400 ml-2">DSCF4821.RAF</span>
+            </div>
+            <button onclick="openPreviewModal('Recneo Studio PRO', 'This is an interactive interface preview of Recneo Studio PRO. Local layer rendering and desktop builds are currently in development.')" class="px-3 py-1 border border-neutral-700 text-neutral-200 hover:bg-white hover:text-ink transition-colors">
+              Export (Preview)
+            </button>
+          </div>
+
+          <!-- 3-Column Workspace -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+            <!-- Left Sidebar: Narrow Clean Layer List -->
+            <div class="lg:col-span-2 border-b lg:border-b-0 lg:border-r border-studioLine p-4 bg-[#0E0E10] text-[12px]">
+              <div class="text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-4">Layers</div>
+              <div class="space-y-2">
+                <label class="flex items-center justify-between py-1.5 text-neutral-300 cursor-pointer hover:text-white">
+                  <span>EXIF Metadata</span>
+                  <input type="checkbox" checked onchange="toggleStudioLayer('exif', this.checked)" class="accent-white cursor-pointer" />
+                </label>
+                <label class="flex items-center justify-between py-1.5 text-neutral-300 cursor-pointer hover:text-white">
+                  <span>Signature</span>
+                  <input type="checkbox" checked onchange="toggleStudioLayer('sig', this.checked)" class="accent-white cursor-pointer" />
+                </label>
+                <label class="flex items-center justify-between py-1.5 text-neutral-300 cursor-pointer hover:text-white">
+                  <span>Frosted Glass Bar</span>
+                  <input type="checkbox" checked onchange="toggleStudioLayer('glass', this.checked)" class="accent-white cursor-pointer" />
+                </label>
+                <div class="flex items-center justify-between py-1.5 text-neutral-500">
+                  <span>Photo</span>
+                  <span class="text-[10px] font-mono">●</span>
+                </div>
+                <label class="flex items-center justify-between py-1.5 text-neutral-300 cursor-pointer hover:text-white">
+                  <span>Canvas Mat</span>
+                  <input type="checkbox" checked onchange="toggleStudioLayer('mat', this.checked)" class="accent-white cursor-pointer" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Center: Large Crisp Canvas -->
+            <div class="lg:col-span-8 bg-[#09090A] p-8 sm:p-14 flex items-center justify-center">
+              <div id="studio-mat" class="w-full max-w-[440px] bg-[#F5F4F0] p-7 sm:p-9 shadow-2xl transition-colors duration-300">
+                <div class="relative overflow-hidden aspect-[4/4.5] bg-neutral-900">
+                  <img loading="lazy" decoding="async"
+                    id="studio-img"
+                    src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+                    alt="Studio canvas"
+                    class="w-full h-full object-cover"
+                    onerror="this.src='https://placehold.co/1000x1125/1a1a1a/787672?text=Studio'"
+                  />
+                  <!-- Frosted Glass Bar Overlay -->
+                  <div id="studio-layer-glass" class="absolute bottom-3 inset-x-3 bg-white/70 backdrop-blur-md px-3.5 py-2 flex items-center justify-between text-ink transition-opacity duration-200">
+                    <span id="studio-layer-sig" class="font-serif italic text-[14px]">Kyoto, Autumn</span>
+                    <span id="studio-layer-exif" class="font-mono text-[9px] text-ink/80">35mm · f/2 · 1/500s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sidebar: Minimal Numeric Readouts -->
+            <div class="lg:col-span-2 border-t lg:border-t-0 lg:border-l border-studioLine p-4 bg-[#0E0E10] text-[11px] font-mono space-y-5">
+              <div class="text-[10px] uppercase tracking-widest text-neutral-500">Properties</div>
+              <div class="space-y-3 text-neutral-400">
+                <div class="flex justify-between"><span>Ratio</span><span class="text-white">4:5</span></div>
+                <div class="flex justify-between"><span>Padding</span><span class="text-white">48 px</span></div>
+                <div class="flex justify-between"><span>Type</span><span class="text-white">Serif</span></div>
+                <div class="flex justify-between"><span>Glass Blur</span><span class="text-white">16 px</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Filmstrip -->
+          <div class="h-14 px-4 border-t border-studioLine bg-[#0E0E10] flex items-center justify-center gap-3">
+            <button onclick="setStudioPhoto(0)" class="studio-thumb w-10 h-9 overflow-hidden border border-white opacity-100 transition-all">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=200&q=70" alt="Thumb 1" class="w-full h-full object-cover"/>
+            </button>
+            <button onclick="setStudioPhoto(1)" class="studio-thumb w-10 h-9 overflow-hidden border border-studioLine opacity-45 hover:opacity-100 transition-all">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=200&q=70" alt="Thumb 2" class="w-full h-full object-cover"/>
+            </button>
+            <button onclick="setStudioPhoto(2)" class="studio-thumb w-10 h-9 overflow-hidden border border-studioLine opacity-45 hover:opacity-100 transition-all">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=200&q=70" alt="Thumb 3" class="w-full h-full object-cover"/>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DISCOVER TEMPLATES — Unified 7-Template Collection (Synced with Tools) -->
+    <section id="templates" class="py-28 lg:py-40 border-b border-hairline bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 lg:mb-16">
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted mb-3">7 BUILT-IN PRESETS</div>
+            <h2 class="text-[32px] sm:text-[42px] font-light tracking-tighter text-ink">Templates</h2>
+          </div>
+          <div class="flex flex-wrap gap-6 text-[13px]" id="tpl-filter-bar">
+            <button onclick="filterTemplates('All')" data-f="All" class="tpl-f pb-1 text-ink border-b border-ink transition-colors">All</button>
+            <button onclick="filterTemplates('Minimal')" data-f="Minimal" class="tpl-f pb-1 text-muted border-b border-transparent hover:text-ink transition-colors">Minimal</button>
+            <button onclick="filterTemplates('EXIF')" data-f="EXIF" class="tpl-f pb-1 text-muted border-b border-transparent hover:text-ink transition-colors">EXIF</button>
+            <button onclick="filterTemplates('Cinema & Film')" data-f="Cinema & Film" class="tpl-f pb-1 text-muted border-b border-transparent hover:text-ink transition-colors">Cinema &amp; Film</button>
+            <button onclick="filterTemplates('Editorial')" data-f="Editorial" class="tpl-f pb-1 text-muted border-b border-transparent hover:text-ink transition-colors">Editorial</button>
+            <button onclick="filterTemplates('Exhibition')" data-f="Exhibition" class="tpl-f pb-1 text-muted border-b border-transparent hover:text-ink transition-colors">Exhibition</button>
+          </div>
+        </div>
+
+        <div id="templates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12"></div>
+      </div>
+    </section>
+
+    <!-- 6. BUILT FOR PHOTOGRAPHERS — Swiss Typographic Split (Zero Cards) -->
+    <section class="py-28 lg:py-40 border-b border-hairline bg-stoneBg">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
+          <!-- Left: Quiet B&W Photo + Headline -->
+          <div class="lg:col-span-5 space-y-10">
+            <h2 class="text-[34px] sm:text-[44px] font-light tracking-tighter text-ink leading-[1.08]">
+              Built for<br/>photographers.
+            </h2>
+            <div class="bg-white p-5 border border-hairline">
+              <img loading="lazy" decoding="async"
+                src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80"
+                alt="Camera detail"
+                class="w-full aspect-[4/3] object-cover grayscale"
+                onerror="this.src='https://placehold.co/1200x900/e6e4df/787672?text=Photography'"
+              />
+            </div>
+          </div>
+
+          <!-- Right: 6 Crisp Hairline Rows -->
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline lg:mt-4">
+            <div class="py-6 flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-5 sm:gap-6 min-w-0">
+                <span class="font-mono text-[11px] text-muted shrink-0">01</span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                  <span class="text-[16px] text-ink">Privacy-first</span>
+                  <span class="text-[14px] text-muted font-light">Local browser processing—no upload, no sign-up, any device.</span>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-ink shrink-0">Active</span>
+            </div>
+
+            <div class="py-6 flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-5 sm:gap-6 min-w-0">
+                <span class="font-mono text-[11px] text-muted shrink-0">02</span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                  <span class="text-[16px] text-ink">Original resolution</span>
+                  <span class="text-[14px] text-muted font-light">Full-res lossless PNG &amp; custom JPEG export.</span>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-ink shrink-0">Active</span>
+            </div>
+
+            <div class="py-6 flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-5 sm:gap-6 min-w-0">
+                <span class="font-mono text-[11px] text-muted shrink-0">03</span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                  <span class="text-[16px] text-ink">EXIF-aware</span>
+                  <span class="text-[14px] text-muted font-light">Automatic local EXIF reading &amp; custom editing.</span>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-ink shrink-0">Active</span>
+            </div>
+
+            <div class="py-6 flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-5 sm:gap-6 min-w-0">
+                <span class="font-mono text-[11px] text-muted shrink-0">04</span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                  <span class="text-[16px] text-ink">Batch workflow</span>
+                  <span class="text-[14px] text-muted font-light">Frame entire sets.</span>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-muted shrink-0">Planned</span>
+            </div>
+
+            <div class="py-6 flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-5 sm:gap-6 min-w-0">
+                <span class="font-mono text-[11px] text-muted shrink-0">05</span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                  <span class="text-[16px] text-ink">Custom typography</span>
+                  <span class="text-[14px] text-muted font-light">Refined editorial typefaces.</span>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-ink shrink-0">Preview</span>
+            </div>
+
+            <div class="py-6 flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-5 sm:gap-6 min-w-0">
+                <span class="font-mono text-[11px] text-muted shrink-0">06</span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                  <span class="text-[16px] text-ink">Creative freedom</span>
+                  <span class="text-[14px] text-muted font-light">Freeform layer studio.</span>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-muted shrink-0">Planned</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PHOTOGRAPHY GALLERY — Online Museum Exhibition -->
+    <section id="gallery" class="py-28 lg:py-40 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-16 lg:mb-20">
+          <h2 class="text-[32px] sm:text-[42px] font-light tracking-tighter text-ink">Gallery</h2>
+          <p class="font-serif italic text-[20px] text-muted">Every photograph deserves its own expression.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14">
+          <!-- 01 Landscape -->
+          <figure class="md:col-span-7 flex flex-col">
+            <div class="bg-stoneBg p-8 sm:p-12 flex-1 flex items-center">
+              <div class="bg-white p-5 shadow-sm w-full">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Landscape" class="w-full aspect-[16/10] object-cover"/>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-[11px] font-mono text-muted">01 — Landscape</figcaption>
+          </figure>
+
+          <!-- 02 Portrait -->
+          <figure class="md:col-span-5 flex flex-col">
+            <div class="bg-stoneBg p-8 sm:p-12 flex-1 flex items-center">
+              <div class="bg-[#FAF9F6] p-4 pb-10 shadow-sm w-full">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Portrait" class="w-full aspect-[4/5] object-cover"/>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-[11px] font-mono text-muted">02 — Portrait</figcaption>
+          </figure>
+
+          <!-- 03 Street -->
+          <figure class="md:col-span-4 flex flex-col">
+            <div class="bg-stoneBg p-7 flex-1 flex items-center">
+              <div class="bg-white p-3.5 pb-2.5 shadow-sm w-full">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=800&q=80" alt="Street" class="w-full aspect-[4/5] object-cover"/>
+                <div class="pt-2.5 flex justify-between text-[8px] font-mono text-muted">
+                  <span class="text-ink">RICOH GR III</span><span>28mm</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-[11px] font-mono text-muted">03 — Street</figcaption>
+          </figure>
+
+          <!-- 04 Architecture -->
+          <figure class="md:col-span-4 flex flex-col">
+            <div class="bg-stoneBg p-7 flex-1 flex items-center">
+              <div class="bg-white p-5 shadow-sm w-full">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Architecture" class="w-full aspect-[4/5] object-cover"/>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-[11px] font-mono text-muted">04 — Architecture</figcaption>
+          </figure>
+
+          <!-- 05 Black & White -->
+          <figure class="md:col-span-4 flex flex-col">
+            <div class="bg-stoneBg p-7 flex-1 flex items-center">
+              <div class="bg-[#111112] p-5 shadow-sm w-full">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="Black & White" class="w-full aspect-[4/5] object-cover grayscale contrast-125"/>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-[11px] font-mono text-muted">05 — Black & White</figcaption>
+          </figure>
+
+          <!-- 06 Analog -->
+          <figure class="md:col-span-12">
+            <div class="bg-[#121214] p-8 sm:p-12">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Analog" class="w-full aspect-[21/9] object-cover"/>
+            </div>
+            <figcaption class="mt-3 text-[11px] font-mono text-muted">06 — Analog</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CTA — Full-Bleed Atmospheric Statement -->
+    <section class="relative bg-obsidian text-white overflow-hidden">
+      <img loading="lazy" decoding="async"
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+        alt="Mountain horizon"
+        class="absolute inset-0 w-full h-full object-cover opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/30"></div>
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-36 sm:py-48 text-center">
+        <h2 class="text-[40px] sm:text-[60px] font-light tracking-tightest leading-[1.05] mb-10">
+          Ready to frame your photos?
+        </h2>
+        <a href="/photo-frame" class="inline-block px-8 py-3.5 bg-white text-ink text-[13px] tracking-wide hover:bg-neutral-200 transition-colors">
+          Explore Recneo
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER — Minimalist 3-Column                                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <!-- Brand -->
+        <div class="col-span-2 space-y-3">
+          <a href="/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">Make every frame yours. Privacy-first local browser photography tools.</div>
+        </div>
+
+        <!-- Photo Frame -->
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Frame</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/photo-frame" class="block text-left text-ink font-normal hover:opacity-65 transition-opacity">All Frames</a></li>
+            <li><a href="/white-border" class="block text-left hover:text-ink transition-colors">White Border</a></li>
+            <li><a href="/exif-frame" class="block text-left hover:text-ink transition-colors">Camera EXIF Frame</a></li>
+            <li><a href="/film-frame" class="block text-left hover:text-ink transition-colors">35mm Film Border</a></li>
+          </ul>
+        </div>
+
+        <!-- EXIF Tools -->
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF Tools</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/remove-exif" class="block text-left hover:text-ink transition-colors">Remove EXIF</a></li>
+            <li><a href="/remove-gps" class="block text-left hover:text-ink transition-colors">Remove GPS</a></li>
+            <li><a href="/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF Editor</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100% Client-Side · Zero Upload</span>
+          <span class="text-hairline">|</span>
+          <span class="text-ink">EN</span>
+          <a href="/ja/" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <a href="/ko/" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL MODALS & TOAST                                                -->
+  <!-- ===================================================================== -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-6" onclick="if(event.target===this) closePreviewModal()">
+    <div class="bg-white border border-hairline max-w-md w-full p-8 space-y-5 shadow-2xl">
+      <div class="flex justify-between items-center">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-muted">Preview</span>
+        <button onclick="closePreviewModal()" class="text-muted hover:text-ink text-[14px]">✕</button>
+      </div>
+      <h3 id="pm-title" class="text-[20px] font-light text-ink"></h3>
+      <p id="pm-body" class="text-[13px] font-light text-muted leading-relaxed"></p>
+      <div class="pt-2 flex justify-end text-[12px]">
+        <button onclick="closePreviewModal(); navigateTo('tools');" class="px-5 py-2.5 bg-ink text-white hover:bg-neutral-800 transition-colors">Try White Border</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pricing-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-6" onclick="if(event.target===this) closePricingModal()">
+    <div class="bg-white border border-hairline max-w-xl w-full p-8 shadow-2xl">
+      <div class="flex justify-between items-center pb-5 border-b border-hairline mb-6">
+        <span class="text-[18px] font-light text-ink">Pricing — Preview</span>
+        <button onclick="closePricingModal()" class="text-muted hover:text-ink">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="border border-hairline p-6 space-y-4">
+          <div class="text-[11px] font-mono uppercase text-muted">Recneo Tools</div>
+          <div class="text-[28px] font-light text-ink">Free</div>
+          <p class="text-[12px] font-light text-muted">Essential browser framing tools.</p>
+        </div>
+        <div class="bg-obsidian text-white p-6 space-y-4">
+          <div class="text-[11px] font-mono uppercase text-neutral-400">Recneo Studio PRO</div>
+          <div class="text-[28px] font-light">Planned</div>
+          <p class="text-[12px] font-light text-neutral-400">Layer studio, materials, batch export.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Routing
+    function navigateTo(view, template) {
+      if (view === 'white-border' || view === 'tools') {
+        if (template === 'exif') { window.location.href = '/exif-frame'; return; }
+        if (template === 'film') { window.location.href = '/film-frame'; return; }
+        if (template === 'minimal' || (view === 'white-border' && !template)) { window.location.href = '/white-border'; return; }
+        window.location.href = template ? `/photo-frame?template=${encodeURIComponent(template)}` : '/photo-frame';
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToHomeSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.location.hash === '#/tools/white-border') {
+        window.location.href = '/white-border';
+        return;
+      }
+      renderTemplates('All');
+    });
+
+    // 2. Menus & Modals
+    function closeAllDropdowns() {
+      const td = document.getElementById('tools-dropdown');
+      const ld = document.getElementById('lang-dropdown');
+      if (td) td.classList.add('hidden');
+      if (ld) ld.classList.add('hidden');
+    }
+    document.addEventListener('click', closeAllDropdowns);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+        closePreviewModal();
+        closePricingModal();
+      }
+    });
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+    function setLanguage(code, label) {
+      document.getElementById('nav-lang-code').textContent = code;
+      const footerSel = document.getElementById('footer-lang-select');
+      if (footerSel && footerSel.value !== code) footerSel.value = code;
+      closeAllDropdowns();
+      showToast(code === 'EN' ? 'Language: English' : `${label} (${code}) — reserved for release`);
+    }
+
+    function openToolNotice(name) {
+      closeAllDropdowns();
+      openPreviewModal(name, `${name} is planned in the Recneo tool suite. Explore the interactive White Border prototype now.`);
+    }
+
+    function openPreviewModal(title, body) {
+      document.getElementById('pm-title').textContent = title;
+      document.getElementById('pm-body').textContent = body;
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+    function closePreviewModal() { document.getElementById('preview-modal').classList.add('hidden'); }
+    function openPricingModal() { document.getElementById('pricing-modal').classList.remove('hidden'); }
+    function closePricingModal() { document.getElementById('pricing-modal').classList.add('hidden'); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    // 3. Hero Switcher
+    function setHeroMode(mode) {
+      const frame = document.getElementById('hero-frame');
+      const els = ['hero-exif', 'hero-ed-top', 'hero-ed-bottom', 'hero-film-top', 'hero-film-bottom'].map(id => document.getElementById(id));
+      els.forEach(el => { el.classList.add('hidden'); el.classList.remove('flex'); });
+
+      frame.className = 'w-full max-w-[490px] shadow-[0_24px_64px_rgba(0,0,0,0.07)] transition-all duration-500';
+      if (mode === 'minimal') {
+        frame.classList.add('bg-white', 'p-7', 'sm:p-9');
+      } else if (mode === 'exif') {
+        frame.classList.add('bg-white', 'p-6', 'pb-4');
+        document.getElementById('hero-exif').classList.replace('hidden', 'flex');
+      } else if (mode === 'film') {
+        frame.classList.add('bg-[#121214]', 'px-4', 'py-3.5');
+        document.getElementById('hero-film-top').classList.replace('hidden', 'flex');
+        document.getElementById('hero-film-bottom').classList.replace('hidden', 'flex');
+      } else if (mode === 'editorial') {
+        frame.classList.add('bg-[#FAF9F6]', 'p-7', 'border', 'border-hairline');
+        document.getElementById('hero-ed-top').classList.replace('hidden', 'flex');
+        document.getElementById('hero-ed-bottom').classList.replace('hidden', 'flex');
+      }
+
+      document.querySelectorAll('.hero-tab').forEach(b => {
+        b.className = b.dataset.hero === mode
+          ? 'hero-tab pb-1.5 text-ink border-b border-ink transition-all'
+          : 'hero-tab pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all';
+      });
+    }
+
+    // 4. One Photo. Endless Expressions.
+    const exprMap = {
+      original: { cls: 'bg-transparent p-0 shadow-none', top: '', bot: '', glass: false },
+      minimal: { cls: 'bg-white p-8 sm:p-12 shadow-[0_28px_72px_rgba(0,0,0,0.08)]', top: '', bot: '', glass: false },
+      exif: { cls: 'bg-white p-7 pb-5 shadow-[0_28px_72px_rgba(0,0,0,0.08)]', top: '', bot: '<div class="flex justify-between font-mono text-[10px]"><span class="text-ink font-medium">HASSELBLAD X2D</span><span class="text-muted">38mm · f/5.6 · ISO 64</span></div>', glass: false },
+      cinematic: { cls: 'bg-[#0B0B0C] px-4 py-12 sm:py-16 shadow-2xl', top: '', bot: '<div class="text-center font-mono text-[9px] tracking-[0.3em] text-neutral-500 pt-2">2.39:1</div>', glass: false },
+      film: { cls: 'bg-[#121214] px-5 py-4 shadow-2xl', top: '<span class="text-amber-400/75">PORTRA 400</span><span class="text-amber-400/75">12A</span>', bot: '<div class="flex justify-between font-mono text-[9px] text-amber-400/65"><span>▶ 12</span><span>35MM</span></div>', glass: false },
+      editorial: { cls: 'bg-[#FAF9F6] p-8 sm:p-10 border border-hairline shadow-lg', top: '<span class="text-muted">MONOGRAPH 04</span><span class="text-muted">P. 42</span>', bot: '<div class="flex justify-between items-baseline"><span class="font-serif italic text-[20px] text-ink">Valley Dusk</span><span class="font-mono text-[9px] text-muted">37.74° N</span></div>', glass: false },
+      glass: { cls: 'bg-white/60 backdrop-blur-xl border border-white/75 p-7 sm:p-9 shadow-2xl', top: '', bot: '<div class="flex justify-between font-mono text-[9px] text-ink/75"><span>FROSTED MAT</span><span>38mm · f/5.6</span></div>', glass: true },
+      gallery: { cls: 'bg-[#F5F3EE] p-10 sm:p-14 border-[10px] border-[#151517] shadow-2xl', top: '', bot: '<div class="text-center font-serif italic text-[14px] text-muted pt-2">Edition of 25</div>', glass: false }
+    };
+
+    let currentExpr = 'minimal';
+    const exprLabels = {
+      original: 'Minimal White',
+      minimal: 'Minimal White',
+      exif: 'Classic EXIF',
+      cinematic: 'Cinematic',
+      film: 'Film',
+      editorial: 'Editorial',
+      glass: 'Frosted Glass',
+      gallery: 'Gallery Print'
+    };
+
+    function setExpression(k) {
+      currentExpr = k;
+      const c = exprMap[k];
+      const f = document.getElementById('expr-frame');
+      const t = document.getElementById('expr-top');
+      const b = document.getElementById('expr-bottom');
+      const g = document.getElementById('expr-glass-bg');
+      f.className = `relative z-10 w-full max-w-[680px] transition-all duration-500 ${c.cls}`;
+      if (c.top) { t.innerHTML = c.top; t.classList.replace('hidden', 'flex'); } else { t.classList.add('hidden'); t.classList.remove('flex'); }
+      if (c.bot) { b.innerHTML = c.bot; b.classList.remove('hidden'); } else { b.classList.add('hidden'); }
+      g.classList.toggle('hidden', !c.glass);
+
+      const openBtn = document.getElementById('expr-open-btn');
+      if (openBtn) {
+        openBtn.textContent = k === 'original' ? 'Open Photo Frame →' : `Open ${exprLabels[k]} →`;
+      }
+
+      document.querySelectorAll('.expr-tab').forEach(btn => {
+        btn.className = btn.dataset.expr === k
+          ? 'expr-tab shrink-0 pb-1.5 text-ink border-b border-ink transition-all'
+          : 'expr-tab shrink-0 pb-1.5 text-muted border-b border-transparent hover:text-ink transition-all';
+      });
+    }
+
+    function openCurrentExpression() {
+      navigateTo('tools', currentExpr === 'original' ? 'minimal' : currentExpr);
+    }
+
+    // 5. Studio Showcase
+    function toggleStudioLayer(layer, on) {
+      if (layer === 'exif') document.getElementById('studio-layer-exif').style.opacity = on ? '1' : '0';
+      if (layer === 'sig') document.getElementById('studio-layer-sig').style.opacity = on ? '1' : '0';
+      if (layer === 'glass') document.getElementById('studio-layer-glass').style.opacity = on ? '1' : '0';
+      if (layer === 'mat') document.getElementById('studio-mat').style.backgroundColor = on ? '#F5F4F0' : '#141416';
+    }
+
+    const studioList = [
+      { file: 'DSCF4821.RAF', sig: 'Kyoto, Autumn', img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85' },
+      { file: 'L1004912.DNG', sig: 'Alpine Ridge', img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85' },
+      { file: 'A7R5_082.ARW', sig: 'Concrete Light', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85' }
+    ];
+    function setStudioPhoto(i) {
+      document.getElementById('studio-filename').textContent = studioList[i].file;
+      document.getElementById('studio-layer-sig').textContent = studioList[i].sig;
+      document.getElementById('studio-img').src = studioList[i].img;
+      document.querySelectorAll('.studio-thumb').forEach((b, idx) => {
+        b.className = idx === i
+          ? 'studio-thumb w-10 h-9 overflow-hidden border border-white opacity-100 transition-all'
+          : 'studio-thumb w-10 h-9 overflow-hidden border border-studioLine opacity-45 hover:opacity-100 transition-all';
+      });
+    }
+
+    // 6. Templates Grid — 1-to-1 Synced with photo-frame.html
+    const tpls = [
+      {
+        key: 'minimal',
+        name: 'Minimal White',
+        sub: 'Clean uniform margin',
+        cat: 'Minimal',
+        img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=640&q=78',
+        frameCls: 'bg-white p-5 shadow-sm',
+        imgAspect: 'aspect-[4/3]',
+        top: '',
+        bot: ''
+      },
+      {
+        key: 'exif',
+        name: 'Classic EXIF',
+        sub: 'Camera & lens readout',
+        cat: 'EXIF',
+        img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=640&q=78',
+        frameCls: 'bg-white p-3.5 pb-2.5 shadow-sm',
+        imgAspect: 'aspect-[4/3]',
+        top: '',
+        bot: '<div class="pt-2 flex justify-between font-mono text-[7px]"><span class="text-ink font-medium tracking-wider">HASSELBLAD</span><span class="text-muted">38mm · f/5.6</span></div>'
+      },
+      {
+        key: 'cinematic',
+        name: 'Cinematic',
+        sub: '2.39:1 widescreen matte',
+        cat: 'Cinema & Film',
+        img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=640&q=78',
+        frameCls: 'bg-[#0B0B0C] px-2.5 py-6 shadow-md',
+        imgAspect: 'aspect-[16/9]',
+        top: '',
+        bot: '<div class="pt-2 text-center font-mono text-[6px] tracking-[0.28em] text-neutral-500">2.39:1</div>'
+      },
+      {
+        key: 'film',
+        name: 'Film',
+        sub: '35mm negative markings',
+        cat: 'Cinema & Film',
+        img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=640&q=78',
+        frameCls: 'bg-[#121214] px-3 py-2.5 shadow-md',
+        imgAspect: 'aspect-[4/3]',
+        top: '<div class="pb-1.5 flex justify-between font-mono text-[6px] text-amber-400/80"><span>PORTRA 400</span><span>12A</span></div>',
+        bot: '<div class="pt-1.5 flex justify-between font-mono text-[6px] text-amber-400/70"><span>▶ 12</span><span>35MM</span></div>'
+      },
+      {
+        key: 'editorial',
+        name: 'Editorial',
+        sub: 'Monograph serif plate',
+        cat: 'Editorial',
+        img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=640&q=78',
+        frameCls: 'bg-[#FAF9F6] p-4 border border-hairline shadow-sm',
+        imgAspect: 'aspect-[4/3]',
+        top: '<div class="pb-1.5 flex justify-between font-mono text-[6px] tracking-widest text-muted"><span>MONOGRAPH 04</span><span>P. 42</span></div>',
+        bot: '<div class="pt-2 flex items-baseline justify-between"><span class="font-serif italic text-[11px] text-ink">Valley Dusk</span><span class="font-mono text-[6px] text-muted">37.74° N</span></div>'
+      },
+      {
+        key: 'glass',
+        name: 'Frosted Glass',
+        sub: 'Blurred ambient backdrop',
+        cat: 'Exhibition',
+        glass: true,
+        img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=78',
+        frameCls: 'bg-white/65 backdrop-blur-xl border border-white/75 p-3.5 pb-2.5 shadow-lg',
+        imgAspect: 'aspect-[4/3]',
+        top: '',
+        bot: '<div class="pt-2 flex justify-between font-mono text-[6px] text-ink/75"><span>FROSTED MAT</span><span>38mm</span></div>'
+      },
+      {
+        key: 'gallery',
+        name: 'Gallery Print',
+        sub: 'Framed museum mat',
+        cat: 'Exhibition',
+        img: 'https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=640&q=78',
+        frameCls: 'bg-[#F5F3EE] p-4 pb-3 border-[5px] border-[#151517] shadow-md',
+        imgAspect: 'aspect-[4/3]',
+        top: '',
+        bot: '<div class="pt-1.5 text-center font-serif italic text-[9px] text-muted">Edition of 25</div>'
+      }
+    ];
+
+    function renderTemplates(cat) {
+      const list = cat === 'All' ? tpls : tpls.filter(t => t.cat === cat);
+      const cards = list.map((t) => `
+        <article onclick="navigateTo('tools', '${t.key}')" class="group cursor-pointer flex flex-col">
+          <div class="relative bg-stoneBg aspect-square p-6 sm:p-7 flex items-center justify-center overflow-hidden mb-3.5">
+            ${t.glass ? `<img loading="lazy" decoding="async" src="${t.img}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-60"/>` : ''}
+            <div class="relative z-10 w-full ${t.frameCls} transition-transform duration-500 group-hover:scale-[1.03]">
+              ${t.top}
+              <div class="overflow-hidden bg-neutral-200 ${t.imgAspect}">
+                <img loading="lazy" decoding="async" src="${t.img}" alt="${t.name}" class="w-full h-full object-cover"/>
+              </div>
+              ${t.bot}
+            </div>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[14px] text-ink">${t.name}</div>
+              <div class="text-[12px] font-light text-muted">${t.sub}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const customCard = cat === 'All' ? `
+        <article onclick="navigateTo('tools')" class="group cursor-pointer flex flex-col">
+          <div class="bg-stoneBg/60 border border-dashed border-hairline group-hover:border-ink/40 aspect-square p-7 flex flex-col items-center justify-center text-center transition-colors mb-3.5">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-muted mb-2">CUSTOMIZE</span>
+            <span class="text-[18px] font-light text-ink mb-1">Open Photo Frame</span>
+            <span class="text-[12px] font-light text-muted max-w-[180px]">Adjust ratios, 4-side margins &amp; export locally.</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[14px] text-ink">Custom Canvas</div>
+              <div class="text-[12px] font-light text-muted">JPEG &amp; PNG local export</div>
+            </div>
+          </div>
+        </article>
+      ` : '';
+
+      document.getElementById('templates-grid').innerHTML = cards + customCard;
+    }
+
+    function filterTemplates(cat) {
+      renderTemplates(cat);
+      document.querySelectorAll('.tpl-f').forEach(b => {
+        b.className = b.dataset.f === cat
+          ? 'tpl-f pb-1 text-ink border-b border-ink transition-colors'
+          : 'tpl-f pb-1 text-muted border-b border-transparent hover:text-ink transition-colors';
+      });
+    }
+  </script>
+</body>
+</html>
