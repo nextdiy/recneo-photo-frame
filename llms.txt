@@ -12,6 +12,7 @@
 - [Remove EXIF Data](https://recneo.com/remove-exif): Free online EXIF and metadata remover for JPEG, PNG, and WebP photos. Strips EXIF, GPS, XMP, IPTC, and text comments losslessly without re-compressing pixels or altering ICC color profiles (sRGB / Display P3), with batch ZIP download.
 - [Remove Location & GPS from Photo](https://recneo.com/remove-gps): Free online photo location and geotag remover that strips GPS latitude, longitude, and altitude while preserving camera, lens, aperture, shutter speed, ISO, date, and copyright EXIF—supports single and batch ZIP export locally.
 - [EXIF Viewer & Photo Metadata Editor](https://recneo.com/exif-editor): Free online EXIF viewer and lossless photo metadata editor organized into Camera settings, Image metadata (including changing Date Taken, artist, and copyright), Location (GPS), and a searchable Full metadata tag explorer. Supports lossless binary EXIF writing for JPEG and PNG.
+- [Redact, Censor & Pixelate Image](https://recneo.com/redact-image): Free local browser tool to redact images, black out auto-detected text blocks in screenshots, censor faces or license plates with irreversible Anti-AI solid/clean-erase/noise fills (plus anti-width jitter), and automatically remove EXIF, GPS, and device IDs on export.
 
 ## Japanese Tools (日本語)
 
@@ -23,6 +24,7 @@
 - [EXIF削除ツール](https://recneo.com/ja/remove-exif): JPEG・PNG・WebPのEXIF・GPS位置情報・XMP・IPTCをブラウザ内で無劣化一括削除（ZIP保存対応）。
 - [写真の位置情報・GPS削除](https://recneo.com/ja/remove-gps): カメラ設定を残したままGPS座標だけを無劣化削除できるジオタグ消去ツール。
 - [EXIF確認・編集ツール](https://recneo.com/ja/exif-editor): 全EXIFタグの検索・閲覧、撮影日時・カメラ情報・著作権の無劣化編集、GPSのみ削除に対応。
+- [画像 黒塗り・モザイク・ぼかし加工](https://recneo.com/ja/redact-image): スクショの文字ブロック自動検出とワンクリック黒塗り、背景色消去、顔・ナンバープレート隠し、EXIF・GPS自動削除をブラウザ完結で処理。
 
 ## Korean Tools (한국어)
 
@@ -30,6 +32,7 @@
 - [무료 EXIF 제거기](https://recneo.com/ko/remove-exif): JPEG, PNG, WebP 사진의 EXIF, GPS 위치정보, XMP, IPTC를 무설치·무손실로 일괄 제거(ZIP 저장 지원).
 - [카메라 EXIF 프레임](https://recneo.com/ko/exif-frame): 후지필름, 라이카, 소니, 리코 GR 등 사진의 카메라 모델·초점거리·조리개·셔터스피드·ISO를 자동 인식해 흰 테두리에 표시.
 - [무료 EXIF 확인·편집 뷰어](https://recneo.com/ko/exif-editor): 전체 EXIF 태그 조회·검색, 촬영 날짜·카메라 정보·저작권 무손실 편집 및 GPS만 삭제 지원.
+- [사진·이미지 모자이크 및 개인정보 가리기](https://recneo.com/ko/redact-image): 스크린샷 텍스트 자동 감지로 AI 복원 불가 단색 가리기·배경 지우기, 얼굴·번호판 모자이크, 저장 시 EXIF·기기 ID 자동 제거.
 - [사진 흰 테두리 · 인스타 여백](https://recneo.com/ko/white-border): 인스타그램 4:5, 1:1, 3:4, 9:16 및 원본 비율에 자르기 없이 흰 테두리 패딩.
 - [35mm 필름 프레임](https://recneo.com/ko/film-frame): Portra 400, Ilford HP5, CineStill 800T 등 아날로그 필름 테두리를 포토샵 없이 생성.
 - [사진 위치정보 · GPS 삭제](https://recneo.com/ko/remove-gps): 카메라·렌즈 EXIF 설정은 유지하고 GPS 좌표만 무손실 삭제.

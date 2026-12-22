@@ -179,12 +179,11 @@
         <a href="/ja/photo-frame" class="text-ink font-medium whitespace-nowrap">フォトフレーム</a>
         <a href="/ja/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">EXIF削除</a>
         <a href="/ja/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF確認・編集</a>
+        <a href="/ja/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">モザイク・黒塗り</a>
       </nav>
 
       <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -194,6 +193,7 @@
         <a href="/ja/photo-frame" class="py-2 text-left text-ink font-normal">フォトフレーム</a>
         <a href="/ja/remove-exif" class="py-2 text-left text-muted hover:text-ink">EXIF削除</a>
         <a href="/ja/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF確認・編集</a>
+        <a href="/ja/redact-image" class="py-2 text-left text-muted hover:text-ink">モザイク・黒塗り</a>
         <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-4 text-[13px] font-mono text-muted"><a href="/white-border" hreflang="en" class="hover:text-ink">EN</a><span class="text-ink">日本語</span><a href="/ko/white-border" hreflang="ko" class="hover:text-ink">한국어</a></div>
       </div>
     </div>
@@ -243,13 +243,11 @@
           </div>
 
           <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
-            <label for="wb-file" class="inline-flex items-center gap-2 px-4 py-2 bg-stoneBg hover:bg-[#ECEAE4] border border-hairline text-[12px] text-ink cursor-pointer transition-colors">
+            <label for="wb-file" class="group inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-ink text-ink hover:bg-ink hover:text-white text-[12px] tracking-wide cursor-pointer transition-colors">
               <input id="wb-file" type="file" accept="image/*" onchange="handleFileSelect(event)" class="hidden" />
-              <svg class="w-3.5 h-3.5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
-              </svg>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
               <span>写真を選択</span>
-              <span class="text-muted font-light hidden sm:inline">· キャンバスにドラッグ＆ドロップ対応</span>
+              <span class="text-muted group-hover:text-white/75 font-light hidden sm:inline transition-colors">· キャンバスにドラッグ＆ドロップ対応</span>
             </label>
 
             <div class="flex items-center gap-3">
@@ -263,7 +261,7 @@
         </div>
 
         <!-- Right 30%: Inspector -->
-        <aside class="lg:col-span-4 lg:pl-4 space-y-7">
+        <aside class="lg:col-span-4 lg:pl-4 flex flex-col gap-7">
           <div class="hidden lg:flex items-center justify-between h-[38px] -mb-3 text-[11px] font-mono text-muted">
             <span class="uppercase tracking-widest">白枠・余白設定</span>
           </div>
@@ -383,8 +381,8 @@
             </div>
           </div>
 
-          <div class="space-y-2.5">
-            <button id="wb-export-btn" onclick="exportFramedImage()" class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors">画像を保存</button>
+          <div class="-order-1 lg:order-last -mt-3 lg:mt-0 pb-6 border-b border-hairline lg:pb-0 lg:border-b-0 space-y-2.5">
+            <button id="wb-export-btn" onclick="exportFramedImage()" class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span class="wb-export-label">画像を保存</span></button>
             <p class="text-center font-mono text-[10px] text-muted">ブラウザ内ローカル処理 · サーバー送信なし</p>
           </div>
         </aside>
@@ -411,42 +409,42 @@
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>アプリなしで画像や写真に白枠をつける方法は？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">Recneoの白枠追加ページをブラウザ（PC・iPhoneのSafari・AndroidのChrome）で開き、写真を選んで比率（4:5、1:1、元の比率など）と余白幅を調整して「画像を保存」を押すだけです。アプリインストールや会員登録は不要です。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Instagramに横写真と縦写真を混ぜて投稿するときのおすすめ比率は？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">Instagramフィードで最も画面占有率が高い「4:5」がおすすめです。横構図（3:2）の写真も縦写真も切り抜かずに白い余白へ収まるため、複数枚投稿（カルーセル）に統一感が出ます。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>白枠を追加すると画質が劣化したり、写真が切り抜かれたりしますか？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。Recneoは元の写真全体を切り抜かずに余白でパディングし、HTML5 Canvasで元解像度のまま書き出します。無劣化PNGまたは画質100%までのJPEG保存に対応しています。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>純白以外のオフホワイト（生成り）や黒枠も選べますか？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。純白（#FFFFFF）のほかに、写真展のマット台紙のような生成り（#F6F4EE）、ストーン、チャコール、ブラック、さらにカラーピッカーで任意のHEX色を指定できます。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>白枠にカメラ名やF値・シャッタースピードなどのEXIF情報も入れられますか？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。キャンバス上部のタブで「EXIFフレーム」に切り替えると、写真のカメラ機種・焦点距離・絞り・シャッター速度・ISOを自動で読み取って白枠の下部に表示できます。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>選んだ写真はサーバーにアップロードされますか？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。画像の読み込み・白枠生成・書き出しはすべてお使いのブラウザ内でローカル処理されるため、写真が外部サーバーへ送信されることはありません。</p>
             </details>
@@ -474,11 +472,12 @@
           </ul>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIFツール</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF・プライバシー</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/ja/remove-exif" class="block text-left hover:text-ink transition-colors">EXIF削除</a></li>
             <li><a href="/ja/remove-gps" class="block text-left hover:text-ink transition-colors">位置情報・GPS削除</a></li>
             <li><a href="/ja/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF確認・編集</a></li>
+            <li><a href="/ja/redact-image" class="hover:text-ink transition-colors">モザイク・黒塗り</a></li>
           </ul>
         </div>
       </div>

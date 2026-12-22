@@ -119,12 +119,11 @@
         <a href="/ko/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">포토 프레임</a>
         <a href="/ko/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">EXIF 제거</a>
         <a href="/ko/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF 확인·편집</a>
+        <a href="/ko/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">사진 모자이크</a>
       </nav>
 
       <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="메뉴">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -134,6 +133,7 @@
         <a href="/ko/photo-frame" class="py-2 text-left text-muted hover:text-ink">포토 프레임</a>
         <a href="/ko/remove-exif" class="py-2 text-left text-muted hover:text-ink">EXIF 제거</a>
         <a href="/ko/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF 확인·편집</a>
+        <a href="/ko/redact-image" class="py-2 text-left text-muted hover:text-ink">사진 모자이크</a>
         <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-4 text-[13px] font-mono text-muted">
           <a href="/" hreflang="en" class="hover:text-ink">EN</a>
           <a href="/ja/" hreflang="ja" class="hover:text-ink">日本語</a>
@@ -712,11 +712,12 @@
           </ul>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF 도구</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF·프라이버시</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/ko/remove-exif" class="block text-left hover:text-ink transition-colors">EXIF 제거</a></li>
             <li><a href="/ko/remove-gps" class="block text-left hover:text-ink transition-colors">위치정보·GPS 삭제</a></li>
             <li><a href="/ko/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF 확인·편집</a></li>
+            <li><a href="/ko/redact-image" class="hover:text-ink transition-colors">사진 모자이크·가리기</a></li>
           </ul>
         </div>
       </div>

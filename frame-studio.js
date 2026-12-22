@@ -1076,8 +1076,9 @@ async function exportFramedImage() {
   }
 
   const btn = document.getElementById('wb-export-btn');
+  const btnLabel = btn.querySelector('.wb-export-label') || btn;
   btn.disabled = true;
-  btn.textContent = t.rendering;
+  btnLabel.textContent = t.rendering;
 
   try {
     if (document.fonts && document.fonts.ready) {
@@ -1240,7 +1241,7 @@ async function exportFramedImage() {
       if (!blob) {
         showToast(t.exportFailed);
         btn.disabled = false;
-        btn.textContent = t.exportBtn;
+        btnLabel.textContent = t.exportBtn;
         return;
       }
       const url = URL.createObjectURL(blob);
@@ -1255,13 +1256,13 @@ async function exportFramedImage() {
       const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
       showToast(t.exportedToast(m.totalW, m.totalH, ext.toUpperCase(), sizeMB));
       btn.disabled = false;
-      btn.textContent = t.exportBtn;
+      btnLabel.textContent = t.exportBtn;
     }, mime, quality);
   } catch (err) {
     console.error(err);
     showToast(t.exportBlocked);
     btn.disabled = false;
-    btn.textContent = t.exportBtn;
+    btnLabel.textContent = t.exportBtn;
   }
 }
 

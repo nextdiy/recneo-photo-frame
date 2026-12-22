@@ -59,7 +59,7 @@
             "name": "How to remove location and GPS geotags from a photo without losing quality?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Drop your photo into Recneo Remove GPS and click Remove GPS & Download. For JPEG and PNG files, Recneo updates only the binary EXIF metadata block locally in your browser without re-compressing image pixels or altering ICC color profiles."
+              "text": "Drop your photo into Recneo Remove GPS and click Remove GPS & Download. For JPEG and PNG files, Recneo updates only the binary EXIF metadata block locally in your browser without re-compressing image pixels or altering ICC color profiles; WebP and iPhone HEIC photos are also supported and exported as clean GPS-free JPEG."
             }
           },
           {
@@ -169,12 +169,11 @@
         <a href="/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">Photo Frame</a>
         <a href="/remove-exif" class="text-ink font-medium whitespace-nowrap">Remove EXIF</a>
         <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
+        <a href="/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">Redact Image</a>
       </nav>
 
       <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -184,6 +183,7 @@
         <a href="/photo-frame" class="py-2 text-left text-muted hover:text-ink">Photo Frame</a>
         <a href="/remove-exif" class="py-2 text-left text-ink font-normal">Remove EXIF</a>
         <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
+        <a href="/redact-image" class="py-2 text-left text-muted hover:text-ink">Redact Image</a>
       </div>
     </div>
   </header>
@@ -223,27 +223,26 @@
             ondragover="handleDragOver(event)"
             ondragleave="handleDragLeave(event)"
             ondrop="handleDrop(event)"
-            class="bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center"
+            class="bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[420px] p-8 flex items-center justify-center text-center"
           >
             <input id="rm-files" type="file" accept="image/*" multiple onchange="handleFiles(this.files)" class="hidden" />
 
-            <div id="rm-drop-empty" class="max-w-md mx-auto space-y-4">
-              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">100% LOCAL · NO SERVER UPLOAD</div>
-              <p class="text-[18px] sm:text-[20px] font-light text-ink">Drop photos here to check &amp; remove GPS location</p>
-              <p class="text-[13px] font-light text-muted">Instantly detects embedded GPS coordinates. Strips location losslessly while preserving camera settings and original pixels.</p>
-              <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <div id="rm-drop-empty" class="max-w-md mx-auto space-y-5">
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">Drop photos, or press <kbd class="px-1.5 py-0.5 text-[13px] font-mono bg-white border border-hairline">⌘V</kbd></p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
                 <label for="rm-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
                   <span>Select Photos</span>
                 </label>
-                <button type="button" onclick="loadDemoGpsPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
-                  Try Demo Photo with GPS
+                <button type="button" onclick="loadDemoExifPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  Try Demo
                 </button>
               </div>
             </div>
 
             <div id="rm-drop-compact" class="hidden flex flex-wrap items-center justify-between gap-3 text-left">
               <div class="flex items-center gap-3 min-w-0">
-                <label for="rm-files" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-hairline hover:border-ink text-[12px] text-ink cursor-pointer transition-colors shrink-0">
+                <label for="rm-files" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-ink text-ink hover:bg-ink hover:text-white text-[12px] tracking-wide cursor-pointer transition-colors shrink-0">
                   <span>+ Add more photos</span>
                 </label>
                 <span class="text-[12px] font-light text-muted truncate">or drop files anywhere here</span>
@@ -253,16 +252,26 @@
           </div>
 
           <!-- Queue Header & Batch Actions -->
-          <div id="rm-queue-bar" class="hidden flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-hairline">
-            <div class="flex flex-wrap items-center gap-3 text-[12px] font-mono">
-              <span id="rm-count" class="text-ink">0 photos</span>
-              <span id="rm-gps-alert" class="hidden text-amber-700"></span>
-              <span id="rm-saved-bytes" class="hidden text-emerald-700"></span>
+          <div id="rm-queue-bar" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-4 border-b border-hairline">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono">
+                <span id="rm-count" class="text-ink">0 photos</span>
+                <span id="rm-gps-alert" class="hidden text-amber-700"></span>
+                <span id="rm-saved-bytes" class="hidden text-emerald-700"></span>
+              </div>
+              <button type="button" onclick="clearQueue()" class="sm:hidden shrink-0 text-[12px] font-mono text-muted hover:text-ink transition-colors">
+                Reset
+              </button>
             </div>
-            <div class="flex items-center gap-4">
-              <button type="button" onclick="clearQueue()" class="text-[12px] font-mono text-muted hover:text-ink transition-colors">Reset</button>
-              <button id="rm-primary-btn" type="button" onclick="handlePrimaryAction()" class="px-5 py-2.5 bg-ink text-white text-[12px] tracking-wide hover:bg-neutral-800 transition-colors">
-                Remove GPS &amp; Download
+            <div class="w-full sm:w-auto flex items-stretch sm:items-center gap-2.5 sm:gap-4">
+              <label for="rm-files" class="sm:hidden shrink-0 px-3.5 py-3 bg-white border border-ink text-ink hover:bg-ink hover:text-white inline-flex items-center justify-center gap-1.5 text-[12px] tracking-wide whitespace-nowrap cursor-pointer transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                <span>Add</span>
+              </label>
+              <button type="button" onclick="clearQueue()" class="hidden sm:inline text-[12px] font-mono text-muted hover:text-ink transition-colors">Reset</button>
+              <button id="rm-primary-btn" type="button" onclick="handlePrimaryAction()" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 bg-ink text-white text-[13px] sm:text-[12px] tracking-wide hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span id="rm-primary-label">Remove GPS &amp; Download</span>
               </button>
             </div>
           </div>
@@ -318,42 +327,42 @@
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>How to remove location and GPS geotags from a photo without losing quality?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
-              <p class="text-[13px] font-light text-muted mt-3">Drop your photo into Recneo Remove GPS and click Remove GPS &amp; Download. For JPEG and PNG files, Recneo updates only the binary EXIF metadata block locally in your browser without re-compressing image pixels or altering ICC color profiles.</p>
+              <p class="text-[13px] font-light text-muted mt-3">Drop your photo into Recneo Remove GPS and click Remove GPS &amp; Download. For JPEG and PNG files, Recneo updates only the binary EXIF metadata block locally in your browser without re-compressing image pixels or altering ICC color profiles; WebP and iPhone HEIC photos are also supported and exported as clean GPS-free JPEG.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Can I remove GPS coordinates while keeping my camera and lens EXIF settings?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Yes—that is the default mode on this page. Recneo removes the GPS coordinates and altitude tags while keeping your camera make, model, lens, focal length, aperture, shutter speed, ISO, date taken, and copyright intact.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>How do I check if my photo contains hidden GPS location data?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Simply drop one or multiple photos onto the dropzone. Recneo immediately scans the embedded GPS IFD locally and highlights the exact latitude and longitude if location data is present, or confirms No GPS found if the photo is already safe.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>How to batch remove GPS location from multiple photos at once?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Select or drag multiple photos into the queue together and click Remove GPS &amp; Download ZIP. Every file is cleaned locally in milliseconds and bundled into a single ZIP archive.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>How to remove location data from iPhone and Android photos without an app?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Open recneo.com/remove-gps in Safari on iPhone or Chrome on Android, pick photos from your camera roll, tap Remove GPS &amp; Download, and save the location-free copies straight to your device—no app install or account needed.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Are my photos uploaded to a server when checking or stripping GPS?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">No. Both GPS inspection and removal happen 100% client-side inside your browser. Your original photos and coordinates never leave your device.</p>
             </details>
@@ -381,11 +390,12 @@
           </ul>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF Tools</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF &amp; Privacy</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/remove-exif" class="block text-left hover:text-ink transition-colors">Remove EXIF</a></li>
             <li><a href="/remove-gps" class="block text-left text-ink font-normal">Remove GPS</a></li>
             <li><a href="/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF Editor</a></li>
+            <li><a href="/redact-image" class="hover:text-ink transition-colors">Redact Image</a></li>
           </ul>
         </div>
       </div>
@@ -663,8 +673,8 @@
       dropEmpty.classList.toggle('hidden', hasItems);
       dropCompact.classList.toggle('hidden', !hasItems);
       dropzone.className = hasItems
-        ? 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3'
-        : 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center';
+        ? 'hidden sm:block bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3'
+        : 'bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[420px] p-8 flex items-center justify-center text-center';
 
       if (!hasItems) {
         bar.classList.add('hidden');
@@ -693,11 +703,11 @@
       }
 
       if (uncleanedCount > 0) {
-        primaryBtn.textContent = queue.length > 1
+        (document.getElementById('rm-primary-label') || primaryBtn).textContent = queue.length > 1
           ? `Remove GPS & Download ZIP (${queue.length})`
           : 'Remove GPS & Download';
       } else {
-        primaryBtn.textContent = queue.length > 1
+        (document.getElementById('rm-primary-label') || primaryBtn).textContent = queue.length > 1
           ? `Download ZIP (${queue.length})`
           : 'Download Clean Photo';
       }
@@ -727,29 +737,53 @@
           : '';
 
         return `
-          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-4 min-w-0">
-              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-14 h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
-              <div class="min-w-0 space-y-1.5">
-                <div class="flex items-center gap-2.5">
-                  <span class="text-[14px] text-ink truncate">${escapeHtml(item.name)}</span>
-                  <span class="text-[10px] font-mono text-muted shrink-0">${m.format} · ${formatBytes(item.size)}</span>
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-12 h-12 sm:w-14 sm:h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[13px] sm:text-[14px] text-ink truncate">${escapeHtml(item.name)}</div>
+                    <div class="text-[10px] font-mono text-muted mt-0.5">${m.format} · ${formatBytes(item.size)}</div>
+                  </div>
+                  <button type="button" onclick="removeItem(${item.id})" class="sm:hidden -mr-1 p-1 text-muted hover:text-ink shrink-0" aria-label="Remove"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">${badges.join('')}</div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">${badges.join('')}</div>
                 ${camDetail}
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
               ${item.cleaned
-                ? `<button type="button" onclick="downloadSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">Download</button>`
-                : `<button type="button" onclick="openInEditor(${item.id})" class="px-2 py-1.5 text-[12px] text-muted hover:text-ink transition-colors">Edit</button><button type="button" onclick="processSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">Remove GPS</button>`
+                ? `<button type="button" onclick="downloadSingle(${item.id})" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 border border-ink text-ink text-[12px] hover:bg-ink hover:text-white transition-colors text-center">Download</button>`
+                : `<button type="button" onclick="openInEditor(${item.id})" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 border border-hairline sm:border-transparent text-[12px] text-ink sm:text-muted hover:border-ink sm:hover:text-ink transition-colors text-center">Edit</button><button type="button" onclick="processSingle(${item.id})" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 border border-ink sm:border-hairline text-ink text-[12px] hover:border-ink hover:bg-ink hover:text-white transition-colors text-center">Remove GPS</button>`
               }
-              <button type="button" onclick="removeItem(${item.id})" class="p-1.5 text-muted hover:text-ink text-[12px]" aria-label="Remove">✕</button>
+              <button type="button" onclick="removeItem(${item.id})" class="hidden sm:inline-flex p-1.5 text-muted hover:text-ink transition-colors" aria-label="Remove"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
           </div>
         `;
       }).join('');
     }
+
+    window.addEventListener('paste', (e) => {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      const files = [];
+      let idx = 1;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const ext = item.type.includes('jpeg') ? 'jpg' : (item.type.includes('webp') ? 'webp' : 'png');
+            const name = (blob.name && blob.name !== 'image.png') ? blob.name : `pasted-image-${idx++}.${ext}`;
+            files.push(new File([blob], name, { type: item.type }));
+          }
+        }
+      }
+      if (files.length) {
+        e.preventDefault();
+        handleFiles(files);
+        showToast('Pasted image from clipboard.');
+      }
+    });
   </script>
 </body>
 </html>

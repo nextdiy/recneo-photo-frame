@@ -77,7 +77,7 @@
         "name": "EXIF를 삭제하면 사진 화질이 떨어지거나 색감이 변하나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "아니요. JPEG, PNG, WebP 파일에서 이미지 픽셀 데이터는 재압축하지 않고 메타데이터 영역만 바이너리 레벨에서 무손실로 제거합니다. sRGB 및 Display P3 ICC 색상 프로필도 그대로 유지됩니다."
+          "text": "아니요. JPEG, PNG, WebP 파일에서 이미지 픽셀 데이터는 재압축하지 않고 메타데이터 영역만 바이너리 레벨에서 무손실로 제거합니다. sRGB 및 Display P3 ICC 색상 프로필도 그대로 유지되며, Safari에서는 아이폰 HEIC 사진도 메타데이터 없는 깨끗한 JPEG로 저장할 수 있습니다."
         }
       },
       {
@@ -172,12 +172,11 @@
         <a href="/ko/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">포토 프레임</a>
         <a href="/ko/remove-exif" class="text-ink font-medium whitespace-nowrap">EXIF 제거</a>
         <a href="/ko/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF 확인·편집</a>
+        <a href="/ko/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">사진 모자이크</a>
       </nav>
 
       <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="메뉴">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -187,6 +186,7 @@
         <a href="/ko/photo-frame" class="py-2 text-left text-muted hover:text-ink">포토 프레임</a>
         <a href="/ko/remove-exif" class="py-2 text-left text-ink font-normal">EXIF 제거</a>
         <a href="/ko/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF 확인·편집</a>
+        <a href="/ko/redact-image" class="py-2 text-left text-muted hover:text-ink">사진 모자이크</a>
         <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-4 text-[13px] font-mono text-muted">
           <a href="/remove-exif" hreflang="en" class="hover:text-ink">EN</a>
           <a href="/ja/remove-exif" hreflang="ja" class="hover:text-ink">日本語</a>
@@ -210,35 +210,52 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-8 space-y-6">
-          <div id="rm-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center">
+          <div id="rm-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[420px] p-8 flex items-center justify-center text-center">
             <input id="rm-files" type="file" accept="image/*" multiple onchange="handleFiles(this.files)" class="hidden" />
-            <div id="rm-drop-empty" class="max-w-md mx-auto space-y-4">
-              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">100% 로컬 처리 · 서버 업로드 없음</div>
-              <p class="text-[18px] sm:text-[20px] font-light text-ink">사진을 끌어다 놓아 EXIF·위치정보를 검사 및 삭제</p>
-              <p class="text-[13px] font-light text-muted">단일 또는 여러 장의 JPEG, PNG, WebP 지원. 원본 픽셀과 ICC 색상 프로필은 손상 없이 유지됩니다.</p>
-              <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-                <label for="rm-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors"><span>사진 선택</span></label>
-                <button type="button" onclick="loadDemoExifPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">GPS 포함 샘플로 테스트</button>
+            <div id="rm-drop-empty" class="max-w-md mx-auto space-y-5">
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">사진을 놓거나 <kbd class="px-1.5 py-0.5 text-[13px] font-mono bg-white border border-hairline">⌘V</kbd> 로 붙여넣기</p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <label for="rm-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>사진 선택</span>
+                </label>
+                <button type="button" onclick="loadDemoExifPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  샘플로 체험하기
+                </button>
               </div>
             </div>
             <div id="rm-drop-compact" class="hidden flex flex-wrap items-center justify-between gap-3 text-left">
               <div class="flex items-center gap-3 min-w-0">
-                <label for="rm-files" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-hairline hover:border-ink text-[12px] text-ink cursor-pointer transition-colors shrink-0"><span>+ 사진 추가</span></label>
+                <label for="rm-files" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-ink text-ink hover:bg-ink hover:text-white text-[12px] tracking-wide cursor-pointer transition-colors shrink-0"><span>+ 사진 추가</span></label>
                 <span class="text-[12px] font-light text-muted truncate">또는 여기에 파일을 끌어다 놓으세요</span>
               </div>
               <span class="text-[10px] font-mono uppercase tracking-wider text-muted hidden sm:inline">100% 로컬 · 무손실</span>
             </div>
           </div>
 
-          <div id="rm-queue-bar" class="hidden flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-hairline">
-            <div class="flex flex-wrap items-center gap-3 text-[12px] font-mono">
-              <span id="rm-count" class="text-ink">사진 0장</span>
+          <div id="rm-queue-bar" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-4 border-b border-hairline">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono">
+                <span id="rm-count" class="text-ink">사진 0장</span>
               <span id="rm-gps-alert" class="hidden text-amber-700">GPS 감지됨</span>
               <span id="rm-saved-bytes" class="hidden text-emerald-700"></span>
+              </div>
+              <button type="button" onclick="clearQueue()" class="sm:hidden shrink-0 text-[12px] font-mono text-muted hover:text-ink transition-colors">
+                초기화
+              </button>
             </div>
-            <div class="flex items-center gap-4">
-              <button type="button" onclick="clearQueue()" class="text-[12px] font-mono text-muted hover:text-ink transition-colors">초기화</button>
-              <button id="rm-primary-btn" type="button" onclick="handlePrimaryAction()" class="px-5 py-2.5 bg-ink text-white text-[12px] tracking-wide hover:bg-neutral-800 transition-colors">제거 및 저장</button>
+            <div class="w-full sm:w-auto flex items-stretch sm:items-center gap-2.5 sm:gap-4">
+              <label for="rm-files" class="sm:hidden shrink-0 px-3.5 py-3 bg-white border border-ink text-ink hover:bg-ink hover:text-white inline-flex items-center justify-center gap-1.5 text-[12px] tracking-wide whitespace-nowrap cursor-pointer transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                <span>추가</span>
+              </label>
+              <button type="button" onclick="clearQueue()" class="hidden sm:inline text-[12px] font-mono text-muted hover:text-ink transition-colors">
+                초기화
+              </button>
+              <button id="rm-primary-btn" type="button" onclick="handlePrimaryAction()" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 bg-ink text-white text-[13px] sm:text-[12px] tracking-wide hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span id="rm-primary-label">제거 및 저장</span>
+              </button>
             </div>
           </div>
 
@@ -280,42 +297,42 @@
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>무설치로 사진 EXIF 정보와 위치정보를 안전하게 제거하는 방법은?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">Recneo EXIF 제거 페이지에 사진을 끌어다 놓고 제거 및 저장 버튼을 누르면 끝입니다. 모든 작업이 100% 브라우저 안에서 로컬로 실행되므로 사진이 외부 서버로 업로드되지 않습니다.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>여러 장의 사진 메타데이터를 한 번에 일괄 삭제할 수 있나요?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 여러 장의 JPEG, PNG, WebP 사진을 한꺼번에 선택한 뒤 일괄 제거 및 ZIP 다운로드를 클릭하면 모든 파일의 EXIF, GPS, XMP, IPTC 정보를 삭제해 하나의 ZIP 파일로 내려받을 수 있습니다.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>EXIF를 삭제하면 사진 화질이 떨어지거나 색감이 변하나요?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
-              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">아니요. JPEG, PNG, WebP 파일에서 이미지 픽셀 데이터는 재압축하지 않고 메타데이터 영역만 바이너리 레벨에서 무손실로 제거합니다. sRGB 및 Display P3 ICC 색상 프로필도 그대로 유지됩니다.</p>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">아니요. JPEG, PNG, WebP 파일에서 이미지 픽셀 데이터는 재압축하지 않고 메타데이터 영역만 바이너리 레벨에서 무손실로 제거합니다. sRGB 및 Display P3 ICC 색상 프로필도 그대로 유지되며, Safari에서는 아이폰 HEIC 사진도 메타데이터 없는 깨끗한 JPEG로 저장할 수 있습니다.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>SNS, 블로그, 카카오톡, AI 도구에 사진을 올리기 전 EXIF를 지워야 하는 이유는?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">원본 파일 전송이나 블로그·커뮤니티·AI 도구 업로드 시 촬영 위치(GPS 위도·경도), 촬영 일시, 스마트폰 및 카메라 기종 정보가 그대로 노출될 수 있습니다. 올리기 전 로컬에서 미리 삭제하면 개인정보를 안전하게 지킬 수 있습니다.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>아이폰이나 갤럭시에서 앱 없이 사진 메타데이터를 삭제할 수 있나요?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 아이폰 Safari 또는 안드로이드 Chrome에서 이 페이지를 열어 사진을 선택하고 제거 및 저장을 누르면 앱 설치나 회원가입 없이 깨끗한 사진이 기기에 저장됩니다.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>카메라 설정은 남기고 GPS 위치정보만 삭제할 수도 있나요?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 위치정보·GPS 삭제 페이지에서는 카메라 모델, 렌즈, 조리개, 셔터스피드, ISO를 유지한 채 GPS 좌표만 일괄 삭제할 수 있으며, 사진별로 세부 수정이 필요하면 EXIF 확인·편집 페이지에서 조정할 수 있습니다.</p>
             </details>
@@ -343,11 +360,12 @@
           </ul>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF 도구</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF·프라이버시</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/ko/remove-exif" class="block text-left text-ink font-normal">EXIF 제거</a></li>
             <li><a href="/ko/remove-gps" class="block text-left hover:text-ink transition-colors">위치정보·GPS 삭제</a></li>
             <li><a href="/ko/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF 확인·편집</a></li>
+            <li><a href="/ko/redact-image" class="hover:text-ink transition-colors">사진 모자이크·가리기</a></li>
           </ul>
         </div>
       </div>
@@ -626,8 +644,8 @@
       dropEmpty.classList.toggle('hidden', hasItems);
       dropCompact.classList.toggle('hidden', !hasItems);
       dropzone.className = hasItems
-        ? 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3'
-        : 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center';
+        ? 'hidden sm:block bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3'
+        : 'bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[420px] p-8 flex items-center justify-center text-center';
 
       if (!hasItems) {
         bar.classList.add('hidden');
@@ -657,11 +675,11 @@
       }
 
       if (uncleanedCount > 0) {
-        primaryBtn.textContent = queue.length > 1
+        (document.getElementById('rm-primary-label') || primaryBtn).textContent = queue.length > 1
           ? `일괄 제거 & ZIP 저장 (${queue.length})`
           : '제거 및 저장';
       } else {
-        primaryBtn.textContent = queue.length > 1
+        (document.getElementById('rm-primary-label') || primaryBtn).textContent = queue.length > 1
           ? `ZIP 저장 (${queue.length})`
           : '제거된 사진 저장';
       }
@@ -689,29 +707,53 @@
           : '';
 
         return `
-          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-4 min-w-0">
-              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-14 h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
-              <div class="min-w-0 space-y-1.5">
-                <div class="flex items-center gap-2.5">
-                  <span class="text-[14px] text-ink truncate">${escapeHtml(item.name)}</span>
-                  <span class="text-[10px] font-mono text-muted shrink-0">${m.format} · ${formatBytes(item.size)}</span>
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-12 h-12 sm:w-14 sm:h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[13px] sm:text-[14px] text-ink truncate">${escapeHtml(item.name)}</div>
+                    <div class="text-[10px] font-mono text-muted mt-0.5">${m.format} · ${formatBytes(item.size)}</div>
+                  </div>
+                  <button type="button" onclick="removeItem(${item.id})" class="sm:hidden -mr-1 p-1 text-muted hover:text-ink shrink-0" aria-label="Remove"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">${badges.join('')}</div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">${badges.join('')}</div>
                 ${camDetail}
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
               ${item.cleaned
-                ? `<button type="button" onclick="downloadSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">저장</button>`
-                : `<button type="button" onclick="openInEditor(${item.id})" class="px-2 py-1.5 text-[12px] text-muted hover:text-ink transition-colors">편집</button><button type="button" onclick="stripSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">제거 &amp; 저장</button>`
+                ? `<button type="button" onclick="downloadSingle(${item.id})" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 border border-ink text-ink text-[12px] hover:bg-ink hover:text-white transition-colors text-center">저장</button>`
+                : `<button type="button" onclick="openInEditor(${item.id})" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 border border-hairline sm:border-transparent text-[12px] text-ink sm:text-muted hover:border-ink sm:hover:text-ink transition-colors text-center">편집</button><button type="button" onclick="stripSingle(${item.id})" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 border border-ink sm:border-hairline text-ink text-[12px] hover:border-ink hover:bg-ink hover:text-white transition-colors text-center">제거 &amp; 저장</button>`
               }
-              <button type="button" onclick="removeItem(${item.id})" class="p-1.5 text-muted hover:text-ink text-[12px]" aria-label="목록에서 제거">✕</button>
+              <button type="button" onclick="removeItem(${item.id})" class="hidden sm:inline-flex p-1.5 text-muted hover:text-ink transition-colors" aria-label="Remove"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
           </div>
         `;
       }).join('');
     }
+
+    window.addEventListener('paste', (e) => {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      const files = [];
+      let idx = 1;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const ext = item.type.includes('jpeg') ? 'jpg' : (item.type.includes('webp') ? 'webp' : 'png');
+            const name = (blob.name && blob.name !== 'image.png') ? blob.name : `pasted-image-${idx++}.${ext}`;
+            files.push(new File([blob], name, { type: item.type }));
+          }
+        }
+      }
+      if (files.length) {
+        e.preventDefault();
+        handleFiles(files);
+        showToast('클립보드에서 이미지를 붙여넣었습니다.');
+      }
+    });
   </script>
 </body>
 </html>

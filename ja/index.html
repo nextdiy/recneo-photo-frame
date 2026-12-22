@@ -163,12 +163,11 @@
         <a href="/ja/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">フォトフレーム</a>
         <a href="/ja/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">EXIF削除</a>
         <a href="/ja/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF確認・編集</a>
+        <a href="/ja/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">モザイク・黒塗り</a>
       </nav>
 
       <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -177,6 +176,7 @@
         <a href="/ja/photo-frame" class="py-2 text-left text-ink font-normal">フォトフレーム</a>
         <a href="/ja/remove-exif" class="py-2 text-left text-muted hover:text-ink">EXIF削除</a>
         <a href="/ja/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF確認・編集</a>
+        <a href="/ja/redact-image" class="py-2 text-left text-muted hover:text-ink">モザイク・黒塗り</a>
         <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-4 text-[13px] font-mono text-muted"><a href="/" hreflang="en" class="hover:text-ink">EN</a><span class="text-ink">日本語</span><a href="/ko/" hreflang="ko" class="hover:text-ink">한국어</a></div>
       </div>
     </div>
@@ -757,11 +757,12 @@
         </div>
 
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIFツール</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF・プライバシー</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/ja/remove-exif" class="block text-left hover:text-ink transition-colors">EXIF削除</a></li>
             <li><a href="/ja/remove-gps" class="block text-left hover:text-ink transition-colors">位置情報・GPS削除</a></li>
             <li><a href="/ja/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF確認・編集</a></li>
+            <li><a href="/ja/redact-image" class="hover:text-ink transition-colors">モザイク・黒塗り</a></li>
           </ul>
         </div>
       </div>

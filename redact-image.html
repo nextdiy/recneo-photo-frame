@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redact, Censor &amp; Pixelate Image Online — Anti-AI | Recneo</title>
+  <meta name="description" content="Free local tool to redact images, censor photos, pixelate or blur text, faces &amp; license plates, and remove EXIF locally. Click text blocks—zero upload." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/redact-image" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/redact-image" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/redact-image" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/redact-image" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/redact-image" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="Redact, Censor &amp; Pixelate Image Online — Anti-AI | Recneo" />
+  <meta property="og:description" content="Redact images, censor photos, blur text, faces or license plates, and remove EXIF &amp; device IDs 100% locally in your browser." />
+  <meta property="og:url" content="https://recneo.com/redact-image" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Redact, Censor &amp; Pixelate Image Online — Anti-AI | Recneo" />
+  <meta name="twitter:description" content="Blur and pixelate can be reversed by modern AI. Click detected text blocks to apply irreversible solid redaction and remove EXIF locally." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Recneo Redact, Censor & Pixelate Image Online",
+        "url": "https://recneo.com/redact-image",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+        "browserRequirements": "Requires a modern web browser with HTML5 Canvas support.",
+        "description": "Free client-side tool to redact images, censor photos, pixelate or blur text, faces, and license plates, and remove EXIF, GPS, and device IDs locally with zero server upload.",
+        "featureList": [
+          "Instant zero-upload text-block detection for click-to-redact screenshots",
+          "Irreversible Anti-AI modes: Solid bar and Erase (auto background fill)",
+          "Anti-width jitter to prevent exact character-length inference",
+          "Pixelate image and blur part of image options with AI-reconstruction warnings",
+          "Automatic Canvas pixel flattening and binary EXIF, GPS, and PNG metadata removal",
+          "Clipboard paste (Cmd+V / Ctrl+V) and one-click clean PNG copy"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "How to redact an image or black out text in a screenshot without uploading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop a photo or press Cmd+V / Ctrl+V to paste a screenshot. Recneo detects text blocks locally in your browser in under 100 milliseconds—click any highlighted text block to black it out permanently, or drag to cover any custom area, then download or copy the clean file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are blur and pixelate image tools no longer safe against modern AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gaussian blur and mosaic pixelation keep luminance gradients and character shapes inside the censored area. Modern multimodal AI models and de-pixelation tools can often infer blurred text, emails, or digits. Irreversible solid pixel replacement (Solid or Erase) overwrites the original pixels completely so zero source data remains."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How to blur text in an image or blur part of a photo securely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select Blur or Pixelate in the inspector to blur text in an image, blur a screenshot, or blur part of a photo. For sensitive emails, passwords, phone numbers, or API keys, Recneo recommends switching to Solid or Erase—and offers a one-click Convert all to Solid button."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I censor a photo to hide faces, license plates, or personal details?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Beyond one-click text blocks, click and drag anywhere on the image to censor a photo, blur a face in a photo, or blur a license plate with Solid, Erase, Pixelate, or Blur—all processed locally in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Anti-width jitter when redacting sensitive numbers or names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Even with a solid black bar, a box that hugs a short string tightly can reveal the exact pixel width of a 4-digit PIN, year, or known name. Anti-width jitter adds a randomized horizontal safety margin to each redacted block so exact character counts cannot be inferred."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does redacting a photo also remove EXIF data, GPS, and screenshot device IDs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Phone screenshots can embed device hardware identifiers, OS versions, and PNG text chunks, while photos can contain GPS coordinates and unredacted EXIF thumbnails. Recneo flattens the image to fresh pixels and runs its binary metadata remover on every export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I paste a screenshot and copy the censored image directly to my clipboard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Press Cmd+V (macOS) or Ctrl+V (Windows) anywhere on this page to load a screenshot from your clipboard, redact or censor sensitive areas, and click Copy to Clipboard to paste the clean image straight into X, Slack, Discord, or email."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which image formats are supported for redacting and exporting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can redact JPEG, PNG, and WebP images in any browser (plus iPhone HEIC photos in Safari), and export at original resolution as adjustable-quality JPEG (60%–100%, default 100%) or lossless PNG."
+            }
+          }
+        ]
+      }
+    ]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .stage-canvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 1px;
+      background: #D6D4CE;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      background: #0E0E0E;
+      border-radius: 0;
+      margin-top: -4.5px;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">
+        RECNEO
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-7 lg:gap-10 text-[13px] font-normal text-muted">
+        <a href="/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">Photo Frame</a>
+        <a href="/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">Remove EXIF</a>
+        <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
+        <a href="/redact-image" class="text-ink font-medium whitespace-nowrap">Redact Image</a>
+      </nav>
+
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/" class="py-2 text-left text-muted hover:text-ink">Home</a>
+        <a href="/photo-frame" class="py-2 text-left text-muted hover:text-ink">Photo Frame</a>
+        <a href="/remove-exif" class="py-2 text-left text-muted hover:text-ink">Remove EXIF</a>
+        <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
+        <a href="/redact-image" class="py-2 text-left text-ink font-normal">Redact Image</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-5 pb-10 lg:pt-6 lg:pb-14">
+      <!-- Single-line Heading (Matches /photo-frame density) -->
+      <div class="mb-5 pb-4 border-b border-hairline/70 flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h1 class="text-[20px] sm:text-[24px] font-light tracking-tight text-ink">Redact, Censor &amp; Pixelate Images Online</h1>
+          <p class="text-[13px] font-light text-muted mt-1">Click detected text blocks or drag to black out text, blur faces or license plates, and remove EXIF &amp; device IDs locally in your browser.</p>
+        </div>
+        <p class="text-[11px] font-mono text-muted">Anti-AI Solid Fill · Remove EXIF · Zero Upload</p>
+      </div>
+
+      <!-- Hidden file input -->
+      <input id="rd-file" type="file" accept="image/*" onchange="handleFileInput(this.files)" class="hidden" />
+
+      <!-- Split Workspace (70% Canvas / 30% Hairline Inspector) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left 8 cols: Dropzone OR Interactive Canvas Stage -->
+        <div class="lg:col-span-8 space-y-4">
+
+          <!-- Empty State Dropzone -->
+          <div
+            id="rd-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[420px] lg:min-h-[540px] p-8 flex items-center justify-center text-center"
+          >
+            <div class="max-w-md mx-auto space-y-5">
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">Drop an image, or press <kbd class="px-1.5 py-0.5 text-[13px] font-mono bg-white border border-hairline">⌘V</kbd></p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <label for="rd-file" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>Select Image</span>
+                </label>
+                <button type="button" onclick="loadDemoScreenshot()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  Try Demo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Interactive Workspace -->
+          <div id="rd-workspace" class="hidden space-y-4">
+
+            <!-- Top Status Bar (Aligns with Inspector header) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+              <div class="flex items-center gap-2.5">
+                <span id="rd-mask-count" class="text-ink">0 redacted</span>
+                <span class="text-hairline">·</span>
+                <span id="rd-detected-count" class="text-muted">0 blocks</span>
+                <span id="rd-safety-pill" class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">AI-Proof</span>
+              </div>
+            </div>
+
+            <!-- Interactive Stage Container -->
+            <div
+              id="rd-stage-wrap"
+              ondragover="handleStageDragOver(event)"
+              ondragleave="handleStageDragLeave(event)"
+              ondrop="handleStageDrop(event)"
+              class="relative bg-[#F4F3EF] pt-12 pb-5 px-4 sm:pt-14 sm:pb-6 sm:px-6 flex items-center justify-center overflow-hidden min-h-[400px]"
+            >
+              <!-- Floating Action Toolbar (Top-Right inside Canvas Stage) -->
+              <div class="absolute top-3 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:top-3.5 lg:right-4 z-10 flex items-center gap-3 bg-white/90 backdrop-blur-sm border border-hairline px-3 py-1.5 text-[11px] font-mono whitespace-nowrap max-w-[calc(100%-1.5rem)]">
+                <button type="button" id="rd-undo-btn" onclick="undo()" disabled class="inline-flex items-center gap-1 text-ink hover:underline underline-offset-4 disabled:opacity-30" title="Undo (Cmd+Z)"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span>Undo</span></button>
+                <button type="button" id="rd-redo-btn" onclick="redo()" disabled class="inline-flex items-center gap-1 text-ink hover:underline underline-offset-4 disabled:opacity-30" title="Redo (Cmd+Shift+Z)"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/></svg><span>Redo</span></button>
+                <button
+                  type="button"
+                  id="rd-compare-btn"
+                  onpointerdown="setCompare(true)"
+                  onpointerup="setCompare(false)"
+                  onpointerleave="setCompare(false)"
+                  onpointercancel="setCompare(false)"
+                  class="inline-flex items-center gap-1 text-muted hover:text-ink select-none"
+                ><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Compare</span></button>
+                <button type="button" id="rd-clear-btn" onclick="clearAllMasks()" class="hidden inline-flex items-center gap-1 text-muted hover:text-red-700"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Clear</span></button>
+              </div>
+
+              <div class="relative inline-block max-w-full leading-none shadow-[0_18px_48px_rgba(0,0,0,0.08)] bg-white">
+                <canvas id="rd-canvas" class="stage-canvas block max-w-full max-h-[66vh] w-auto h-auto cursor-crosshair"></canvas>
+                <button
+                  type="button"
+                  id="rd-delete-pill"
+                  onclick="deleteSelectedMask()"
+                  class="hidden absolute z-20 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 bg-ink text-white text-[11px] font-mono leading-none shadow-md hover:bg-red-700 transition-colors"
+                >
+                  <span>Remove</span>
+                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Single-Line File & Metadata Status -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted">
+              <div class="flex items-center gap-2 min-w-0 truncate">
+                <span id="rd-info-name" class="text-ink truncate">—</span>
+                <span>·</span>
+                <span id="rd-info-dim">—</span>
+              </div>
+              <span id="rd-info-meta" class="text-emerald-700">0 EXIF on export</span>
+            </div>
+
+            <!-- Replace Image Button (Desktop below canvas; on < lg sits beside Download button) -->
+            <label for="rd-file" class="hidden lg:flex w-full py-3 px-5 bg-white border border-ink text-ink hover:bg-ink hover:text-white items-center justify-center gap-2 text-[13px] tracking-wide cursor-pointer transition-colors">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
+              <span>Replace image</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right 4 cols: Ultra-Clean Hairline Inspector (Mobile: Export CTA first, Settings below) -->
+        <aside class="lg:col-span-4 lg:pl-4 flex flex-col gap-7">
+          <div class="hidden lg:flex lg:order-1 items-center justify-between text-[11px] font-mono text-muted">
+            <span class="uppercase tracking-widest">Inspector</span>
+          </div>
+
+          <!-- 1. Style (4 square tiles + photo-frame color picker) -->
+          <div class="order-2 lg:order-2 pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-muted">
+              <span>Style</span>
+              <span id="rd-style-status" class="normal-case tracking-normal text-emerald-700">AI-Proof</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 text-[12px]">
+              <button type="button" data-mode="solid" onclick="setMode('solid')" class="rd-mode-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">Solid</button>
+              <button type="button" data-mode="clean" onclick="setMode('clean')" class="rd-mode-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">Erase</button>
+              <button type="button" data-mode="pixelate" onclick="setMode('pixelate')" class="rd-mode-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">Pixelate</button>
+              <button type="button" data-mode="blur" onclick="setMode('blur')" class="rd-mode-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">Blur</button>
+            </div>
+
+            <!-- Solid Color Picker (Matches /photo-frame) -->
+            <div id="rd-color-row" class="space-y-3 pt-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-muted">Color</span>
+                <div class="flex items-center gap-2">
+                  <label class="relative w-4 h-4 border border-neutral-300 cursor-pointer shrink-0 overflow-hidden hover:scale-105 transition-transform" title="Custom Color">
+                    <span id="rd-color-swatch" class="block w-full h-full" style="background-color: #0E0E0E;"></span>
+                    <input id="rd-color-picker" type="color" value="#0E0E0E" oninput="setSolidColor(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" aria-label="Pick redaction color" />
+                  </label>
+                  <input id="rd-hex" type="text" maxlength="7" value="#0E0E0E" onchange="setSolidColor(this.value)" class="w-[54px] text-right font-mono text-[11px] text-ink border-b border-hairline focus:border-ink focus:outline-none uppercase" />
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" data-color="#0E0E0E" onclick="setSolidColor('#0E0E0E')" title="Obsidian" class="rd-swatch w-6 h-6 bg-[#0E0E0E] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#1D1D1F" onclick="setSolidColor('#1D1D1F')" title="Charcoal" class="rd-swatch w-6 h-6 bg-[#1D1D1F] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#FFFFFF" onclick="setSolidColor('#FFFFFF')" title="Pure White" class="rd-swatch w-6 h-6 bg-[#FFFFFF] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#F6F4EE" onclick="setSolidColor('#F6F4EE')" title="Warm Paper" class="rd-swatch w-6 h-6 bg-[#F6F4EE] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#B91C1C" onclick="setSolidColor('#B91C1C')" title="Classified Red" class="rd-swatch w-6 h-6 bg-[#B91C1C] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              </div>
+            </div>
+
+            <!-- Strength Slider (Pixelate / Blur only) -->
+            <div id="rd-strength-row" class="hidden pt-1 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-mono">
+                <span class="text-muted">Strength</span>
+                <span id="rd-strength-val" class="text-ink">16 px</span>
+              </div>
+              <input id="rd-strength" type="range" min="8" max="42" step="2" value="16" oninput="setStrength(this.value)" class="w-full" />
+            </div>
+
+            <!-- Compact Anti-AI Warning (Pixelate / Blur only) -->
+            <div id="rd-ai-warning" class="hidden bg-amber-50 border border-amber-200 px-3 py-2.5 space-y-2 text-[11px] font-mono text-amber-900">
+              <div>AI can reconstruct blur &amp; mosaic. Use Solid or Erase for sensitive data.</div>
+              <button type="button" id="rd-upgrade-safe-btn" onclick="upgradeAllToSafe()" class="hidden w-full py-1.5 bg-amber-900 text-white hover:bg-amber-950 transition-colors">
+                Convert all to Solid
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Options -->
+          <div class="order-3 lg:order-3 pb-6 border-b border-hairline space-y-3.5">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">Options</div>
+            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer">
+              <span>Auto-detect text</span>
+              <input id="rd-show-boxes" type="checkbox" checked onchange="toggleDetectedOverlay(this.checked)" class="w-4 h-4 accent-ink" />
+            </label>
+            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer">
+              <span>Anti-width jitter</span>
+              <input id="rd-anti-width" type="checkbox" checked onchange="toggleAntiWidth(this.checked)" class="w-4 h-4 accent-ink" />
+            </label>
+            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer" title="Remove EXIF, GPS location, and hidden device IDs on export">
+              <span>Remove EXIF &amp; device IDs</span>
+              <input id="rd-remove-exif" type="checkbox" checked onchange="toggleRemoveExif(this.checked)" class="w-4 h-4 accent-ink" />
+            </label>
+          </div>
+
+          <!-- 3. Export Format & Quality -->
+          <div class="order-4 lg:order-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">Export</span>
+              <div class="flex items-center gap-4 text-[12px] font-mono">
+                <button type="button" data-fmt="jpeg" onclick="setFormat('jpeg')" class="rd-fmt-btn pb-0.5 transition-all">JPEG</button>
+                <button type="button" data-fmt="png" onclick="setFormat('png')" class="rd-fmt-btn pb-0.5 transition-all">PNG</button>
+              </div>
+            </div>
+
+            <div id="rd-quality-wrap" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>Quality</span>
+                <span id="rd-quality-val" class="text-ink">100%</span>
+              </div>
+              <input id="rd-quality-range" type="range" min="60" max="100" step="1" value="100" oninput="setExportQuality(this.value)" class="w-full" />
+            </div>
+
+            <div id="rd-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">
+              <span>Compression</span>
+              <span class="text-ink">Lossless</span>
+            </div>
+          </div>
+
+          <!-- 4. Primary Export Actions (Top of inspector on < lg with Replace on left; bottom on desktop) -->
+          <div class="order-1 lg:order-5 -mt-4 lg:-mt-3 pb-6 border-b border-hairline lg:pb-0 lg:border-b-0 space-y-2.5">
+              <div class="flex items-stretch gap-2.5 lg:gap-0">
+                <div id="rd-replace-mobile" class="hidden shrink-0">
+                  <label for="rd-file" class="flex lg:hidden h-full px-4 py-3.5 bg-white border border-ink text-ink hover:bg-ink hover:text-white items-center justify-center gap-1.5 text-[13px] tracking-wide whitespace-nowrap cursor-pointer transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
+                    <span>Replace</span>
+                  </label>
+                </div>
+                <button
+                  type="button"
+                  id="rd-download-btn"
+                  onclick="downloadRedacted()"
+                  disabled
+                  class="flex-1 py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-35 transition-colors flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                  <span id="rd-download-label">Download Clean JPEG</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                id="rd-copy-btn"
+                onclick="copyRedacted()"
+                disabled
+                class="w-full py-2.5 border border-hairline bg-white text-[12px] font-mono text-ink hover:border-ink disabled:opacity-35 transition-colors flex items-center justify-center gap-2">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copy to Clipboard</span>
+              </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Below the Fold: Minimal How It Works & FAQ (Matches /photo-frame & /remove-exif) -->
+    <section class="border-t border-hairline py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">How it works</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink">
+              <li>01 — Drop or paste (Cmd+V / Ctrl+V) any screenshot or photo to redact, censor, pixelate, or blur part of an image locally.</li>
+              <li>02 — Click auto-detected text blocks to black out text in an image, or drag to cover faces, license plates, and private info.</li>
+              <li>03 — Download or copy the flattened image with EXIF, GPS, and device IDs automatically removed.</li>
+            </ol>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How to redact an image or black out text in a screenshot without uploading?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Drop a photo or press Cmd+V / Ctrl+V to paste a screenshot. Recneo detects text blocks locally in your browser in under 100 milliseconds—click any highlighted text block to black it out permanently, or drag to cover any custom area, then download or copy the clean file.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Why are blur and pixelate image tools no longer safe against modern AI?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Gaussian blur and mosaic pixelation keep luminance gradients and character shapes inside the censored area. Modern multimodal AI models and de-pixelation tools can often infer blurred text, emails, or digits. Irreversible solid pixel replacement (Solid or Erase) overwrites the original pixels completely so zero source data remains.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How to blur text in an image or blur part of a photo securely?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Select Blur or Pixelate in the inspector to blur text in an image, blur a screenshot, or blur part of a photo. For sensitive emails, passwords, phone numbers, or API keys, Recneo recommends switching to Solid or Erase—and offers a one-click Convert all to Solid button.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Can I censor a photo to hide faces, license plates, or personal details?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Yes. Beyond one-click text blocks, click and drag anywhere on the image to censor a photo, blur a face in a photo, or blur a license plate with Solid, Erase, Pixelate, or Blur—all processed locally in your browser.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>What is Anti-width jitter when redacting sensitive numbers or names?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Even with a solid black bar, a box that hugs a short string tightly can reveal the exact pixel width of a 4-digit PIN, year, or known name. Anti-width jitter adds a randomized horizontal safety margin to each redacted block so exact character counts cannot be inferred.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Does redacting a photo also remove EXIF data, GPS, and screenshot device IDs?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Yes. Phone screenshots can embed device hardware identifiers, OS versions, and PNG text chunks, while photos can contain GPS coordinates and unredacted EXIF thumbnails. Recneo flattens the image to fresh pixels and runs its binary metadata remover on every export.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Can I paste a screenshot and copy the censored image directly to my clipboard?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Yes. Press Cmd+V (macOS) or Ctrl+V (Windows) anywhere on this page to load a screenshot from your clipboard, redact or censor sensitive areas, and click Copy to Clipboard to paste the clean image straight into X, Slack, Discord, or email.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Which image formats are supported for redacting and exporting?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">You can redact JPEG, PNG, and WebP images in any browser (plus iPhone HEIC photos in Safari), and export at original resolution as adjustable-quality JPEG (60%–100%, default 100%) or lossless PNG.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">Make every frame yours. Privacy-first local browser photography tools.</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Frame</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/photo-frame" class="hover:text-ink transition-colors">All Frames</a></li>
+            <li><a href="/white-border" class="hover:text-ink transition-colors">White Border</a></li>
+            <li><a href="/exif-frame" class="hover:text-ink transition-colors">Camera EXIF Frame</a></li>
+            <li><a href="/film-frame" class="hover:text-ink transition-colors">35mm Film Border</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF &amp; Privacy</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/remove-exif" class="hover:text-ink transition-colors">Remove EXIF</a></li>
+            <li><a href="/remove-gps" class="hover:text-ink transition-colors">Remove GPS</a></li>
+            <li><a href="/exif-editor" class="hover:text-ink transition-colors">EXIF Editor</a></li>
+            <li><a href="/redact-image" class="text-ink font-normal">Redact Image</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100% Client-Side · Zero Upload</span>
+          <span class="text-hairline">|</span>
+          <span class="text-ink">EN</span>
+          <a href="/ja/redact-image" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <a href="/ko/redact-image" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script src="/exif-engine.js"></script>
+  <script src="/redact-engine.js"></script>
+  <script>
+    const state = {
+      image: null,
+      fileName: '',
+      meta: null,
+      detectedBoxes: [],
+      masks: [],
+      undoStack: [],
+      redoStack: [],
+      selectedMaskId: null,
+      hoverBoxId: null,
+      hoverMaskId: null,
+      mode: 'solid',
+      solidColor: '#0E0E0E',
+      intensity: 16,
+      antiWidth: true,
+      removeExif: true,
+      showDetected: true,
+      sensitivity: 'standard',
+      format: 'jpeg',
+      quality: 100,
+      comparing: false,
+      dragging: false,
+      dragStart: null,
+      dragCurrent: null,
+      maskSeq: 1
+    };
+
+    let toastTimer = null;
+    const canvas = document.getElementById('rd-canvas');
+    const ctx = canvas.getContext('2d');
+    const deletePill = document.getElementById('rd-delete-pill');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function snapshotMasks() {
+      return state.masks.map((m) => ({
+        ...m,
+        jitter: m.jitter ? { ...m.jitter } : null
+      }));
+    }
+
+    function pushUndo() {
+      state.undoStack.push(snapshotMasks());
+      if (state.undoStack.length > 50) state.undoStack.shift();
+      state.redoStack = [];
+      syncToolbar();
+    }
+
+    function undo() {
+      if (!state.undoStack.length) return;
+      state.redoStack.push(snapshotMasks());
+      state.masks = state.undoStack.pop();
+      state.selectedMaskId = null;
+      renderStage();
+      syncUI();
+    }
+
+    function redo() {
+      if (!state.redoStack.length) return;
+      state.undoStack.push(snapshotMasks());
+      state.masks = state.redoStack.pop();
+      state.selectedMaskId = null;
+      renderStage();
+      syncUI();
+    }
+
+    function setCompare(active) {
+      if (!state.image) return;
+      state.comparing = active;
+      renderStage();
+    }
+
+    function clearAllMasks() {
+      if (!state.masks.length) return;
+      pushUndo();
+      state.masks = [];
+      state.selectedMaskId = null;
+      renderStage();
+      syncUI();
+      showToast('Cleared all masks.');
+    }
+
+    function deleteSelectedMask() {
+      if (!state.selectedMaskId) return;
+      pushUndo();
+      state.masks = state.masks.filter((m) => m.id !== state.selectedMaskId);
+      state.selectedMaskId = null;
+      renderStage();
+      syncUI();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      if (state.selectedMaskId) {
+        const target = state.masks.find((m) => m.id === state.selectedMaskId);
+        if (target && target.mode !== mode) {
+          pushUndo();
+          target.mode = mode;
+          if (mode === 'solid') target.color = state.solidColor;
+        }
+      }
+      renderStage();
+      syncUI();
+    }
+
+    function normalizeHex(val) {
+      let s = String(val || '').trim().toUpperCase();
+      if (!s.startsWith('#')) s = '#' + s;
+      if (/^#[0-9A-F]{3}$/.test(s)) {
+        s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+      }
+      return /^#[0-9A-F]{6}$/.test(s) ? s : null;
+    }
+
+    function setSolidColor(hex) {
+      const clean = normalizeHex(hex);
+      if (!clean) {
+        document.getElementById('rd-hex').value = state.solidColor;
+        return;
+      }
+      state.solidColor = clean;
+      if (state.selectedMaskId) {
+        const target = state.masks.find((m) => m.id === state.selectedMaskId);
+        if (target && target.mode === 'solid') {
+          pushUndo();
+          target.color = clean;
+        }
+      }
+      renderStage();
+      syncUI();
+    }
+
+    function setExportQuality(val) {
+      state.quality = Math.max(60, Math.min(100, parseInt(val, 10) || 100));
+      document.getElementById('rd-quality-val').textContent = `${state.quality}%`;
+    }
+
+    function setStrength(val) {
+      state.intensity = parseInt(val, 10) || 16;
+      document.getElementById('rd-strength-val').textContent = `${state.intensity} px`;
+      renderStage();
+    }
+
+    function toggleAntiWidth(checked) {
+      state.antiWidth = checked;
+      renderStage();
+    }
+
+    function toggleRemoveExif(checked) {
+      state.removeExif = checked;
+      updateFileAudit();
+    }
+
+    function toggleDetectedOverlay(checked) {
+      state.showDetected = checked;
+      renderStage();
+    }
+
+    function setSensitivity(level) {
+      state.sensitivity = level;
+      if (state.image) {
+        runTextDetection();
+        renderStage();
+      }
+      syncUI();
+    }
+
+    function setFormat(fmt) {
+      state.format = fmt;
+      syncUI();
+    }
+
+    function upgradeAllToSafe() {
+      const hasLegacy = state.masks.some((m) => !window.RecneoRedact.AI_SAFE_MODES.has(m.mode));
+      if (hasLegacy) {
+        pushUndo();
+        state.masks.forEach((m) => {
+          if (!window.RecneoRedact.AI_SAFE_MODES.has(m.mode)) {
+            m.mode = 'solid';
+            m.color = state.solidColor;
+          }
+        });
+      }
+      if (!window.RecneoRedact.AI_SAFE_MODES.has(state.mode)) {
+        state.mode = 'solid';
+      }
+      renderStage();
+      syncUI();
+      showToast('Converted all masks to Solid.');
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('rd-dropzone').classList.add('border-ink', 'bg-[#ECEAE4]');
+    }
+    function handleDragLeave(e) {
+      document.getElementById('rd-dropzone').classList.remove('border-ink', 'bg-[#ECEAE4]');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('rd-dropzone').classList.remove('border-ink', 'bg-[#ECEAE4]');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFileInput(e.dataTransfer.files);
+      }
+    }
+
+    function handleStageDragOver(e) {
+      e.preventDefault();
+      document.getElementById('rd-stage-wrap').classList.add('ring-1', 'ring-ink');
+    }
+    function handleStageDragLeave(e) {
+      document.getElementById('rd-stage-wrap').classList.remove('ring-1', 'ring-ink');
+    }
+    function handleStageDrop(e) {
+      e.preventDefault();
+      document.getElementById('rd-stage-wrap').classList.remove('ring-1', 'ring-ink');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFileInput(e.dataTransfer.files);
+      }
+    }
+
+    async function handleFileInput(fileList) {
+      const file = Array.from(fileList || []).find((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+      if (!file) return;
+      const buffer = await file.arrayBuffer();
+      await loadImageFromBuffer(buffer, file.name || 'screenshot.png', file.type || 'image/png');
+      document.getElementById('rd-file').value = '';
+    }
+
+    async function loadDemoScreenshot() {
+      const demo = await window.RecneoRedact.createDemoScreenshotBuffer();
+      await loadImageFromBuffer(demo.buffer, demo.name, demo.mime);
+    }
+
+    async function loadImageFromBuffer(buffer, name, mime) {
+      let meta = null;
+      try {
+        if (window.RecneoExif && window.RecneoExif.readImageMetadata) {
+          meta = window.RecneoExif.readImageMetadata(buffer);
+        }
+      } catch (_) {}
+
+      const blob = new Blob([buffer], { type: mime || 'image/png' });
+      const url = URL.createObjectURL(blob);
+
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('Could not decode image'));
+          el.src = url;
+        });
+
+        state.image = img;
+        state.fileName = name;
+        state.meta = meta;
+        state.masks = [];
+        state.undoStack = [];
+        state.redoStack = [];
+        state.selectedMaskId = null;
+        state.hoverBoxId = null;
+        state.hoverMaskId = null;
+
+        document.getElementById('rd-dropzone').classList.add('hidden');
+        document.getElementById('rd-workspace').classList.remove('hidden');
+
+        runTextDetection();
+        updateFileAudit();
+        renderStage();
+        syncUI();
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function runTextDetection() {
+      if (!state.image) return;
+      state.detectedBoxes = window.RecneoRedact.detectTextBlocks(state.image, {
+        sensitivity: state.sensitivity
+      });
+      document.getElementById('rd-detected-count').textContent = `${state.detectedBoxes.length} blocks`;
+    }
+
+    function updateFileAudit() {
+      if (!state.image) return;
+      document.getElementById('rd-info-name').textContent = state.fileName;
+      document.getElementById('rd-info-dim').textContent = `${state.image.naturalWidth} × ${state.image.naturalHeight}`;
+
+      const meta = state.meta;
+      const infoEl = document.getElementById('rd-info-meta');
+      if (!meta) {
+        infoEl.textContent = '0 EXIF on export';
+        infoEl.className = 'text-emerald-700';
+        return;
+      }
+
+      const tagsCount = (meta.allTags && meta.allTags.length) || 0;
+      const hasGps = meta.gps && typeof meta.gps.latitude === 'number';
+      const chunksCount = (meta.metadataBytes && meta.metadataBytes > 0) ? meta.metadataBytes : 0;
+
+      if (!state.removeExif) {
+        if (hasGps) {
+          infoEl.textContent = `GPS + ${tagsCount} EXIF tags · kept on export`;
+          infoEl.className = 'text-amber-700';
+        } else if (tagsCount > 0 || chunksCount > 0) {
+          infoEl.textContent = `${tagsCount || 'Embedded'} EXIF tags · kept on export`;
+          infoEl.className = 'text-muted';
+        } else {
+          infoEl.textContent = 'No EXIF detected';
+          infoEl.className = 'text-muted';
+        }
+        return;
+      }
+
+      if (hasGps) {
+        infoEl.textContent = `GPS + ${tagsCount} EXIF tags · removed on export`;
+        infoEl.className = 'text-amber-700';
+      } else if (tagsCount > 0 || chunksCount > 0) {
+        infoEl.textContent = `${tagsCount || 'Embedded'} EXIF tags · removed on export`;
+        infoEl.className = 'text-amber-700';
+      } else {
+        infoEl.textContent = '0 EXIF on export';
+        infoEl.className = 'text-emerald-700';
+      }
+    }
+
+    function getImageCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function hitTestMask(pt) {
+      for (let i = state.masks.length - 1; i >= 0; i--) {
+        const m = state.masks[i];
+        const r = window.RecneoRedact.getEffectiveRect(
+          m,
+          canvas.width,
+          canvas.height,
+          state.antiWidth && window.RecneoRedact.AI_SAFE_MODES.has(m.mode)
+        );
+        if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) {
+          return m;
+        }
+      }
+      return null;
+    }
+
+    function hitTestDetectedBox(pt) {
+      if (!state.showDetected) return null;
+      let best = null;
+      let bestArea = Infinity;
+      for (const b of state.detectedBoxes) {
+        if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) {
+          const area = b.w * b.h;
+          if (area < bestArea) {
+            bestArea = area;
+            best = b;
+          }
+        }
+      }
+      return best;
+    }
+
+    function renderStage() {
+      if (!state.image) return;
+      const w = state.image.naturalWidth;
+      const h = state.image.naturalHeight;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      if (state.comparing) {
+        ctx.drawImage(state.image, 0, 0, w, h);
+      } else {
+        const rendered = window.RecneoRedact.renderRedactedCanvas(state.image, state.masks, {
+          antiWidth: state.antiWidth,
+          solidColor: state.solidColor,
+          intensity: state.intensity,
+          forExport: false
+        });
+        ctx.drawImage(rendered, 0, 0);
+      }
+
+      const strokeScale = Math.max(1, Math.round(Math.max(w, h) / 720));
+
+      if (!state.comparing && state.showDetected) {
+        const maskedAutoIds = new Set(state.masks.filter((m) => m.autoId).map((m) => m.autoId));
+        ctx.save();
+        for (const b of state.detectedBoxes) {
+          if (maskedAutoIds.has(b.id)) continue;
+          const isHover = state.hoverBoxId === b.id;
+          ctx.lineWidth = strokeScale * (isHover ? 2 : 1);
+          if (isHover) {
+            ctx.fillStyle = 'rgba(14, 14, 14, 0.14)';
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.strokeStyle = 'rgba(14, 14, 14, 0.9)';
+            ctx.setLineDash([]);
+          } else {
+            ctx.fillStyle = 'rgba(14, 14, 14, 0.03)';
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.strokeStyle = 'rgba(120, 118, 114, 0.55)';
+            ctx.setLineDash([4 * strokeScale, 3 * strokeScale]);
+          }
+          ctx.strokeRect(b.x, b.y, b.w, b.h);
+        }
+        ctx.restore();
+      }
+
+      if (!state.comparing) {
+        ctx.save();
+        for (const m of state.masks) {
+          const isSelected = state.selectedMaskId === m.id;
+          const isHover = state.hoverMaskId === m.id;
+          if (!isSelected && !isHover) continue;
+          const r = window.RecneoRedact.getEffectiveRect(
+            m,
+            w,
+            h,
+            state.antiWidth && window.RecneoRedact.AI_SAFE_MODES.has(m.mode)
+          );
+          ctx.lineWidth = strokeScale * (isSelected ? 1.5 : 1);
+          ctx.strokeStyle = isSelected ? '#D97706' : 'rgba(255,255,255,0.85)';
+          ctx.setLineDash(isSelected ? [] : [4 * strokeScale, 3 * strokeScale]);
+          ctx.strokeRect(r.x, r.y, r.w, r.h);
+        }
+        ctx.restore();
+      }
+
+      if (state.dragging && state.dragStart && state.dragCurrent) {
+        const x = Math.min(state.dragStart.x, state.dragCurrent.x);
+        const y = Math.min(state.dragStart.y, state.dragCurrent.y);
+        const rw = Math.abs(state.dragCurrent.x - state.dragStart.x);
+        const rh = Math.abs(state.dragCurrent.y - state.dragStart.y);
+        if (rw > 4 && rh > 4) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(14, 14, 14, 0.35)';
+          ctx.fillRect(x, y, rw, rh);
+          ctx.lineWidth = strokeScale * 2;
+          ctx.strokeStyle = '#0E0E0E';
+          ctx.setLineDash([5 * strokeScale, 3 * strokeScale]);
+          ctx.strokeRect(x, y, rw, rh);
+          ctx.restore();
+        }
+      }
+
+      positionDeletePill();
+    }
+
+    function positionDeletePill() {
+      if (!state.selectedMaskId || state.comparing || !state.image) {
+        deletePill.classList.add('hidden');
+        return;
+      }
+      const m = state.masks.find((x) => x.id === state.selectedMaskId);
+      if (!m) {
+        deletePill.classList.add('hidden');
+        return;
+      }
+      const r = window.RecneoRedact.getEffectiveRect(
+        m,
+        canvas.width,
+        canvas.height,
+        state.antiWidth && window.RecneoRedact.AI_SAFE_MODES.has(m.mode)
+      );
+      const dispW = canvas.clientWidth;
+      const dispH = canvas.clientHeight;
+      if (!dispW || !dispH) return;
+      deletePill.classList.remove('hidden');
+      const pillW = deletePill.offsetWidth || 72;
+      const pillH = deletePill.offsetHeight || 22;
+      const centerX = ((r.x + r.w / 2) / canvas.width) * dispW;
+      const boxTop = (r.y / canvas.height) * dispH;
+      const boxBottom = ((r.y + r.h) / canvas.height) * dispH;
+      const leftPx = Math.max(4, Math.min(dispW - pillW - 4, centerX - pillW / 2));
+      const topPx = boxTop >= pillH + 10 ? (boxTop - pillH - 6) : Math.min(dispH - pillH - 4, boxBottom + 6);
+      deletePill.style.left = `${leftPx}px`;
+      deletePill.style.top = `${Math.max(4, topPx)}px`;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!state.image || state.comparing) return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      const pt = getImageCoords(e);
+      state.dragging = true;
+      state.dragStart = pt;
+      state.dragCurrent = pt;
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.image || state.comparing) return;
+      const pt = getImageCoords(e);
+      if (state.dragging) {
+        state.dragCurrent = pt;
+        renderStage();
+        return;
+      }
+
+      const m = hitTestMask(pt);
+      const b = m ? null : hitTestDetectedBox(pt);
+      const nextMaskId = m ? m.id : null;
+      const nextBoxId = b ? b.id : null;
+
+      if (nextMaskId !== state.hoverMaskId || nextBoxId !== state.hoverBoxId) {
+        state.hoverMaskId = nextMaskId;
+        state.hoverBoxId = nextBoxId;
+        canvas.style.cursor = (nextMaskId || nextBoxId) ? 'pointer' : 'crosshair';
+        renderStage();
+      }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      if (state.hoverBoxId || state.hoverMaskId) {
+        state.hoverBoxId = null;
+        state.hoverMaskId = null;
+        renderStage();
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (!state.dragging || !state.image) return;
+      state.dragging = false;
+      const pt = getImageCoords(e);
+      const dx = Math.abs(pt.x - state.dragStart.x);
+      const dy = Math.abs(pt.y - state.dragStart.y);
+      const minDrag = Math.max(8, Math.round(Math.max(canvas.width, canvas.height) * 0.008));
+
+      if (dx >= minDrag && dy >= minDrag) {
+        const x = Math.min(state.dragStart.x, pt.x);
+        const y = Math.min(state.dragStart.y, pt.y);
+        const w = Math.abs(pt.x - state.dragStart.x);
+        const h = Math.abs(pt.y - state.dragStart.y);
+        pushUndo();
+        const newMask = {
+          id: `mask-${state.maskSeq++}`,
+          x: Math.round(x),
+          y: Math.round(y),
+          w: Math.round(w),
+          h: Math.round(h),
+          mode: state.mode,
+          color: state.solidColor,
+          seed: Math.floor(Math.random() * 1e9),
+          jitter: window.RecneoRedact.makeWidthJitter(w, h)
+        };
+        state.masks.push(newMask);
+        state.selectedMaskId = newMask.id;
+      } else {
+        const clickedMask = hitTestMask(pt);
+        if (clickedMask) {
+          if (state.selectedMaskId === clickedMask.id) {
+            pushUndo();
+            state.masks = state.masks.filter((m) => m.id !== clickedMask.id);
+            state.selectedMaskId = null;
+          } else {
+            state.selectedMaskId = clickedMask.id;
+          }
+        } else {
+          const clickedBox = hitTestDetectedBox(pt);
+          if (clickedBox) {
+            pushUndo();
+            const newMask = {
+              id: `mask-${state.maskSeq++}`,
+              autoId: clickedBox.id,
+              x: clickedBox.x,
+              y: clickedBox.y,
+              w: clickedBox.w,
+              h: clickedBox.h,
+              mode: state.mode,
+              color: state.solidColor,
+              seed: Math.floor(Math.random() * 1e9),
+              jitter: { ...clickedBox.jitter }
+            };
+            state.masks.push(newMask);
+            state.selectedMaskId = null;
+          } else {
+            state.selectedMaskId = null;
+          }
+        }
+      }
+
+      state.dragStart = null;
+      state.dragCurrent = null;
+      renderStage();
+      syncUI();
+    });
+
+    function syncToolbar() {
+      document.getElementById('rd-undo-btn').disabled = state.undoStack.length === 0;
+      document.getElementById('rd-redo-btn').disabled = state.redoStack.length === 0;
+      document.getElementById('rd-clear-btn').classList.toggle('hidden', state.masks.length === 0);
+    }
+
+    function syncUI() {
+      syncToolbar();
+
+      document.querySelectorAll('.rd-mode-btn').forEach((btn) => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = active
+          ? 'rd-mode-btn py-2 px-1 border border-ink bg-ink text-white text-center whitespace-nowrap transition-colors'
+          : 'rd-mode-btn py-2 px-1 border border-hairline bg-white text-ink hover:border-ink/40 text-center whitespace-nowrap transition-colors';
+      });
+
+      const styleStatus = document.getElementById('rd-style-status');
+      const isLegacyMode = !window.RecneoRedact.AI_SAFE_MODES.has(state.mode);
+      styleStatus.textContent = isLegacyMode ? 'AI-Reversible' : 'AI-Proof';
+      styleStatus.className = isLegacyMode
+        ? 'normal-case tracking-normal text-amber-700'
+        : 'normal-case tracking-normal text-emerald-700';
+
+      document.getElementById('rd-color-row').classList.toggle('hidden', state.mode !== 'solid');
+      document.getElementById('rd-color-swatch').style.backgroundColor = state.solidColor;
+      document.getElementById('rd-color-picker').value = state.solidColor.toLowerCase();
+      document.getElementById('rd-hex').value = state.solidColor;
+      document.querySelectorAll('.rd-swatch').forEach((sw) => {
+        const active = sw.dataset.color.toUpperCase() === state.solidColor.toUpperCase();
+        sw.classList.toggle('ring-2', active);
+        sw.classList.toggle('ring-offset-2', active);
+        sw.classList.toggle('ring-ink', active);
+      });
+
+      document.getElementById('rd-strength-row').classList.toggle('hidden', !isLegacyMode);
+
+      const hasLegacyMask = state.masks.some((m) => !window.RecneoRedact.AI_SAFE_MODES.has(m.mode));
+      const showWarn = isLegacyMode || hasLegacyMask;
+      document.getElementById('rd-ai-warning').classList.toggle('hidden', !showWarn);
+      document.getElementById('rd-upgrade-safe-btn').classList.toggle('hidden', !hasLegacyMask);
+
+      const pill = document.getElementById('rd-safety-pill');
+      if (hasLegacyMask) {
+        pill.textContent = 'AI-Reversible';
+        pill.className = 'px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200';
+      } else {
+        pill.textContent = 'AI-Proof';
+        pill.className = 'px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200';
+      }
+
+      document.getElementById('rd-mask-count').textContent = `${state.masks.length} redacted`;
+
+      document.querySelectorAll('.rd-sens-btn').forEach((btn) => {
+        const active = btn.dataset.sens === state.sensitivity;
+        btn.className = active
+          ? 'rd-sens-btn pb-1 text-ink border-b border-ink transition-all'
+          : 'rd-sens-btn pb-1 text-muted border-b border-transparent hover:text-ink transition-all';
+      });
+
+      document.querySelectorAll('.rd-fmt-btn').forEach((btn) => {
+        const active = btn.dataset.fmt === state.format;
+        btn.className = active
+          ? 'rd-fmt-btn pb-0.5 text-ink border-b border-ink transition-all'
+          : 'rd-fmt-btn pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all';
+      });
+
+      const isJpeg = state.format === 'jpeg';
+      document.getElementById('rd-quality-wrap').classList.toggle('hidden', !isJpeg);
+      document.getElementById('rd-png-note').classList.toggle('hidden', isJpeg);
+
+      const dlBtn = document.getElementById('rd-download-btn');
+      const cpBtn = document.getElementById('rd-copy-btn');
+      const repMob = document.getElementById('rd-replace-mobile');
+      if (repMob) repMob.classList.toggle('hidden', !state.image);
+      dlBtn.disabled = !state.image;
+      cpBtn.disabled = !state.image;
+      document.getElementById('rd-download-label').textContent = state.format === 'jpeg' ? 'Download Clean JPEG' : 'Download Clean PNG';
+    }
+
+    window.addEventListener('paste', async (e) => {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const buf = await blob.arrayBuffer();
+            const ext = item.type.includes('jpeg') ? 'jpg' : 'png';
+            await loadImageFromBuffer(buf, `pasted-screenshot.${ext}`, item.type);
+            showToast('Pasted screenshot.');
+            return;
+          }
+        }
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!state.image) return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+      } else if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedMaskId) {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          e.preventDefault();
+          deleteSelectedMask();
+        }
+      } else if (e.key === 'Escape' && state.selectedMaskId) {
+        state.selectedMaskId = null;
+        renderStage();
+        syncUI();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.image) positionDeletePill();
+    });
+
+    function buildCleanFileName() {
+      const base = (state.fileName || 'screenshot').replace(/\.[^.]+$/, '');
+      const ext = state.format === 'jpeg' ? 'jpg' : 'png';
+      return `${base}-redacted-clean.${ext}`;
+    }
+
+    async function downloadRedacted() {
+      if (!state.image) return;
+      try {
+        const res = await window.RecneoRedact.exportCleanImage(state.image, state.masks, {
+          antiWidth: state.antiWidth,
+          removeExif: state.removeExif,
+          sourceMeta: state.meta,
+          solidColor: state.solidColor,
+          intensity: state.intensity,
+          format: state.format,
+          quality: state.quality / 100
+        });
+        const url = URL.createObjectURL(res.blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = buildCleanFileName();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(state.removeExif ? `Saved clean ${state.format.toUpperCase()} · 0 EXIF.` : `Saved ${state.format.toUpperCase()} (EXIF kept).`);
+      } catch (err) {
+        showToast('Export failed: ' + (err.message || err));
+      }
+    }
+
+    async function copyRedacted() {
+      if (!state.image) return;
+      if (!navigator.clipboard || !window.ClipboardItem) {
+        showToast('Clipboard copy unavailable — use Download.');
+        return;
+      }
+      try {
+        const res = await window.RecneoRedact.exportCleanImage(state.image, state.masks, {
+          antiWidth: state.antiWidth,
+          removeExif: state.removeExif,
+          sourceMeta: state.meta,
+          solidColor: state.solidColor,
+          intensity: state.intensity,
+          format: 'png'
+        });
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': res.blob })]);
+        showToast('Copied clean PNG · 0 EXIF.');
+      } catch (err) {
+        showToast('Clipboard blocked — use Download.');
+      }
+    }
+
+    syncUI();
+  </script>
+</body>
+</html>

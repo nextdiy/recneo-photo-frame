@@ -238,13 +238,12 @@
         <a href="/photo-frame" class="text-ink font-medium whitespace-nowrap">Photo Frame</a>
         <a href="/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">Remove EXIF</a>
         <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
+        <a href="/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">Redact Image</a>
       </nav>
 
       <!-- Mobile Hamburger (< 640px) -->
       <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -255,6 +254,7 @@
         <a href="/photo-frame" class="py-2 text-left text-ink font-normal">Photo Frame</a>
         <a href="/remove-exif" class="py-2 text-left text-muted hover:text-ink">Remove EXIF</a>
         <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
+        <a href="/redact-image" class="py-2 text-left text-muted hover:text-ink">Redact Image</a>
       </div>
     </div>
   </header>
@@ -330,13 +330,11 @@
 
           <!-- Bottom Bar: Subtle Upload Button + 4 Sample Thumbnails -->
           <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
-            <label for="wb-file" class="inline-flex items-center gap-2 px-4 py-2 bg-stoneBg hover:bg-[#ECEAE4] border border-hairline text-[12px] text-ink cursor-pointer transition-colors">
+            <label for="wb-file" class="group inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-ink text-ink hover:bg-ink hover:text-white text-[12px] tracking-wide cursor-pointer transition-colors">
               <input id="wb-file" type="file" accept="image/*" onchange="handleFileSelect(event)" class="hidden" />
-              <svg class="w-3.5 h-3.5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
-              </svg>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
               <span>Select local photo</span>
-              <span class="text-muted font-light hidden sm:inline">· or drop on canvas</span>
+              <span class="text-muted group-hover:text-white/75 font-light hidden sm:inline transition-colors">· or drop on canvas</span>
             </label>
 
             <div class="flex items-center gap-3">
@@ -350,7 +348,7 @@
         </div>
 
         <!-- Right 30%: Ultra-Clean Hairline Inspector -->
-        <aside class="lg:col-span-4 lg:pl-4 space-y-7">
+        <aside class="lg:col-span-4 lg:pl-4 flex flex-col gap-7">
           <!-- Aligned Inspector Header (Matches Left Template Tray Baseline) -->
           <div class="hidden lg:flex items-center justify-between h-[38px] -mb-3 text-[11px] font-mono text-muted">
             <span class="uppercase tracking-widest">Inspector</span>
@@ -487,14 +485,12 @@
           </div>
 
           <!-- Primary Export Action -->
-          <div class="space-y-2.5">
+          <div class="-order-1 lg:order-last -mt-3 lg:mt-0 pb-6 border-b border-hairline lg:pb-0 lg:border-b-0 space-y-2.5">
             <button
               id="wb-export-btn"
               onclick="exportFramedImage()"
-              class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors"
-            >
-              Export Image
-            </button>
+              class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+            ><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span class="wb-export-label">Export Image</span></button>
             <p class="text-center font-mono text-[10px] text-muted">Local Browser Export</p>
           </div>
         </aside>
@@ -518,49 +514,49 @@
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Are my photos uploaded to a server?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">No. Everything is rendered locally on your device using HTML5 Canvas and downloaded directly from your browser.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Does Recneo compress image quality?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">You can export lossless PNG or high-quality JPEG (default 95%, adjustable up to 100%) at original resolution.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Does it work on Android, iPhone, Mac, and Windows without installing an app?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Yes. Recneo runs directly in any modern desktop or mobile web browser with no app download or sign-up required.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>How to add a camera EXIF frame and white border without Photoshop?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Drop a local photo onto the Recneo canvas, choose Classic EXIF or Minimal White, pick your aspect ratio (such as 4:5 or Original) and margin width, then click Export Image. No Photoshop, plugins, or sign-up needed.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Does Recneo automatically read and let me edit camera EXIF data on the frame?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Yes. When you drop a local photo, Recneo automatically reads the camera model, focal length, aperture, shutter speed, and ISO locally in your browser. You can also customize or clear any frame text manually—handy for film scans without EXIF.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>What photo frame styles are included?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Recneo includes 7 built-in presets: Minimal White borders, Classic EXIF camera frames, 2.39:1 Cinematic mattes, 35mm Film borders, Editorial monograph mats, Frosted Glass blur borders, and Gallery Print frames.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Which aspect ratio is best for Instagram?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">4:5 maximizes vertical presence while keeping 3:2 photos uncropped.</p>
             </details>
@@ -595,11 +591,12 @@
 
         <!-- EXIF Tools -->
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF Tools</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF &amp; Privacy</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/remove-exif" class="block text-left hover:text-ink transition-colors">Remove EXIF</a></li>
             <li><a href="/remove-gps" class="block text-left hover:text-ink transition-colors">Remove GPS</a></li>
             <li><a href="/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF Editor</a></li>
+            <li><a href="/redact-image" class="hover:text-ink transition-colors">Redact Image</a></li>
           </ul>
         </div>
       </div>

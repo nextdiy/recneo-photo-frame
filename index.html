@@ -175,13 +175,12 @@
         <a href="/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">Photo Frame</a>
         <a href="/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">Remove EXIF</a>
         <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
+        <a href="/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">Redact Image</a>
       </nav>
 
       <!-- Mobile Hamburger (< 640px) -->
       <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -191,6 +190,7 @@
         <a href="/photo-frame" class="py-2 text-left text-ink font-normal">Photo Frame</a>
         <a href="/remove-exif" class="py-2 text-left text-muted hover:text-ink">Remove EXIF</a>
         <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
+        <a href="/redact-image" class="py-2 text-left text-muted hover:text-ink">Redact Image</a>
       </div>
     </div>
   </header>
@@ -790,11 +790,12 @@
 
         <!-- EXIF Tools -->
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF Tools</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF &amp; Privacy</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/remove-exif" class="block text-left hover:text-ink transition-colors">Remove EXIF</a></li>
             <li><a href="/remove-gps" class="block text-left hover:text-ink transition-colors">Remove GPS</a></li>
             <li><a href="/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF Editor</a></li>
+            <li><a href="/redact-image" class="hover:text-ink transition-colors">Redact Image</a></li>
           </ul>
         </div>
       </div>

@@ -179,12 +179,11 @@
         <a href="/photo-frame" class="text-ink font-medium whitespace-nowrap">Photo Frame</a>
         <a href="/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">Remove EXIF</a>
         <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
+        <a href="/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">Redact Image</a>
       </nav>
 
       <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -194,6 +193,7 @@
         <a href="/photo-frame" class="py-2 text-left text-ink font-normal">Photo Frame</a>
         <a href="/remove-exif" class="py-2 text-left text-muted hover:text-ink">Remove EXIF</a>
         <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
+        <a href="/redact-image" class="py-2 text-left text-muted hover:text-ink">Redact Image</a>
       </div>
     </div>
   </header>
@@ -242,13 +242,11 @@
           </div>
 
           <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
-            <label for="wb-file" class="inline-flex items-center gap-2 px-4 py-2 bg-stoneBg hover:bg-[#ECEAE4] border border-hairline text-[12px] text-ink cursor-pointer transition-colors">
+            <label for="wb-file" class="group inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-ink text-ink hover:bg-ink hover:text-white text-[12px] tracking-wide cursor-pointer transition-colors">
               <input id="wb-file" type="file" accept="image/*" onchange="handleFileSelect(event)" class="hidden" />
-              <svg class="w-3.5 h-3.5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
-              </svg>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
               <span>Select local photo</span>
-              <span class="text-muted font-light hidden sm:inline">· or drop on canvas</span>
+              <span class="text-muted group-hover:text-white/75 font-light hidden sm:inline transition-colors">· or drop on canvas</span>
             </label>
 
             <div class="flex items-center gap-3">
@@ -262,7 +260,7 @@
         </div>
 
         <!-- Right 30%: White Border Inspector -->
-        <aside class="lg:col-span-4 lg:pl-4 space-y-7">
+        <aside class="lg:col-span-4 lg:pl-4 flex flex-col gap-7">
           <div class="hidden lg:flex items-center justify-between h-[38px] -mb-3 text-[11px] font-mono text-muted">
             <span class="uppercase tracking-widest">Border Inspector</span>
           </div>
@@ -383,8 +381,8 @@
             </div>
           </div>
 
-          <div class="space-y-2.5">
-            <button id="wb-export-btn" onclick="exportFramedImage()" class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors">Export Image</button>
+          <div class="-order-1 lg:order-last -mt-3 lg:mt-0 pb-6 border-b border-hairline lg:pb-0 lg:border-b-0 space-y-2.5">
+            <button id="wb-export-btn" onclick="exportFramedImage()" class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span class="wb-export-label">Export Image</span></button>
             <p class="text-center font-mono text-[10px] text-muted">Local Browser Export · Zero Upload</p>
           </div>
         </aside>
@@ -411,42 +409,42 @@
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>How to add a white border to a photo for Instagram without cropping?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Drop your photo onto Recneo White Border, keep the default 4:5 Instagram Portrait ratio (or switch to 1:1 Square or 3:4), adjust the border width slider, and click Export Image. Recneo pads your entire landscape or portrait photo inside the white frame with zero cropping.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>What is the best white border aspect ratio for Instagram posts and carousels?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">4:5 is the tallest standard feed ratio on Instagram and gives both horizontal 3:2 photos and vertical shots consistent visual breathing room in a single carousel. Use 1:1 for classic square grids or 9:16 for Instagram Stories.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>How to add a white border to photos on iPhone or Android without an app?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Open recneo.com/white-border in Safari on iPhone or Chrome on Android, tap Select local photo, choose your ratio (4:5, 1:1, or Original) and margin size, then tap Export Image to save directly to your device—no app install, account, or watermark.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Does adding a white border reduce my photo resolution or quality?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">No. Recneo renders your framed photo locally at full original resolution using HTML5 Canvas. Export lossless PNG for maximum fidelity or adjust JPEG quality up to 100%.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Can I use warm off-white gallery paper or add camera EXIF text to the border?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">Yes. Click the Warm Paper (#F6F4EE) or Stone (#E8E5DD) swatch for an archival print mat, or switch to the Classic EXIF template above the canvas to automatically display your camera model, focal length, aperture, shutter speed, and ISO.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>Are my photos uploaded to a server when adding a white border?</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3">No. All border rendering and image export runs 100% locally inside your web browser, so your photos never leave your device.</p>
             </details>
@@ -474,11 +472,12 @@
           </ul>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF Tools</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF &amp; Privacy</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/remove-exif" class="block text-left hover:text-ink transition-colors">Remove EXIF</a></li>
             <li><a href="/remove-gps" class="block text-left hover:text-ink transition-colors">Remove GPS</a></li>
             <li><a href="/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF Editor</a></li>
+            <li><a href="/redact-image" class="hover:text-ink transition-colors">Redact Image</a></li>
           </ul>
         </div>
       </div>

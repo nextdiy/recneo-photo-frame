@@ -77,7 +77,7 @@
         "name": "位置情報を削除すると画質が落ちますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "いいえ。JPEGおよびPNGでは画像のピクセルデータを再圧縮せず、EXIFバイナリ領域のみを書き換えるため無劣化のまま保存されます。"
+          "text": "いいえ。JPEGおよびPNGでは画像のピクセルデータを再圧縮せず、EXIFバイナリ領域のみを書き換えるため無劣化のまま保存されます。WebPやSafari上のHEIC写真にも対応しており、GPSを除いたJPEGとして出力できます。"
         }
       },
       {
@@ -172,12 +172,11 @@
         <a href="/ja/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">フォトフレーム</a>
         <a href="/ja/remove-exif" class="text-ink font-medium whitespace-nowrap">EXIF削除</a>
         <a href="/ja/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF確認・編集</a>
+        <a href="/ja/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">モザイク・黒塗り</a>
       </nav>
 
       <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M3 8h18M3 16h18"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
@@ -187,6 +186,7 @@
         <a href="/ja/photo-frame" class="py-2 text-left text-muted hover:text-ink">フォトフレーム</a>
         <a href="/ja/remove-exif" class="py-2 text-left text-ink font-normal">EXIF削除</a>
         <a href="/ja/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF確認・編集</a>
+        <a href="/ja/redact-image" class="py-2 text-left text-muted hover:text-ink">モザイク・黒塗り</a>
         <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-4 text-[13px] font-mono text-muted"><a href="/remove-gps" hreflang="en" class="hover:text-ink">EN</a><span class="text-ink">日本語</span><a href="/ko/remove-gps" hreflang="ko" class="hover:text-ink">한국어</a></div>
       </div>
     </div>
@@ -213,35 +213,48 @@
             </div>
           </div>
 
-          <div id="rm-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center">
+          <div id="rm-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[420px] p-8 flex items-center justify-center text-center">
             <input id="rm-files" type="file" accept="image/*" multiple onchange="handleFiles(this.files)" class="hidden" />
-            <div id="rm-drop-empty" class="max-w-md mx-auto space-y-4">
-              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">100% ブラウザ内処理 · サーバー送信なし</div>
-              <p class="text-[18px] sm:text-[20px] font-light text-ink">写真をドロップしてGPS位置情報を確認＆削除</p>
-              <p class="text-[13px] font-light text-muted">埋め込まれた緯度・経度を瞬時に検出。カメラ設定と画質を保ったまま位置情報だけを消去します。</p>
-              <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-                <label for="rm-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors"><span>写真を選択</span></label>
-                <button type="button" onclick="loadDemoGpsPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">GPS入りデモ写真で試す</button>
+            <div id="rm-drop-empty" class="max-w-md mx-auto space-y-5">
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">写真をドロップ、または <kbd class="px-1.5 py-0.5 text-[13px] font-mono bg-white border border-hairline">⌘V</kbd> で貼り付け</p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <label for="rm-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>写真を選択</span>
+                </label>
+                <button type="button" onclick="loadDemoExifPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  デモ画像で試す
+                </button>
               </div>
             </div>
             <div id="rm-drop-compact" class="hidden flex flex-wrap items-center justify-between gap-3 text-left">
               <div class="flex items-center gap-3 min-w-0">
-                <label for="rm-files" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-hairline hover:border-ink text-[12px] text-ink cursor-pointer transition-colors shrink-0"><span>+ 写真を追加</span></label>
+                <label for="rm-files" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-ink text-ink hover:bg-ink hover:text-white text-[12px] tracking-wide cursor-pointer transition-colors shrink-0"><span>+ 写真を追加</span></label>
                 <span class="text-[12px] font-light text-muted truncate">またはここにドラッグ＆ドロップ</span>
               </div>
               <span class="text-[10px] font-mono uppercase tracking-wider text-muted hidden sm:inline">100% ローカル · 無劣化</span>
             </div>
           </div>
 
-          <div id="rm-queue-bar" class="hidden flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-hairline">
-            <div class="flex flex-wrap items-center gap-3 text-[12px] font-mono">
-              <span id="rm-count" class="text-ink">0枚の写真</span>
-              <span id="rm-gps-alert" class="hidden text-amber-700"></span>
-              <span id="rm-saved-bytes" class="hidden text-emerald-700"></span>
+          <div id="rm-queue-bar" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-4 border-b border-hairline">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono">
+                <span id="rm-count" class="text-ink">0枚の写真</span>
+                <span id="rm-gps-alert" class="hidden text-amber-700"></span>
+                <span id="rm-saved-bytes" class="hidden text-emerald-700"></span>
+              </div>
+              <button type="button" onclick="clearQueue()" class="sm:hidden shrink-0 text-[12px] font-mono text-muted hover:text-ink transition-colors">リセット</button>
             </div>
-            <div class="flex items-center gap-4">
-              <button type="button" onclick="clearQueue()" class="text-[12px] font-mono text-muted hover:text-ink transition-colors">リセット</button>
-              <button id="rm-primary-btn" type="button" onclick="handlePrimaryAction()" class="px-5 py-2.5 bg-ink text-white text-[12px] tracking-wide hover:bg-neutral-800 transition-colors">GPS削除して保存</button>
+            <div class="w-full sm:w-auto flex items-stretch sm:items-center gap-2.5 sm:gap-4">
+              <label for="rm-files" class="sm:hidden shrink-0 px-3.5 py-3 bg-white border border-ink text-ink hover:bg-ink hover:text-white inline-flex items-center justify-center gap-1.5 text-[12px] tracking-wide whitespace-nowrap cursor-pointer transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                <span>追加</span>
+              </label>
+              <button type="button" onclick="clearQueue()" class="hidden sm:inline text-[12px] font-mono text-muted hover:text-ink transition-colors">リセット</button>
+              <button id="rm-primary-btn" type="button" onclick="handlePrimaryAction()" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 bg-ink text-white text-[13px] sm:text-[12px] tracking-wide hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span id="rm-primary-label">GPS削除して保存</span>
+              </button>
             </div>
           </div>
 
@@ -280,42 +293,42 @@
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>カメラ設定を残したまま写真のGPS位置情報だけを削除できますか？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。このページの標準モード（GPSのみ削除）では、緯度・経度・標高などの位置情報だけを除去し、カメラ機種・レンズ・F値・シャッター速度・ISO・撮影日時・著作権EXIFはそのまま保持します。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>写真に位置情報（ジオタグ）が含まれているか確認する方法は？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">写真をドラッグ＆ドロップするだけでブラウザがGPS IFDをローカル解析し、位置情報があれば正確な緯度・経度を表示、なければ「GPSなし」と即座に表示します。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>位置情報を削除すると画質が落ちますか？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
-              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。JPEGおよびPNGでは画像のピクセルデータを再圧縮せず、EXIFバイナリ領域のみを書き換えるため無劣化のまま保存されます。</p>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。JPEGおよびPNGでは画像のピクセルデータを再圧縮せず、EXIFバイナリ領域のみを書き換えるため無劣化のまま保存されます。WebPやSafari上のHEIC写真にも対応しており、GPSを除いたJPEGとして出力できます。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>複数の写真からまとめて位置情報を一括削除できますか？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。複数枚の写真をまとめてドロップし「GPS削除してZIP保存」をクリックすると、すべての位置情報をブラウザ内で一括除去して1つのZIPでダウンロードできます。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>iPhoneやAndroidでアプリなしに写真の位置情報を消す方法は？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">iPhoneのSafariまたはAndroidのChromeでrecneo.com/ja/remove-gpsを開き、写真を選んで「GPS削除して保存」をタップするだけです。サーバー送信もアカウント登録も不要です。</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
                 <span>位置情報の検査や削除時に写真がサーバーへ送信されますか？</span>
-                <span class="font-mono text-muted group-open:rotate-45 transition-transform">+</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
               <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。位置情報の確認から削除・ZIP生成まですべて端末のブラウザ内で完結するため、写真や座標データが外部へ送信されることはありません。</p>
             </details>
@@ -343,11 +356,12 @@
           </ul>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIFツール</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF・プライバシー</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/ja/remove-exif" class="block text-left hover:text-ink transition-colors">EXIF削除</a></li>
             <li><a href="/ja/remove-gps" class="block text-left text-ink font-normal">位置情報・GPS削除</a></li>
             <li><a href="/ja/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF確認・編集</a></li>
+            <li><a href="/ja/redact-image" class="hover:text-ink transition-colors">モザイク・黒塗り</a></li>
           </ul>
         </div>
       </div>
@@ -623,8 +637,8 @@
       dropEmpty.classList.toggle('hidden', hasItems);
       dropCompact.classList.toggle('hidden', !hasItems);
       dropzone.className = hasItems
-        ? 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3'
-        : 'bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all p-7 sm:p-14 text-center';
+        ? 'hidden sm:block bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3'
+        : 'bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[420px] p-8 flex items-center justify-center text-center';
 
       if (!hasItems) {
         bar.classList.add('hidden');
@@ -653,11 +667,11 @@
       }
 
       if (uncleanedCount > 0) {
-        primaryBtn.textContent = queue.length > 1
+        (document.getElementById('rm-primary-label') || primaryBtn).textContent = queue.length > 1
           ? `GPS削除してZIP保存 (${queue.length})`
           : 'GPS削除して保存';
       } else {
-        primaryBtn.textContent = queue.length > 1
+        (document.getElementById('rm-primary-label') || primaryBtn).textContent = queue.length > 1
           ? `ZIPを保存 (${queue.length})`
           : '保存';
       }
@@ -687,29 +701,53 @@
           : '';
 
         return `
-          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-4 min-w-0">
-              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-14 h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
-              <div class="min-w-0 space-y-1.5">
-                <div class="flex items-center gap-2.5">
-                  <span class="text-[14px] text-ink truncate">${escapeHtml(item.name)}</span>
-                  <span class="text-[10px] font-mono text-muted shrink-0">${m.format} · ${formatBytes(item.size)}</span>
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-12 h-12 sm:w-14 sm:h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[13px] sm:text-[14px] text-ink truncate">${escapeHtml(item.name)}</div>
+                    <div class="text-[10px] font-mono text-muted mt-0.5">${m.format} · ${formatBytes(item.size)}</div>
+                  </div>
+                  <button type="button" onclick="removeItem(${item.id})" class="sm:hidden -mr-1 p-1 text-muted hover:text-ink shrink-0" aria-label="リストから外す"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">${badges.join('')}</div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">${badges.join('')}</div>
                 ${camDetail}
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
               ${item.cleaned
-                ? `<button type="button" onclick="downloadSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">保存</button>`
-                : `<button type="button" onclick="openInEditor(${item.id})" class="px-2 py-1.5 text-[12px] text-muted hover:text-ink transition-colors">編集</button><button type="button" onclick="processSingle(${item.id})" class="px-3.5 py-1.5 border border-hairline text-ink text-[12px] hover:border-ink transition-colors">GPS削除</button>`
+                ? `<button type="button" onclick="downloadSingle(${item.id})" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 border border-ink text-ink text-[12px] hover:bg-ink hover:text-white transition-colors text-center">保存</button>`
+                : `<button type="button" onclick="openInEditor(${item.id})" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 border border-hairline sm:border-transparent text-[12px] text-ink sm:text-muted hover:border-ink sm:hover:text-ink transition-colors text-center">編集</button><button type="button" onclick="processSingle(${item.id})" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 border border-ink sm:border-hairline text-ink text-[12px] hover:border-ink hover:bg-ink hover:text-white transition-colors text-center">GPS削除</button>`
               }
-              <button type="button" onclick="removeItem(${item.id})" class="p-1.5 text-muted hover:text-ink text-[12px]" aria-label="リストから外す">✕</button>
+              <button type="button" onclick="removeItem(${item.id})" class="hidden sm:inline-flex p-1.5 text-muted hover:text-ink transition-colors" aria-label="リストから外す"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
           </div>
         `;
       }).join('');
     }
+
+    window.addEventListener('paste', (e) => {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      const files = [];
+      let idx = 1;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const ext = item.type.includes('jpeg') ? 'jpg' : (item.type.includes('webp') ? 'webp' : 'png');
+            const name = (blob.name && blob.name !== 'image.png') ? blob.name : `pasted-image-${idx++}.${ext}`;
+            files.push(new File([blob], name, { type: item.type }));
+          }
+        }
+      }
+      if (files.length) {
+        e.preventDefault();
+        handleFiles(files);
+        showToast('クリップボードから画像を貼り付けました。');
+      }
+    });
   </script>
 </body>
 </html>
