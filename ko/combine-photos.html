@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사진 합치기·이미지 합치기 사이트 (무료·워터마크 없음) | Recneo</title>
+  <meta name="description" content="여러 장의 사진과 이미지를 가로 나란히, 세로 이어붙이기, 그리드 콜라주로 깔끔하게 병합하는 무료 사이트. 아이폰·안드로이드·PC 지원, 워터마크·가입·서버 업로드 없음." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/ko/combine-photos" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/combine-photos" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/combine-photos" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/combine-photos" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/combine-photos" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="사진 합치기·이미지 합치기 사이트 (무료·워터마크 없음) | Recneo" />
+  <meta property="og:description" content="사진 두 장 나란히 붙이기, 세로 이어붙이기, 그리드 사진 콜라주를 브라우저에서 무료로. 아이폰·안드로이드·PC 지원, 100% 로컬 처리." />
+  <meta property="og:url" content="https://recneo.com/ko/combine-photos" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="사진 합치기·이미지 합치기 사이트 (무료·워터마크 없음) | Recneo" />
+  <meta name="twitter:description" content="서버 업로드 없이 사진 합치기·이미지 이어붙이기·콜라주 제작. 워터마크 없음, 고화질 JPEG/PNG/WebP 저장." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Recneo 사진 합치기 · 이미지 이어붙이기 도구",
+        "url": "https://recneo.com/ko/combine-photos",
+        "inLanguage": "ko",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+        "browserRequirements": "HTML5 Canvas를 지원하는 최신 웹 브라우저가 필요합니다.",
+        "description": "여러 장의 사진과 이미지를 가로 나란히, 세로 이어붙이기, 2~4열 그리드 콜라주로 한 장에 병합하는 무료 로컬 이미지 합치기 사이트. 아이폰·안드로이드·PC 지원, 워터마크 및 서버 업로드 없음.",
+        "featureList": [
+          "최대 20장의 사진을 가로 나란히·세로 이어붙이기·2~4열 그리드 콜라주로 병합",
+          "자르기 없음(원본 비율 유지) 모드로 작은 변 기준 자동 정렬해 화질 저하 방지",
+          "사진 간격·외곽 여백·모서리 둥글기·배경색 및 투명 배경(PNG/WebP) 지원",
+          "캔버스 위 길게 눌러 드래그로 순서 변경, 탭하여 개별 회전·좌우 반전·사진 교체·삭제 및 실행 취소/다시 실행(Undo/Redo) 지원",
+          "아이폰(Safari HEIC 지원)·안드로이드·PC에서 앱 설치 없이 바로 사용",
+          "100% 브라우저 로컬 처리, 워터마크 없이 고화질 JPEG/PNG/WebP 저장 및 EXIF 자동 삭제"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "사진 두 장을 자르기나 화질 저하 없이 가로로 나란히 합칠 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 사진 두 장 이상을 선택하거나 끌어다 놓고(또는 Cmd+V / Ctrl+V 붙여넣기), 기본 설정인 가로 나란히와 자르기 없음 상태로 저장하면 됩니다. 작은 사진 높이에 맞춰 원본 비율 그대로 정렬되므로 가장자리가 잘리지 않으며 100% JPEG나 무손실 PNG로 깔끔하게 저장됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "여러 장의 사진이나 캡처 이미지를 세로로 길게 이어붙일 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 레이아웃을 세로 이어붙이기로 바꾸면 여러 장의 사진이나 채팅 캡처 화면을 위에서 아래로 한 장의 긴 이미지로 병합할 수 있습니다. 여백 없음(0) 버튼을 누르면 경계선 없이 매끄럽게 이어붙일 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "아이폰이나 안드로이드에서 앱 설치 없이 사진을 합칠 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 아이폰·아이패드 Safari 또는 갤럭시·안드로이드 Chrome에서 이 사이트를 열고 사진 선택을 누르면 별도 앱 설치나 회원가입 없이 바로 사진을 합칠 수 있습니다. 아이폰 Safari에서는 HEIC 사진도 그대로 불러올 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "인스타그램용 흰색 테두리 사진 콜라주나 2분할 이미지를 만들 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 가로 나란히 또는 그리드 레이아웃에서 간격과 외곽 여백을 조절하면 깔끔한 갤러리 스타일의 흰색 프레임이 만들어집니다. 정렬을 균등 자르기로 바꾸고 4:5 또는 1:1 비율을 선택하면 인스타그램 피드에 딱 맞는 콜라주를 워터마크 없이 만들 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "크기나 비율이 서로 다른 사진을 합치면 어떻게 정렬되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "자르기 없음 모드에서는 가로 나란히일 때 높이를, 세로 이어붙이기일 때 너비를 자동으로 맞춰 사진이 잘리거나 찌그러지지 않게 배치합니다. 모든 사진을 동일한 틀 크기로 맞추고 싶다면 균등 자르기(자동·1:1·4:5·3:2·16:9) 또는 여백 맞춤을 선택할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "사진 합치기 과정에서 내 사진이 서버로 업로드되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 모든 이미지 병합과 렌더링은 사용자 기기의 웹 브라우저(HTML5 Canvas) 내부에서 100% 로컬로 처리됩니다. 원본 사진이 외부 서버로 전송되지 않아 개인 사진이나 업무용 스크린샷도 안전하게 합칠 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "최대 몇 장까지 합칠 수 있고, 순서 변경이나 개별 회전도 가능한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "가로 나란히, 세로 이어붙이기, 2~4열 그리드 레이아웃으로 최대 20장까지 한 번에 합칠 수 있습니다. 캔버스에서 사진을 탭하면 개별 90도 회전·좌우 반전·교체·삭제가 가능하며, 사진을 길게 눌러 드래그해 순서를 바꾸거나 실행 취소/다시 실행(Cmd+Z)을 사용할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "클립보드에서 스크린샷을 붙여넣고 합친 이미지를 바로 복사할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 페이지에서 Cmd+V(Mac) 또는 Ctrl+V(Windows)를 누르면 복사해 둔 스크린샷이나 이미지를 바로 추가할 수 있고, 합친 뒤 클립보드 복사를 눌러 카카오톡, 슬랙, X, 이메일 등에 즉시 붙여넣을 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "지원하는 파일 형식과 투명 배경, EXIF 삭제 기능은 어떻게 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPEG, PNG, WebP(Safari에서는 아이폰 HEIC 포함) 이미지를 지원합니다. 화질 조절이 가능한 JPEG·WebP(60%~100%, 기본 100%)와 무손실 PNG로 저장할 수 있으며, PNG·WebP에서는 투명 배경 여백과 저장 시 EXIF·GPS 메타데이터 자동 삭제도 지원합니다."
+            }
+          }
+        ]
+      }
+    ]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    summary::-webkit-details-marker { display: none; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 1px;
+      background: #D6D4CE;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      background: #0E0E0E;
+      border-radius: 0;
+      margin-top: -4.5px;
+    }
+    .cb-thumb-dragging {
+      opacity: 0.4;
+    }
+    .cb-thumb-over {
+      outline: 2px solid #0E0E0E;
+      outline-offset: 2px;
+    }
+    .cb-checkerboard {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #E5E3DE 25%, transparent 25%),
+        linear-gradient(-45deg, #E5E3DE 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E5E3DE 75%),
+        linear-gradient(-45deg, transparent 75%, #E5E3DE 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <a href="/ko/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">
+        RECNEO
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 lg:gap-9 text-[13px] font-normal text-muted">
+        <a href="/ko/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">포토 프레임</a>
+        <a href="/ko/combine-photos" class="text-ink font-medium whitespace-nowrap">사진 합치기</a>
+        <a href="/ko/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">EXIF 제거</a>
+        <a href="/ko/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF 확인·편집</a>
+        <a href="/ko/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">사진 모자이크</a>
+      </nav>
+
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="메뉴">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/ko/" class="py-2 text-left text-muted hover:text-ink">홈</a>
+        <a href="/ko/photo-frame" class="py-2 text-left text-muted hover:text-ink">포토 프레임</a>
+        <a href="/ko/combine-photos" class="py-2 text-left text-ink font-normal">사진 합치기</a>
+        <a href="/ko/remove-exif" class="py-2 text-left text-muted hover:text-ink">EXIF 제거</a>
+        <a href="/ko/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF 확인·편집</a>
+        <a href="/ko/redact-image" class="py-2 text-left text-muted hover:text-ink">사진 모자이크</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-5 pb-10 lg:pt-6 lg:pb-14">
+      <!-- Single-line Heading -->
+      <div class="mb-5 pb-4 border-b border-hairline/70 flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h1 class="text-[20px] sm:text-[24px] font-light tracking-tight text-ink">사진 합치기 · 이미지 가로/세로 이어붙이기</h1>
+          <p class="text-[13px] font-light text-muted mt-1">여러 장의 사진과 이미지를 가로 나란히, 세로 이어붙이기, 그리드 콜라주로 깔끔하게 병합하세요. 아이폰·안드로이드·PC 지원, 워터마크·서버 업로드 없음.</p>
+        </div>
+        <p class="text-[11px] font-mono text-muted">워터마크 없음 · 고화질 · 100% 로컬 처리</p>
+      </div>
+
+      <!-- Hidden file inputs -->
+      <input id="cb-files" type="file" accept="image/*" multiple onchange="handleFileInput(this.files)" class="hidden" />
+      <input id="cb-replace-file" type="file" accept="image/*" onchange="handleReplaceSingleInput(this.files)" class="hidden" />
+
+      <!-- Split Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left 8 cols: Dropzone OR Live Preview Stage -->
+        <div class="lg:col-span-8 space-y-4">
+
+          <!-- Empty State Dropzone -->
+          <div
+            id="cb-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[420px] lg:min-h-[540px] p-8 flex items-center justify-center text-center"
+          >
+            <div class="max-w-md mx-auto space-y-5">
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">사진 2장 이상을 놓거나 <kbd class="px-1.5 py-0.5 text-[13px] font-mono bg-white border border-hairline">⌘V</kbd> 로 붙여넣기</p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <label for="cb-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>사진 선택</span>
+                </label>
+                <button type="button" onclick="loadDemoDiptych()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  샘플로 체험하기
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Workspace -->
+          <div id="cb-workspace" class="hidden space-y-4">
+
+            <!-- Top Status Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+              <div class="flex items-center gap-2.5">
+                <span id="cb-photo-count" class="text-ink">0장</span>
+                <span class="text-hairline">·</span>
+                <span id="cb-layout-label" class="text-muted">가로 나란히</span>
+              </div>
+              <span id="cb-single-hint" class="hidden text-amber-700">합치려면 사진을 1장 더 추가하세요</span>
+            </div>
+
+            <!-- Interactive Stage Container -->
+            <div
+              id="cb-stage-wrap"
+              ondragover="handleStageDragOver(event)"
+              ondragleave="handleStageDragLeave(event)"
+              ondrop="handleStageDrop(event)"
+              class="relative bg-[#F4F3EF] pt-12 pb-5 px-4 sm:pt-14 sm:pb-6 sm:px-6 flex items-center justify-center overflow-hidden min-h-[380px] lg:min-h-[460px]"
+            >
+              <!-- Floating Action Toolbar (Undo / Redo only) -->
+              <div class="absolute top-3 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:top-3.5 lg:right-4 z-10 flex items-center gap-3 bg-white/90 backdrop-blur-sm border border-hairline px-3 py-1.5 text-[11px] font-mono whitespace-nowrap max-w-[calc(100%-1.5rem)]">
+                <button type="button" id="cb-undo-btn" onclick="undo()" disabled class="inline-flex items-center gap-1 text-ink hover:underline underline-offset-4 disabled:opacity-30" title="실행 취소 (Cmd+Z)">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                  <span>실행 취소</span>
+                </button>
+                <button type="button" id="cb-redo-btn" onclick="redo()" disabled class="inline-flex items-center gap-1 text-ink hover:underline underline-offset-4 disabled:opacity-30" title="다시 실행 (Cmd+Shift+Z)">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/></svg>
+                  <span>다시 실행</span>
+                </button>
+              </div>
+
+              <div id="cb-canvas-wrap" class="relative inline-block max-w-full leading-none shadow-[0_18px_48px_rgba(0,0,0,0.08)] bg-white select-none">
+                <canvas id="cb-canvas" class="block max-w-full max-h-[62vh] w-auto h-auto cursor-grab select-none"></canvas>
+                <div id="cb-select-box" class="hidden pointer-events-none absolute z-10 border-2 border-[#2563EB] box-border"></div>
+                <div id="cb-source-dim" class="hidden pointer-events-none absolute z-10 bg-white/55 border-2 border-dashed border-ink/40 box-border"></div>
+                <div id="cb-drop-box" class="hidden pointer-events-none absolute z-20 border-2 border-[#2563EB] bg-[#2563EB]/12 box-border"></div>
+              </div>
+
+              <!-- Floating Single-Photo Mini-Menu -->
+              <div
+                id="cb-tile-menu"
+                onpointerdown="event.stopPropagation()"
+                class="hidden absolute z-30 flex items-center gap-1 bg-white/95 backdrop-blur-md border border-hairline rounded-full px-2 py-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.12)] select-none whitespace-nowrap"
+              >
+                <button type="button" onclick="rotateSelected()" class="p-1.5 rounded-full text-ink hover:bg-stoneBg transition-colors" title="90° 회전 (R)" aria-label="90도 회전">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                </button>
+                <button type="button" onclick="flipSelected()" class="p-1.5 rounded-full text-ink hover:bg-stoneBg transition-colors" title="좌우 반전 (F)" aria-label="좌우 반전">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/></svg>
+                </button>
+                <label for="cb-replace-file" class="p-1.5 rounded-full text-ink hover:bg-stoneBg cursor-pointer transition-colors" title="이 사진 교체" aria-label="이 사진 교체">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
+                </label>
+                <span class="w-px h-4 bg-hairline mx-0.5" aria-hidden="true"></span>
+                <button type="button" onclick="removeSelected()" class="p-1.5 rounded-full text-ink hover:bg-red-50 hover:text-red-700 transition-colors" title="삭제 (Del)" aria-label="사진 삭제">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+
+              <!-- Floating Drag Ghost Thumbnail -->
+              <div id="cb-drag-ghost" class="hidden pointer-events-none fixed z-50 w-20 h-20 -translate-x-1/2 -translate-y-1/2 border-2 border-[#2563EB] bg-white shadow-2xl overflow-hidden opacity-90">
+                <img id="cb-drag-ghost-img" src="" alt="" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <!-- Output Dimensions & Privacy Status -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted">
+              <div class="flex items-center gap-2">
+                <span id="cb-out-dim" class="text-ink">—</span>
+                <span>·</span>
+                <span id="cb-out-ratio">—</span>
+              </div>
+              <span id="cb-exif-status" class="text-emerald-700">저장 시 EXIF 제거</span>
+            </div>
+
+            <!-- Reorderable Photo Strip -->
+            <div class="pt-1 space-y-2">
+              <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-muted">
+                <span>탭하여 편집 · 길게 눌러 드래그로 순서 변경</span>
+                <span id="cb-limit-label">0 / 20</span>
+              </div>
+              <div id="cb-strip" class="flex items-center gap-2.5 overflow-x-auto pb-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 cols: Hairline Inspector -->
+        <aside class="lg:col-span-4 lg:pl-4 flex flex-col gap-7">
+          <div class="hidden lg:flex lg:order-1 items-center justify-between text-[11px] font-mono text-muted">
+            <span class="uppercase tracking-widest">Inspector</span>
+          </div>
+
+          <!-- 1. Layout & Fit -->
+          <div class="order-2 lg:order-2 pb-6 border-b border-hairline space-y-5">
+            <div class="space-y-3">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">레이아웃</div>
+              <div class="grid grid-cols-3 gap-1.5 text-[12px]">
+                <button type="button" data-layout="horizontal" onclick="setLayout('horizontal')" class="cb-layout-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">가로 나란히</button>
+                <button type="button" data-layout="vertical" onclick="setLayout('vertical')" class="cb-layout-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">세로 잇기</button>
+                <button type="button" data-layout="grid" onclick="setLayout('grid')" class="cb-layout-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">그리드</button>
+              </div>
+              <div id="cb-cols-row" class="hidden flex items-center justify-between gap-3 pt-1">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-muted">열 개수</span>
+                <div class="grid grid-cols-3 gap-1.5 w-36 text-[11px] font-mono">
+                  <button type="button" data-cols="2" onclick="setGridCols(2)" class="cb-cols-btn py-1 border text-center transition-colors">2</button>
+                  <button type="button" data-cols="3" onclick="setGridCols(3)" class="cb-cols-btn py-1 border text-center transition-colors">3</button>
+                  <button type="button" data-cols="4" onclick="setGridCols(4)" class="cb-cols-btn py-1 border text-center transition-colors">4</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-muted">
+                <span>정렬 방식</span>
+                <span id="cb-fit-hint" class="normal-case tracking-normal text-muted">원본 비율 유지</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[12px]">
+                <button type="button" data-fit="match" onclick="setFit('match')" class="cb-fit-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">자르기 없음</button>
+                <button type="button" data-fit="cover" onclick="setFit('cover')" class="cb-fit-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">균등 자르기</button>
+                <button type="button" data-fit="contain" onclick="setFit('contain')" class="cb-fit-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">여백 맞춤</button>
+              </div>
+            </div>
+
+            <div id="cb-ratio-row" class="hidden space-y-2.5">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">칸 비율</div>
+              <div class="grid grid-cols-5 gap-1.5 text-[11px] font-mono">
+                <button type="button" data-aspect="auto" onclick="setCellAspect('auto')" class="cb-aspect-btn py-1.5 border text-center transition-colors">자동</button>
+                <button type="button" data-aspect="1:1" onclick="setCellAspect('1:1')" class="cb-aspect-btn py-1.5 border text-center transition-colors">1:1</button>
+                <button type="button" data-aspect="4:5" onclick="setCellAspect('4:5')" class="cb-aspect-btn py-1.5 border text-center transition-colors">4:5</button>
+                <button type="button" data-aspect="3:2" onclick="setCellAspect('3:2')" class="cb-aspect-btn py-1.5 border text-center transition-colors">3:2</button>
+                <button type="button" data-aspect="16:9" onclick="setCellAspect('16:9')" class="cb-aspect-btn py-1.5 border text-center transition-colors">16:9</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Spacing & Background Color -->
+          <div class="order-3 lg:order-3 pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">간격 · 테두리</span>
+              <button type="button" onclick="setSeamlessPreset()" class="text-[11px] font-mono text-muted hover:text-ink underline underline-offset-4 transition-colors">여백 없음 (0)</button>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>사진 간격</span>
+                <span id="cb-gap-val" class="text-ink">2%</span>
+              </div>
+              <input id="cb-gap-range" type="range" min="0" max="10" step="0.5" value="2" onpointerdown="beginSliderEdit()" oninput="setGap(this.value)" onchange="endSliderEdit()" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>외곽 여백</span>
+                <span id="cb-margin-val" class="text-ink">3%</span>
+              </div>
+              <input id="cb-margin-range" type="range" min="0" max="15" step="0.5" value="3" onpointerdown="beginSliderEdit()" oninput="setMargin(this.value)" onchange="endSliderEdit()" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>모서리 둥글기</span>
+                <span id="cb-radius-val" class="text-ink">0%</span>
+              </div>
+              <input id="cb-radius-range" type="range" min="0" max="12" step="1" value="0" onpointerdown="beginSliderEdit()" oninput="setRadius(this.value)" onchange="endSliderEdit()" class="w-full" />
+            </div>
+
+            <!-- Background Color Picker -->
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-muted">배경색</span>
+                <div class="flex items-center gap-2">
+                  <label class="relative w-4 h-4 border border-neutral-300 cursor-pointer shrink-0 overflow-hidden hover:scale-105 transition-transform" title="직접 선택">
+                    <span id="cb-color-swatch" class="block w-full h-full" style="background-color: #FFFFFF;"></span>
+                    <input id="cb-color-picker" type="color" value="#FFFFFF" oninput="setBgColor(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" aria-label="배경색 선택" />
+                  </label>
+                  <input id="cb-hex" type="text" maxlength="7" value="#FFFFFF" onchange="setBgColor(this.value)" class="w-[54px] text-right font-mono text-[11px] text-ink border-b border-hairline focus:border-ink focus:outline-none uppercase" />
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" data-color="transparent" onclick="setTransparentBg()" title="투명 배경 (PNG / WebP)" class="cb-swatch cb-checkerboard w-6 h-6 border border-neutral-300 hover:scale-105 transition-transform" aria-label="투명 배경"></button>
+                <button type="button" data-color="#FFFFFF" onclick="setBgColor('#FFFFFF')" title="퓨어 화이트" class="cb-swatch w-6 h-6 bg-[#FFFFFF] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#F6F4EE" onclick="setBgColor('#F6F4EE')" title="웜 페이퍼" class="cb-swatch w-6 h-6 bg-[#F6F4EE] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#E6E4DF" onclick="setBgColor('#E6E4DF')" title="스톤" class="cb-swatch w-6 h-6 bg-[#E6E4DF] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#1D1D1F" onclick="setBgColor('#1D1D1F')" title="차콜" class="cb-swatch w-6 h-6 bg-[#1D1D1F] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#0E0E0E" onclick="setBgColor('#0E0E0E')" title="옵시디언" class="cb-swatch w-6 h-6 bg-[#0E0E0E] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Export Format, Quality & Privacy -->
+          <div class="order-4 lg:order-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">저장 형식</span>
+              <div class="flex items-center gap-4 text-[12px] font-mono">
+                <button type="button" data-fmt="jpeg" onclick="setFormat('jpeg')" class="cb-fmt-btn pb-0.5 transition-all">JPEG</button>
+                <button type="button" data-fmt="png" onclick="setFormat('png')" class="cb-fmt-btn pb-0.5 transition-all">PNG</button>
+                <button type="button" data-fmt="webp" onclick="setFormat('webp')" class="cb-fmt-btn pb-0.5 transition-all">WebP</button>
+              </div>
+            </div>
+
+            <div id="cb-quality-wrap" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>화질</span>
+                <span id="cb-quality-val" class="text-ink">100%</span>
+              </div>
+              <input id="cb-quality-range" type="range" min="60" max="100" step="1" value="100" oninput="setExportQuality(this.value)" class="w-full" />
+            </div>
+
+            <div id="cb-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">
+              <span>압축 방식</span>
+              <span class="text-ink">무손실 (Lossless)</span>
+            </div>
+
+            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer pt-1" title="저장 시 EXIF 및 GPS 메타데이터 제거">
+              <span>저장 시 EXIF 제거</span>
+              <input id="cb-remove-exif" type="checkbox" checked onchange="toggleRemoveExif(this.checked)" class="w-4 h-4 accent-ink" />
+            </label>
+          </div>
+
+          <!-- 4. Primary Export Actions -->
+          <div class="order-1 lg:order-5 -mt-4 lg:-mt-3 pb-6 border-b border-hairline lg:pb-0 lg:border-b-0 space-y-2.5">
+            <div class="flex items-stretch gap-2.5 lg:gap-0">
+              <div id="cb-add-mobile" class="hidden shrink-0">
+                <label for="cb-files" class="flex lg:hidden h-full px-4 py-3.5 bg-white border border-ink text-ink hover:bg-ink hover:text-white items-center justify-center gap-1.5 text-[13px] tracking-wide whitespace-nowrap cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>추가</span>
+                </label>
+              </div>
+              <button
+                type="button"
+                id="cb-download-btn"
+                onclick="downloadCombined()"
+                disabled
+                class="flex-1 py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-35 transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span id="cb-download-label">합친 JPEG 저장</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              id="cb-copy-btn"
+              onclick="copyCombined()"
+              disabled
+              class="w-full py-2.5 border border-hairline bg-white text-[12px] font-mono text-ink hover:border-ink disabled:opacity-35 transition-colors flex items-center justify-center gap-2">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>클립보드에 복사</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Below the Fold: Minimal How It Works & FAQ -->
+    <section class="border-t border-hairline py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">사용 방법</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink leading-relaxed">
+              <li>01 — 2장 이상의 사진을 선택하거나 끌어다 놓으세요 (Cmd+V / Ctrl+V 붙여넣기 지원).</li>
+              <li>02 — 가로 나란히, 세로 잇기, 그리드를 고르고 길게 눌러 순서 변경 및 여백·테두리를 조정합니다.</li>
+              <li>03 — 워터마크 없는 고화질 JPEG / PNG / WebP로 기기에 바로 저장하세요.</li>
+            </ol>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>사진 두 장을 자르기나 화질 저하 없이 가로로 나란히 합칠 수 있나요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 사진 두 장 이상을 선택하거나 끌어다 놓고(또는 Cmd+V / Ctrl+V 붙여넣기), 기본 설정인 가로 나란히와 자르기 없음 상태로 저장하면 됩니다. 작은 사진 높이에 맞춰 원본 비율 그대로 정렬되므로 가장자리가 잘리지 않으며 100% JPEG나 무손실 PNG로 깔끔하게 저장됩니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>여러 장의 사진이나 캡처 이미지를 세로로 길게 이어붙일 수 있나요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 레이아웃을 세로 이어붙이기로 바꾸면 여러 장의 사진이나 채팅 캡처 화면을 위에서 아래로 한 장의 긴 이미지로 병합할 수 있습니다. 여백 없음(0) 버튼을 누르면 경계선 없이 매끄럽게 이어붙일 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>아이폰이나 안드로이드에서 앱 설치 없이 사진을 합칠 수 있나요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 아이폰·아이패드 Safari 또는 갤럭시·안드로이드 Chrome에서 이 사이트를 열고 사진 선택을 누르면 별도 앱 설치나 회원가입 없이 바로 사진을 합칠 수 있습니다. 아이폰 Safari에서는 HEIC 사진도 그대로 불러올 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>인스타그램용 흰색 테두리 사진 콜라주나 2분할 이미지를 만들 수 있나요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 가로 나란히 또는 그리드 레이아웃에서 간격과 외곽 여백을 조절하면 깔끔한 갤러리 스타일의 흰색 프레임이 만들어집니다. 정렬을 균등 자르기로 바꾸고 4:5 또는 1:1 비율을 선택하면 인스타그램 피드에 딱 맞는 콜라주를 워터마크 없이 만들 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>크기나 비율이 서로 다른 사진을 합치면 어떻게 정렬되나요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">자르기 없음 모드에서는 가로 나란히일 때 높이를, 세로 이어붙이기일 때 너비를 자동으로 맞춰 사진이 잘리거나 찌그러지지 않게 배치합니다. 모든 사진을 동일한 틀 크기로 맞추고 싶다면 균등 자르기(자동·1:1·4:5·3:2·16:9) 또는 여백 맞춤을 선택할 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>사진 합치기 과정에서 내 사진이 서버로 업로드되나요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">아니요. 모든 이미지 병합과 렌더링은 사용자 기기의 웹 브라우저(HTML5 Canvas) 내부에서 100% 로컬로 처리됩니다. 원본 사진이 외부 서버로 전송되지 않아 개인 사진이나 업무용 스크린샷도 안전하게 합칠 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>최대 몇 장까지 합칠 수 있고, 순서 변경이나 개별 회전도 가능한가요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">가로 나란히, 세로 이어붙이기, 2~4열 그리드 레이아웃으로 최대 20장까지 한 번에 합칠 수 있습니다. 캔버스에서 사진을 탭하면 개별 90도 회전·좌우 반전·교체·삭제가 가능하며, 사진을 길게 눌러 드래그해 순서를 바꾸거나 실행 취소/다시 실행(Cmd+Z)을 사용할 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>클립보드에서 스크린샷을 붙여넣고 합친 이미지를 바로 복사할 수 있나요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">네. 페이지에서 Cmd+V(Mac) 또는 Ctrl+V(Windows)를 누르면 복사해 둔 스크린샷이나 이미지를 바로 추가할 수 있고, 합친 뒤 클립보드 복사를 눌러 카카오톡, 슬랙, X, 이메일 등에 즉시 붙여넣을 수 있습니다.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>지원하는 파일 형식과 투명 배경, EXIF 삭제 기능은 어떻게 되나요?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">JPEG, PNG, WebP(Safari에서는 아이폰 HEIC 포함) 이미지를 지원합니다. 화질 조절이 가능한 JPEG·WebP(60%~100%, 기본 100%)와 무손실 PNG로 저장할 수 있으며, PNG·WebP에서는 투명 배경 여백과 저장 시 EXIF·GPS 메타데이터 자동 삭제도 지원합니다.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/ko/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">모든 프레임에 당신만의 여백을. 프라이버시 중심의 로컬 브라우저 사진 도구.</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">포토 스튜디오</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ko/photo-frame" class="hover:text-ink transition-colors">포토 프레임</a></li>
+            <li><a href="/ko/white-border" class="hover:text-ink transition-colors">흰색 테두리</a></li>
+            <li><a href="/ko/exif-frame" class="hover:text-ink transition-colors">카메라 EXIF 프레임</a></li>
+            <li><a href="/ko/film-frame" class="hover:text-ink transition-colors">35mm 필름 테두리</a></li>
+            <li><a href="/ko/combine-photos" class="text-ink font-normal">사진 합치기</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF · 프라이버시</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ko/remove-exif" class="hover:text-ink transition-colors">EXIF 제거</a></li>
+            <li><a href="/ko/remove-gps" class="hover:text-ink transition-colors">GPS 위치정보 삭제</a></li>
+            <li><a href="/ko/exif-editor" class="hover:text-ink transition-colors">EXIF 확인·편집</a></li>
+            <li><a href="/ko/redact-image" class="hover:text-ink transition-colors">사진 모자이크</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100% 로컬 처리 · 서버 업로드 없음</span>
+          <span class="text-hairline">|</span>
+          <a href="/combine-photos" hreflang="en" class="hover:text-ink transition-colors">EN</a>
+          <a href="/ja/combine-photos" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <span class="text-ink">한국어</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script src="/exif-engine.js"></script>
+  <script src="/combine-engine.js"></script>
+  <script>
+    const MAX_PHOTOS = 20;
+    const MAX_HISTORY = 40;
+    let nextId = 1;
+    let dragSourceIndex = null;
+    let lastPreviewGeom = null;
+    let pendingSliderSnap = null;
+    const undoStack = [];
+    const redoStack = [];
+
+    const canvasDrag = {
+      pointerId: null,
+      pointerType: 'mouse',
+      startX: 0,
+      startY: 0,
+      sourceIndex: -1,
+      targetIndex: -1,
+      active: false,
+      holdTimer: null
+    };
+
+    const state = {
+      photos: [],
+      selectedId: null,
+      layout: 'horizontal',
+      gridCols: 2,
+      fit: 'match',
+      cellAspect: 'auto',
+      gapPct: 2,
+      marginPct: 3,
+      radiusPct: 0,
+      bgColor: '#FFFFFF',
+      transparentBg: false,
+      format: 'jpeg',
+      quality: 100,
+      removeExif: true
+    };
+
+    const LAYOUT_LABELS = {
+      horizontal: '가로 나란히',
+      vertical: '세로 잇기',
+      grid: '그리드'
+    };
+
+    const FIT_HINTS = {
+      match: '원본 비율 유지',
+      cover: '균등 크기',
+      contain: '전체 표시'
+    };
+
+    function takeSnapshot() {
+      return {
+        photos: state.photos.map(p => ({ ...p })),
+        selectedId: state.selectedId,
+        layout: state.layout,
+        gridCols: state.gridCols,
+        fit: state.fit,
+        cellAspect: state.cellAspect,
+        gapPct: state.gapPct,
+        marginPct: state.marginPct,
+        radiusPct: state.radiusPct,
+        bgColor: state.bgColor,
+        transparentBg: state.transparentBg
+      };
+    }
+
+    function applySnapshot(snap) {
+      state.photos = snap.photos.map(p => ({ ...p }));
+      state.selectedId = snap.selectedId;
+      state.layout = snap.layout;
+      state.gridCols = snap.gridCols;
+      state.fit = snap.fit;
+      state.cellAspect = snap.cellAspect;
+      state.gapPct = snap.gapPct;
+      state.marginPct = snap.marginPct;
+      state.radiusPct = snap.radiusPct;
+      state.bgColor = snap.bgColor;
+      state.transparentBg = snap.transparentBg;
+      syncUI();
+      renderPreview();
+    }
+
+    function pushHistory(snap) {
+      undoStack.push(snap || takeSnapshot());
+      if (undoStack.length > MAX_HISTORY) undoStack.shift();
+      redoStack.length = 0;
+      syncHistoryButtons();
+    }
+
+    function syncHistoryButtons() {
+      const undoBtn = document.getElementById('cb-undo-btn');
+      const redoBtn = document.getElementById('cb-redo-btn');
+      if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+      if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function undo() {
+      if (!undoStack.length) return;
+      redoStack.push(takeSnapshot());
+      applySnapshot(undoStack.pop());
+    }
+
+    function redo() {
+      if (!redoStack.length) return;
+      undoStack.push(takeSnapshot());
+      applySnapshot(redoStack.pop());
+    }
+
+    function beginSliderEdit() {
+      if (!pendingSliderSnap) pendingSliderSnap = takeSnapshot();
+    }
+
+    function endSliderEdit() {
+      if (pendingSliderSnap) {
+        pushHistory(pendingSliderSnap);
+        pendingSliderSnap = null;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function formatRatio(w, h) {
+      if (!w || !h) return '—';
+      const r = w / h;
+      const presets = [
+        ['1:1', 1], ['4:5', 0.8], ['5:4', 1.25], ['2:3', 2 / 3], ['3:2', 1.5],
+        ['3:4', 0.75], ['4:3', 4 / 3], ['16:9', 16 / 9], ['9:16', 9 / 16], ['2:1', 2], ['1:2', 0.5]
+      ];
+      for (const [label, val] of presets) {
+        if (Math.abs(r - val) < 0.03) return label;
+      }
+      return r >= 1 ? `${r.toFixed(2)}:1` : `1:${(1 / r).toFixed(2)}`;
+    }
+
+    function loadFileAsImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          resolve({
+            id: nextId++,
+            name: file.name || `photo-${nextId}.jpg`,
+            img,
+            thumbUrl: url,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+            rotation: 0,
+            flipX: false
+          });
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error(`이미지를 불러올 수 없습니다: ${file.name}`));
+        };
+        img.src = url;
+      });
+    }
+
+    async function addFiles(fileList) {
+      const incoming = Array.from(fileList || []).filter(f => f && (f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)));
+      if (!incoming.length) return;
+
+      const slots = MAX_PHOTOS - state.photos.length;
+      if (slots <= 0) {
+        showToast(`최대 ${MAX_PHOTOS}장까지 추가할 수 있습니다.`);
+        return;
+      }
+
+      const toLoad = incoming.slice(0, slots);
+      const beforeSnap = state.photos.length ? takeSnapshot() : null;
+      let loaded = 0;
+      for (const file of toLoad) {
+        try {
+          const item = await loadFileAsImage(file);
+          state.photos.push(item);
+          loaded++;
+        } catch (err) {
+          showToast(err.message);
+        }
+      }
+
+      if (loaded > 0 && beforeSnap) {
+        pushHistory(beforeSnap);
+      }
+
+      if (incoming.length > slots) {
+        showToast(`${loaded}장 추가되었습니다 (최대 ${MAX_PHOTOS}장).`);
+      }
+
+      if (state.photos.length >= 4 && state.layout === 'horizontal' && loaded >= 4) {
+        state.layout = 'grid';
+      }
+
+      syncUI();
+      renderPreview();
+    }
+
+    function handleFileInput(files) {
+      addFiles(files);
+      const input = document.getElementById('cb-files');
+      if (input) input.value = '';
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('cb-dropzone').classList.add('border-ink');
+    }
+
+    function handleDragLeave() {
+      document.getElementById('cb-dropzone').classList.remove('border-ink');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      handleDragLeave();
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    }
+
+    function handleStageDragOver(e) {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+        e.preventDefault();
+        document.getElementById('cb-stage-wrap').classList.add('ring-1', 'ring-ink');
+      }
+    }
+
+    function handleStageDragLeave() {
+      document.getElementById('cb-stage-wrap').classList.remove('ring-1', 'ring-ink');
+    }
+
+    function handleStageDrop(e) {
+      handleStageDragLeave();
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        e.preventDefault();
+        addFiles(e.dataTransfer.files);
+      }
+    }
+
+    async function loadDemoDiptych() {
+      clearAllPhotos(true);
+      try {
+        const files = await window.RecneoCombine.createDemoPhotos();
+        await addFiles(files);
+        showToast('샘플 사진 2장을 불러왔습니다.');
+      } catch (_) {
+        showToast('샘플 이미지를 생성할 수 없습니다.');
+      }
+    }
+
+    function getSelectedIndex() {
+      if (state.selectedId == null) return -1;
+      return state.photos.findIndex(p => p.id === state.selectedId);
+    }
+
+    function selectPhotoById(id) {
+      state.selectedId = id;
+      syncSelectionUI();
+      if (state.photos.length) renderStrip();
+    }
+
+    function rotateSelected() {
+      const idx = getSelectedIndex();
+      if (idx === -1) return;
+      pushHistory();
+      state.photos[idx].rotation = ((state.photos[idx].rotation || 0) + 90) % 360;
+      renderPreview();
+      renderStrip();
+    }
+
+    function flipSelected() {
+      const idx = getSelectedIndex();
+      if (idx === -1) return;
+      pushHistory();
+      state.photos[idx].flipX = !state.photos[idx].flipX;
+      renderPreview();
+      renderStrip();
+    }
+
+    async function handleReplaceSingleInput(files) {
+      const file = files && files[0];
+      const input = document.getElementById('cb-replace-file');
+      if (input) input.value = '';
+      if (!file) return;
+      const idx = getSelectedIndex();
+      if (idx === -1) return;
+      try {
+        const replacement = await loadFileAsImage(file);
+        pushHistory();
+        state.photos[idx] = replacement;
+        state.selectedId = replacement.id;
+        syncUI();
+        renderPreview();
+        showToast('사진을 교체했습니다.');
+      } catch (err) {
+        showToast(err.message || '이미지를 불러올 수 없습니다.');
+      }
+    }
+
+    function removeSelected() {
+      if (state.selectedId == null) return;
+      removePhoto(state.selectedId);
+    }
+
+    function removePhoto(id) {
+      const idx = state.photos.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      pushHistory();
+      state.photos.splice(idx, 1);
+      if (state.selectedId === id) {
+        state.selectedId = null;
+      }
+      syncUI();
+      renderPreview();
+    }
+
+    function movePhoto(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= state.photos.length) return;
+      pushHistory();
+      const [item] = state.photos.splice(idx, 1);
+      state.photos.splice(target, 0, item);
+      syncUI();
+      renderPreview();
+    }
+
+    function clearAllPhotos(silent) {
+      state.photos = [];
+      state.selectedId = null;
+      lastPreviewGeom = null;
+      undoStack.length = 0;
+      redoStack.length = 0;
+      if (!silent) {
+        syncUI();
+        renderPreview();
+      }
+    }
+
+    function setLayout(layout) {
+      if (state.layout === layout) return;
+      pushHistory();
+      state.layout = layout;
+      syncUI();
+      renderPreview();
+    }
+
+    function setGridCols(cols) {
+      const n = Math.max(2, Math.min(4, parseInt(cols, 10) || 2));
+      if (state.gridCols === n) return;
+      pushHistory();
+      state.gridCols = n;
+      syncUI();
+      renderPreview();
+    }
+
+    function setFit(fit) {
+      if (state.fit === fit) return;
+      pushHistory();
+      state.fit = fit;
+      syncUI();
+      renderPreview();
+    }
+
+    function setCellAspect(aspect) {
+      if (state.cellAspect === aspect) return;
+      pushHistory();
+      state.cellAspect = aspect;
+      syncUI();
+      renderPreview();
+    }
+
+    function setGap(v) {
+      state.gapPct = parseFloat(v) || 0;
+      document.getElementById('cb-gap-val').textContent = `${state.gapPct}%`;
+      renderPreview();
+    }
+
+    function setMargin(v) {
+      state.marginPct = parseFloat(v) || 0;
+      document.getElementById('cb-margin-val').textContent = `${state.marginPct}%`;
+      renderPreview();
+    }
+
+    function setRadius(v) {
+      state.radiusPct = parseFloat(v) || 0;
+      document.getElementById('cb-radius-val').textContent = `${state.radiusPct}%`;
+      renderPreview();
+    }
+
+    function setSeamlessPreset() {
+      pushHistory();
+      state.gapPct = 0;
+      state.marginPct = 0;
+      state.radiusPct = 0;
+      syncUI();
+      renderPreview();
+      showToast('여백을 0%로 설정했습니다.');
+    }
+
+    function setTransparentBg() {
+      pushHistory();
+      state.transparentBg = true;
+      if (state.format === 'jpeg') {
+        state.format = 'png';
+        showToast('투명 배경을 위해 PNG 형식으로 전환했습니다.');
+      }
+      syncUI();
+      renderPreview();
+    }
+
+    function setBgColor(hex) {
+      let clean = String(hex || '').trim();
+      if (!clean.startsWith('#')) clean = '#' + clean;
+      if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
+      pushHistory();
+      state.transparentBg = false;
+      state.bgColor = clean.toUpperCase();
+      syncUI();
+      renderPreview();
+    }
+
+    function setFormat(fmt) {
+      state.format = fmt === 'png' ? 'png' : (fmt === 'webp' ? 'webp' : 'jpeg');
+      if (state.format === 'jpeg' && state.transparentBg) {
+        state.transparentBg = false;
+        showToast('JPEG는 투명 배경을 지원하지 않아 단색 배경으로 전환했습니다.');
+      }
+      syncUI();
+      renderPreview();
+    }
+
+    function setExportQuality(val) {
+      state.quality = Math.max(60, Math.min(100, parseInt(val, 10) || 100));
+      document.getElementById('cb-quality-val').textContent = `${state.quality}%`;
+    }
+
+    function toggleRemoveExif(checked) {
+      state.removeExif = !!checked;
+      const el = document.getElementById('cb-exif-status');
+      el.textContent = state.removeExif ? '저장 시 EXIF 제거' : 'Canvas 병합 저장';
+      el.className = state.removeExif ? 'text-emerald-700' : 'text-muted';
+    }
+
+    function syncColorSwatches() {
+      const swatchEl = document.getElementById('cb-color-swatch');
+      const hexInput = document.getElementById('cb-hex');
+      const picker = document.getElementById('cb-color-picker');
+      if (state.transparentBg) {
+        swatchEl.style.backgroundColor = 'transparent';
+        swatchEl.classList.add('cb-checkerboard');
+        hexInput.value = 'NONE';
+      } else {
+        swatchEl.classList.remove('cb-checkerboard');
+        swatchEl.style.backgroundColor = state.bgColor;
+        hexInput.value = state.bgColor;
+        picker.value = state.bgColor;
+      }
+
+      document.querySelectorAll('.cb-swatch').forEach(btn => {
+        const val = btn.dataset.color || '';
+        const active = val === 'transparent'
+          ? state.transparentBg
+          : (!state.transparentBg && val.toUpperCase() === state.bgColor);
+        btn.classList.toggle('ring-1', active);
+        btn.classList.toggle('ring-offset-2', active);
+        btn.classList.toggle('ring-ink', active);
+      });
+    }
+
+    function renderStrip() {
+      const strip = document.getElementById('cb-strip');
+      document.getElementById('cb-limit-label').textContent = `${state.photos.length} / ${MAX_PHOTOS}`;
+
+      const itemsHtml = state.photos.map((p, idx) => {
+        const isSelected = p.id === state.selectedId;
+        const tf = [
+          p.flipX ? 'scaleX(-1)' : '',
+          p.rotation ? `rotate(${p.rotation}deg)` : ''
+        ].filter(Boolean).join(' ');
+        const effW = (p.rotation === 90 || p.rotation === 270) ? p.height : p.width;
+        const effH = (p.rotation === 90 || p.rotation === 270) ? p.width : p.height;
+        return `
+        <div
+          draggable="true"
+          data-idx="${idx}"
+          onclick="selectPhotoById(${p.id})"
+          ondragstart="onThumbDragStart(event, ${idx})"
+          ondragover="onThumbDragOver(event, ${idx})"
+          ondragleave="onThumbDragLeave(event)"
+          ondrop="onThumbDrop(event, ${idx})"
+          ondragend="onThumbDragEnd(event)"
+          class="group relative shrink-0 w-[76px] border ${isSelected ? 'border-[#2563EB] ring-1 ring-[#2563EB]' : 'border-hairline'} bg-white p-1 space-y-1 cursor-grab active:cursor-grabbing select-none"
+        >
+          <div class="relative w-full h-[64px] bg-stoneBg overflow-hidden">
+            <img src="${p.thumbUrl}" alt="${escapeHtml(p.name)}" style="${tf ? `transform:${tf};` : ''}" class="w-full h-full object-cover pointer-events-none transition-transform" />
+            <span class="absolute top-1 left-1 px-1 py-0.5 ${isSelected ? 'bg-[#2563EB]' : 'bg-ink/80'} text-white text-[9px] font-mono leading-none">${idx + 1}</span>
+            <button type="button" onclick="event.stopPropagation(); removePhoto(${p.id})" class="absolute top-1 right-1 w-4 h-4 bg-white/90 text-ink hover:bg-red-700 hover:text-white flex items-center justify-center transition-colors" aria-label="삭제">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between text-muted">
+            <button type="button" onclick="event.stopPropagation(); movePhoto(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-0.5 hover:text-ink disabled:opacity-25" aria-label="앞으로">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="text-[9px] font-mono truncate max-w-[34px]">${effW}×${effH}</span>
+            <button type="button" onclick="event.stopPropagation(); movePhoto(${idx}, 1)" ${idx === state.photos.length - 1 ? 'disabled' : ''} class="p-0.5 hover:text-ink disabled:opacity-25" aria-label="뒤로">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      const addTile = state.photos.length < MAX_PHOTOS ? `
+        <label for="cb-files" class="shrink-0 w-[76px] h-[94px] border border-dashed border-hairline hover:border-ink bg-stoneBg/60 hover:bg-white flex flex-col items-center justify-center gap-1 text-[11px] font-mono text-muted hover:text-ink cursor-pointer transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>추가</span>
+        </label>
+      ` : '';
+
+      strip.innerHTML = itemsHtml + addTile;
+    }
+
+    function onThumbDragStart(e, idx) {
+      dragSourceIndex = idx;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', String(idx));
+      e.currentTarget.classList.add('cb-thumb-dragging');
+    }
+
+    function onThumbDragOver(e, idx) {
+      if (dragSourceIndex === null || dragSourceIndex === idx) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      e.currentTarget.classList.add('cb-thumb-over');
+    }
+
+    function onThumbDragLeave(e) {
+      e.currentTarget.classList.remove('cb-thumb-over');
+    }
+
+    function onThumbDrop(e, targetIdx) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('cb-thumb-over');
+      if (dragSourceIndex === null || dragSourceIndex === targetIdx) return;
+      pushHistory();
+      const [moved] = state.photos.splice(dragSourceIndex, 1);
+      state.photos.splice(targetIdx, 0, moved);
+      dragSourceIndex = null;
+      syncUI();
+      renderPreview();
+    }
+
+    function onThumbDragEnd(e) {
+      e.currentTarget.classList.remove('cb-thumb-dragging', 'cb-thumb-over');
+      dragSourceIndex = null;
+    }
+
+    function syncUI() {
+      const hasPhotos = state.photos.length > 0;
+      document.getElementById('cb-dropzone').classList.toggle('hidden', hasPhotos);
+      document.getElementById('cb-workspace').classList.toggle('hidden', !hasPhotos);
+      document.getElementById('cb-add-mobile').classList.toggle('hidden', !hasPhotos);
+
+      document.getElementById('cb-photo-count').textContent = `${state.photos.length}장`;
+      document.getElementById('cb-layout-label').textContent = state.layout === 'grid'
+        ? `${state.gridCols}열 그리드`
+        : (LAYOUT_LABELS[state.layout] || '가로 나란히');
+      document.getElementById('cb-single-hint').classList.toggle('hidden', state.photos.length !== 1);
+      syncHistoryButtons();
+
+      document.getElementById('cb-download-btn').disabled = !hasPhotos;
+      document.getElementById('cb-copy-btn').disabled = !hasPhotos;
+
+      document.getElementById('cb-gap-range').value = state.gapPct;
+      document.getElementById('cb-margin-range').value = state.marginPct;
+      document.getElementById('cb-radius-range').value = state.radiusPct;
+      document.getElementById('cb-gap-val').textContent = `${state.gapPct}%`;
+      document.getElementById('cb-margin-val').textContent = `${state.marginPct}%`;
+      document.getElementById('cb-radius-val').textContent = `${state.radiusPct}%`;
+
+      document.querySelectorAll('.cb-layout-btn').forEach(btn => {
+        const active = btn.dataset.layout === state.layout;
+        btn.className = active
+          ? 'cb-layout-btn py-2 px-1 border border-ink bg-ink text-white text-center whitespace-nowrap transition-colors'
+          : 'cb-layout-btn py-2 px-1 border border-hairline bg-white text-muted hover:border-ink hover:text-ink text-center whitespace-nowrap transition-colors';
+      });
+      document.getElementById('cb-cols-row').classList.toggle('hidden', state.layout !== 'grid');
+      document.querySelectorAll('.cb-cols-btn').forEach(btn => {
+        const active = Number(btn.dataset.cols) === state.gridCols;
+        btn.className = active
+          ? 'cb-cols-btn py-1 border border-ink bg-ink text-white text-center transition-colors'
+          : 'cb-cols-btn py-1 border border-hairline bg-white text-muted hover:border-ink hover:text-ink text-center transition-colors';
+      });
+
+      document.querySelectorAll('.cb-fit-btn').forEach(btn => {
+        const active = btn.dataset.fit === state.fit;
+        btn.className = active
+          ? 'cb-fit-btn py-2 px-1 border border-ink bg-ink text-white text-center whitespace-nowrap transition-colors'
+          : 'cb-fit-btn py-2 px-1 border border-hairline bg-white text-muted hover:border-ink hover:text-ink text-center whitespace-nowrap transition-colors';
+      });
+      document.getElementById('cb-fit-hint').textContent = FIT_HINTS[state.fit] || '';
+      document.getElementById('cb-ratio-row').classList.toggle('hidden', state.fit === 'match');
+
+      document.querySelectorAll('.cb-aspect-btn').forEach(btn => {
+        const active = btn.dataset.aspect === state.cellAspect;
+        btn.className = active
+          ? 'cb-aspect-btn py-1.5 border border-ink bg-ink text-white text-center transition-colors'
+          : 'cb-aspect-btn py-1.5 border border-hairline bg-white text-muted hover:border-ink hover:text-ink text-center transition-colors';
+      });
+
+      document.querySelectorAll('.cb-fmt-btn').forEach(btn => {
+        const active = btn.dataset.fmt === state.format;
+        btn.className = active
+          ? 'cb-fmt-btn pb-0.5 text-ink border-b border-ink transition-all'
+          : 'cb-fmt-btn pb-0.5 text-muted hover:text-ink border-b border-transparent transition-all';
+      });
+      document.getElementById('cb-quality-wrap').classList.toggle('hidden', state.format === 'png');
+      document.getElementById('cb-png-note').classList.toggle('hidden', state.format !== 'png');
+      const fmtLabel = state.format === 'png' ? 'PNG' : (state.format === 'webp' ? 'WebP' : 'JPEG');
+      document.getElementById('cb-download-label').textContent = `합친 ${fmtLabel} 저장`;
+
+      const canvasWrap = document.getElementById('cb-canvas-wrap');
+      if (canvasWrap) {
+        canvasWrap.classList.toggle('cb-checkerboard', state.transparentBg);
+        canvasWrap.classList.toggle('bg-white', !state.transparentBg);
+      }
+
+      syncColorSwatches();
+      if (hasPhotos) renderStrip();
+    }
+
+    function placementToCssRect(p) {
+      const canvas = document.getElementById('cb-canvas');
+      if (!canvas || !lastPreviewGeom || !lastPreviewGeom.width || !lastPreviewGeom.height) return null;
+      const sx = canvas.clientWidth / lastPreviewGeom.width;
+      const sy = canvas.clientHeight / lastPreviewGeom.height;
+      return {
+        left: p.x * sx,
+        top: p.y * sy,
+        width: p.w * sx,
+        height: p.h * sy,
+        radius: (lastPreviewGeom.radiusPx || 0) * Math.min(sx, sy)
+      };
+    }
+
+    function hitTestCanvasPhoto(clientX, clientY) {
+      const canvas = document.getElementById('cb-canvas');
+      if (!canvas || !lastPreviewGeom || !lastPreviewGeom.placements.length) return -1;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return -1;
+      const x = ((clientX - rect.left) / rect.width) * lastPreviewGeom.width;
+      const y = ((clientY - rect.top) / rect.height) * lastPreviewGeom.height;
+      for (const p of lastPreviewGeom.placements) {
+        if (x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h) {
+          return p.index;
+        }
+      }
+      return -1;
+    }
+
+    function syncSelectionUI() {
+      const selBox = document.getElementById('cb-select-box');
+      const menu = document.getElementById('cb-tile-menu');
+      const stage = document.getElementById('cb-stage-wrap');
+      const canvasWrap = document.getElementById('cb-canvas-wrap');
+
+      const idx = getSelectedIndex();
+      if (idx === -1 || !lastPreviewGeom || canvasDrag.active) {
+        selBox.classList.add('hidden');
+        menu.classList.add('hidden');
+        return;
+      }
+      const p = lastPreviewGeom.placements.find(item => item.index === idx);
+      if (!p) {
+        selBox.classList.add('hidden');
+        menu.classList.add('hidden');
+        return;
+      }
+      const r = placementToCssRect(p);
+      if (!r || !r.width || !r.height) {
+        selBox.classList.add('hidden');
+        menu.classList.add('hidden');
+        return;
+      }
+
+      selBox.style.left = `${r.left}px`;
+      selBox.style.top = `${r.top}px`;
+      selBox.style.width = `${r.width}px`;
+      selBox.style.height = `${r.height}px`;
+      selBox.style.borderRadius = `${r.radius}px`;
+      selBox.classList.remove('hidden');
+
+      menu.classList.remove('hidden');
+      const stageRect = stage.getBoundingClientRect();
+      const wrapRect = canvasWrap.getBoundingClientRect();
+      const offsetLeft = wrapRect.left - stageRect.left;
+      const offsetTop = wrapRect.top - stageRect.top;
+
+      const menuW = menu.offsetWidth || 156;
+      const menuH = menu.offsetHeight || 40;
+      const centerX = offsetLeft + r.left + r.width / 2;
+      const left = Math.max(8, Math.min(stageRect.width - menuW - 8, centerX - menuW / 2));
+
+      let top = offsetTop + r.top - menuH - 10;
+      if (top < 46) {
+        const below = offsetTop + r.top + r.height + 10;
+        if (below + menuH <= stageRect.height - 8) {
+          top = below;
+        } else {
+          top = Math.max(48, offsetTop + r.top + 8);
+        }
+      }
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+    }
+
+    function updateDragOverlays(clientX, clientY) {
+      const srcDim = document.getElementById('cb-source-dim');
+      const dropBox = document.getElementById('cb-drop-box');
+      const ghost = document.getElementById('cb-drag-ghost');
+
+      if (!canvasDrag.active || !lastPreviewGeom) {
+        srcDim.classList.add('hidden');
+        dropBox.classList.add('hidden');
+        ghost.classList.add('hidden');
+        return;
+      }
+
+      ghost.style.left = `${clientX}px`;
+      ghost.style.top = `${clientY}px`;
+      ghost.classList.remove('hidden');
+
+      const srcP = lastPreviewGeom.placements.find(item => item.index === canvasDrag.sourceIndex);
+      if (srcP) {
+        const r = placementToCssRect(srcP);
+        if (r) {
+          srcDim.style.left = `${r.left}px`;
+          srcDim.style.top = `${r.top}px`;
+          srcDim.style.width = `${r.width}px`;
+          srcDim.style.height = `${r.height}px`;
+          srcDim.style.borderRadius = `${r.radius}px`;
+          srcDim.classList.remove('hidden');
+        }
+      }
+
+      if (canvasDrag.targetIndex !== -1 && canvasDrag.targetIndex !== canvasDrag.sourceIndex) {
+        const dstP = lastPreviewGeom.placements.find(item => item.index === canvasDrag.targetIndex);
+        if (dstP) {
+          const r = placementToCssRect(dstP);
+          if (r) {
+            dropBox.style.left = `${r.left}px`;
+            dropBox.style.top = `${r.top}px`;
+            dropBox.style.width = `${r.width}px`;
+            dropBox.style.height = `${r.height}px`;
+            dropBox.style.borderRadius = `${r.radius}px`;
+            dropBox.classList.remove('hidden');
+          }
+        }
+      } else {
+        dropBox.classList.add('hidden');
+      }
+    }
+
+    function activateCanvasDrag(clientX, clientY) {
+      if (canvasDrag.active || canvasDrag.sourceIndex === -1 || state.photos.length < 2) return;
+      canvasDrag.active = true;
+      canvasDrag.targetIndex = canvasDrag.sourceIndex;
+      const srcPhoto = state.photos[canvasDrag.sourceIndex];
+      const ghostImg = document.getElementById('cb-drag-ghost-img');
+      if (srcPhoto && ghostImg) {
+        ghostImg.src = srcPhoto.thumbUrl;
+        const tf = [
+          srcPhoto.flipX ? 'scaleX(-1)' : '',
+          srcPhoto.rotation ? `rotate(${srcPhoto.rotation}deg)` : ''
+        ].filter(Boolean).join(' ');
+        ghostImg.style.transform = tf;
+      }
+      document.getElementById('cb-canvas').classList.add('cursor-grabbing');
+      document.getElementById('cb-canvas').classList.remove('cursor-grab');
+      if (canvasDrag.pointerType === 'touch' && navigator.vibrate) {
+        try { navigator.vibrate(15); } catch (_) {}
+      }
+      syncSelectionUI();
+      updateDragOverlays(clientX, clientY);
+    }
+
+    function resetCanvasDrag() {
+      clearTimeout(canvasDrag.holdTimer);
+      canvasDrag.holdTimer = null;
+      canvasDrag.pointerId = null;
+      canvasDrag.sourceIndex = -1;
+      canvasDrag.targetIndex = -1;
+      canvasDrag.active = false;
+      const canvas = document.getElementById('cb-canvas');
+      if (canvas) {
+        canvas.classList.remove('cursor-grabbing');
+        canvas.classList.add('cursor-grab');
+      }
+      updateDragOverlays(0, 0);
+    }
+
+    function initCanvasInteractions() {
+      const canvas = document.getElementById('cb-canvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        const idx = hitTestCanvasPhoto(e.clientX, e.clientY);
+        if (idx === -1) {
+          selectPhotoById(null);
+          return;
+        }
+        canvasDrag.pointerId = e.pointerId;
+        canvasDrag.pointerType = e.pointerType || 'mouse';
+        canvasDrag.startX = e.clientX;
+        canvasDrag.startY = e.clientY;
+        canvasDrag.sourceIndex = idx;
+        canvasDrag.targetIndex = idx;
+        canvasDrag.active = false;
+
+        clearTimeout(canvasDrag.holdTimer);
+        if (state.photos.length > 1) {
+          canvasDrag.holdTimer = setTimeout(() => {
+            activateCanvasDrag(canvasDrag.startX, canvasDrag.startY);
+          }, canvasDrag.pointerType === 'touch' ? 220 : 180);
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (canvasDrag.pointerId !== e.pointerId || canvasDrag.sourceIndex === -1) return;
+        const dist = Math.hypot(e.clientX - canvasDrag.startX, e.clientY - canvasDrag.startY);
+
+        if (!canvasDrag.active) {
+          if (canvasDrag.pointerType === 'mouse' && dist > 6 && state.photos.length > 1) {
+            clearTimeout(canvasDrag.holdTimer);
+            activateCanvasDrag(e.clientX, e.clientY);
+          } else if (canvasDrag.pointerType === 'touch' && dist > 10) {
+            resetCanvasDrag();
+            return;
+          }
+        }
+
+        if (canvasDrag.active) {
+          const hit = hitTestCanvasPhoto(e.clientX, e.clientY);
+          if (hit !== -1) canvasDrag.targetIndex = hit;
+          updateDragOverlays(e.clientX, e.clientY);
+        }
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (canvasDrag.active) e.preventDefault();
+      }, { passive: false });
+
+      window.addEventListener('pointerup', (e) => {
+        if (canvasDrag.pointerId !== e.pointerId) return;
+        const wasActive = canvasDrag.active;
+        const srcIdx = canvasDrag.sourceIndex;
+        const dstIdx = canvasDrag.targetIndex;
+        resetCanvasDrag();
+
+        if (wasActive) {
+          if (srcIdx !== -1 && dstIdx !== -1 && srcIdx !== dstIdx) {
+            pushHistory();
+            const [moved] = state.photos.splice(srcIdx, 1);
+            state.photos.splice(dstIdx, 0, moved);
+            state.selectedId = moved.id;
+            syncUI();
+            renderPreview();
+          } else {
+            syncSelectionUI();
+          }
+        } else if (srcIdx !== -1 && state.photos[srcIdx]) {
+          selectPhotoById(state.photos[srcIdx].id);
+        }
+      });
+
+      window.addEventListener('pointercancel', () => {
+        if (canvasDrag.pointerId !== null) {
+          resetCanvasDrag();
+          syncSelectionUI();
+        }
+      });
+
+      document.getElementById('cb-stage-wrap').addEventListener('pointerdown', (e) => {
+        if (e.target.id === 'cb-stage-wrap') {
+          selectPhotoById(null);
+        }
+      });
+
+      window.addEventListener('resize', () => syncSelectionUI());
+
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const mod = e.metaKey || e.ctrlKey;
+        if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undo();
+          return;
+        }
+        if ((mod && e.key.toLowerCase() === 'z' && e.shiftKey) || (mod && e.key.toLowerCase() === 'y')) {
+          e.preventDefault();
+          redo();
+          return;
+        }
+        if (e.key === 'Escape' && state.selectedId !== null) {
+          selectPhotoById(null);
+        } else if ((e.key === 'r' || e.key === 'R') && state.selectedId !== null) {
+          e.preventDefault();
+          rotateSelected();
+        } else if ((e.key === 'f' || e.key === 'F') && state.selectedId !== null) {
+          e.preventDefault();
+          flipSelected();
+        } else if ((e.key === 'Backspace' || e.key === 'Delete') && state.selectedId !== null) {
+          e.preventDefault();
+          removeSelected();
+        }
+      });
+    }
+
+    function getCurrentRenderOptions() {
+      return {
+        layout: state.layout,
+        gridCols: state.gridCols,
+        fit: state.fit,
+        cellAspect: state.cellAspect,
+        gapPct: state.gapPct,
+        marginPct: state.marginPct,
+        radiusPct: state.radiusPct,
+        bgColor: state.bgColor,
+        transparentBg: state.transparentBg
+      };
+    }
+
+    function renderPreview() {
+      if (!state.photos.length) {
+        lastPreviewGeom = null;
+        syncSelectionUI();
+        return;
+      }
+      const canvas = document.getElementById('cb-canvas');
+      const opts = getCurrentRenderOptions();
+
+      lastPreviewGeom = window.RecneoCombine.renderCombined(canvas, state.photos, { ...opts, maxSide: 1800 });
+      const fullGeom = window.RecneoCombine.computeLayout(state.photos, opts);
+      document.getElementById('cb-out-dim').textContent = `${fullGeom.width} × ${fullGeom.height} px`;
+      document.getElementById('cb-out-ratio').textContent = formatRatio(fullGeom.width, fullGeom.height);
+      requestAnimationFrame(() => syncSelectionUI());
+    }
+
+    async function downloadCombined() {
+      if (!state.photos.length) return;
+      const btn = document.getElementById('cb-download-btn');
+      btn.disabled = true;
+      try {
+        const res = await window.RecneoCombine.exportCombined(state.photos, {
+          ...getCurrentRenderOptions(),
+          format: state.format,
+          quality: state.quality,
+          removeExif: state.removeExif
+        });
+        const blob = new Blob([res.bytes], { type: res.mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `recneo-combined-${state.photos.length}-photos.${res.ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(`${res.width}×${res.height} ${res.ext.toUpperCase()} 파일을 저장했습니다.`);
+      } catch (err) {
+        showToast(err.message || '저장에 실패했습니다.');
+      } finally {
+        btn.disabled = !state.photos.length;
+      }
+    }
+
+    async function copyCombined() {
+      if (!state.photos.length) return;
+      if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+        showToast('이 브라우저에서는 클립보드 복사를 지원하지 않습니다.');
+        return;
+      }
+      const btn = document.getElementById('cb-copy-btn');
+      btn.disabled = true;
+      try {
+        const res = await window.RecneoCombine.exportCombined(state.photos, {
+          ...getCurrentRenderOptions(),
+          format: 'png',
+          quality: 100,
+          removeExif: state.removeExif
+        });
+        const blob = new Blob([res.bytes], { type: 'image/png' });
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('합친 PNG 이미지를 클립보드에 복사했습니다.');
+      } catch (_) {
+        showToast('복사에 실패했습니다. 저장 버튼을 이용해 주세요.');
+      } finally {
+        btn.disabled = !state.photos.length;
+      }
+    }
+
+    window.addEventListener('paste', (e) => {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      const files = [];
+      let idx = 1;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const ext = item.type.includes('jpeg') ? 'jpg' : (item.type.includes('webp') ? 'webp' : 'png');
+            const name = (blob.name && blob.name !== 'image.png') ? blob.name : `pasted-photo-${Date.now()}-${idx++}.${ext}`;
+            files.push(new File([blob], name, { type: item.type }));
+          }
+        }
+      }
+      if (files.length) {
+        e.preventDefault();
+        addFiles(files);
+        showToast(`클립보드에서 이미지 ${files.length}장을 붙여넣었습니다.`);
+      }
+    });
+
+    initCanvasInteractions();
+    syncUI();
+  </script>
+</body>
+</html>

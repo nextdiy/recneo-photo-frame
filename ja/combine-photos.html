@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>画像結合・写真連結ツール（無料・透かしなし）| Recneo</title>
+  <meta name="description" content="複数の画像・写真を横並び・縦連結・グリッドで1枚に結合できる無料ブラウザツール。iPhone・Android・PC対応、余白・白枠・透過背景対応、透かしなし・サーバー送信なし。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/ja/combine-photos" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/combine-photos" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/combine-photos" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/combine-photos" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/combine-photos" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="画像結合・写真連結ツール（無料・透かしなし）| Recneo" />
+  <meta property="og:description" content="複数の写真や画像を横並び・縦連結・グリッドで1枚に結合。iPhone・Android・PC対応、透かしなし・登録不要・100%ローカル処理。" />
+  <meta property="og:url" content="https://recneo.com/ja/combine-photos" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="画像結合・写真連結ツール（無料・透かしなし）| Recneo" />
+  <meta name="twitter:description" content="写真を横に並べる・縦に連結する・グリッドコラージュ作成をブラウザ内で完結。サーバー送信なし・透かしなし・高画質出力。" />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Recneo 画像結合・写真連結ツール",
+        "url": "https://recneo.com/ja/combine-photos",
+        "inLanguage": "ja",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+        "browserRequirements": "HTML5 Canvas対応のモダンブラウザが必要です。",
+        "description": "複数の写真や画像を横並び・縦連結・グリッドで1枚に結合できる無料のローカル画像結合サイト。iPhone・Android・PC対応、透かしなし・登録不要・サーバー送信なし。",
+        "featureList": [
+          "2枚〜最大20枚の写真を横並び（左右）・縦連結（上下）・2〜4列グリッドで1枚に結合",
+          "切り抜きなし（比率維持）で小さい辺に自動揃え、引き伸ばしによる画質劣化を防止",
+          "画像間の余白（ギャップ）・外枠白縁・角丸・背景色および透過背景（PNG/WebP）に対応",
+          "キャンバス上の長押しドラッグで順番入れ替え、タップで単体回転・左右反転・差し替え・削除、元に戻す（Undo/Redo）対応",
+          "iPhone（SafariのHEIC対応）・Android・PCでアプリ不要ですぐに利用可能",
+          "100%ブラウザ内ローカル処理、透かしなし・EXIF削除オプション付きで高画質JPEG/PNG/WebP出力"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2枚の写真を画質を落とさず、切り抜きなしで横に並べて結合できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。2枚以上の写真を選択またはドロップ（または⌘V / Ctrl+Vで貼り付け）し、標準の「横並び」と「切り抜きなし」のまま書き出すだけです。小さい方の辺に合わせて自動で高さを揃えるため、無理な拡大や端の切り落としなく高画質JPEG（品質100%）や無劣化PNGで保存できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "複数の画像やスクリーンショットを縦に長く連結できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。レイアウトを「縦連結」に切り替えるだけで、複数の写真やチャット画面のスクリーンショットを上から下へ1枚の縦長画像に連結できます。「余白 0」ボタンを押せば、すき間や外枠のないシームレスな連結も可能です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "iPhoneやAndroidでアプリを入れずに画像を結合できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。iPhoneやiPadのSafari、AndroidのChromeからこのページを開いて「写真を選択」をタップするだけで、アプリ不要・会員登録なしで複数の写真を1枚に結合できます。iPhoneのSafariではHEIC形式の写真もそのまま読み込めます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Instagram向けの白枠付きコラージュや2枚並べ画像は作れますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。「横並び」または「グリッド」を選び、余白と外枠スライダーでギャラリー風の白い縁を付けられます。配置を「均等トリミング」に切り替えて4:5や1:1を選べば、Instagram投稿にぴったり合う均等な写真コラージュが透かしなしで作成できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "サイズや縦横比が異なる写真を結合するとどうなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "「切り抜きなし」モードでは、横並びなら高さ、縦連結なら幅を自動で揃えて全画面を欠けずに配置します。すべての写真を同じ枠サイズに揃えたい場合は「均等トリミング（自動・1:1・4:5・3:2・16:9）」または「枠内に収める」を選択できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "選んだ写真や画像はサーバーにアップロードされますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。画像の読み込みから結合・書き出しまで、すべての処理がお使いのブラウザ（HTML5 Canvas）内で完結します。写真データが外部サーバーへ送信されることはないため、プライベートな写真や仕事のスクリーンショットでも安心して利用できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "最大何枚まで結合できますか？順番の入れ替えや1枚だけの回転はできますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "横並び・縦連結・2〜4列グリッドで最大20枚まで結合できます。キャンバス上の画像をタップすると単体で90度回転・左右反転・差し替え・削除ができ、画像を長押しドラッグすれば直感的に順番を入れ替えられます。元に戻す・やり直し（Cmd+Z）にも対応しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "クリップボードから画像を貼り付けたり、結合後にコピーできますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。ページ上でCmd+V（Mac）またはCtrl+V（Windows）を押すと、コピーしたスクリーンショットや画像をそのまま追加できます。結合後は「クリップボードにコピー」からX、Slack、LINE、メールなどへ直接貼り付け可能です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "対応している画像形式と透過背景・EXIF削除について教えてください。",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPEG・PNG・WebP（SafariではiPhoneのHEICにも対応）を読み込め、書き出しは品質調整可能なJPEG・WebP（60%〜100%、標準100%）および無劣化PNGに対応しています。PNG・WebPでは余白の透過背景も選べ、書き出し時にEXIF・GPS情報を自動で削除できます。"
+            }
+          }
+        ]
+      }
+    ]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    summary::-webkit-details-marker { display: none; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 1px;
+      background: #D6D4CE;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      background: #0E0E0E;
+      border-radius: 0;
+      margin-top: -4.5px;
+    }
+    .cb-thumb-dragging {
+      opacity: 0.4;
+    }
+    .cb-thumb-over {
+      outline: 2px solid #0E0E0E;
+      outline-offset: 2px;
+    }
+    .cb-checkerboard {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #E5E3DE 25%, transparent 25%),
+        linear-gradient(-45deg, #E5E3DE 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E5E3DE 75%),
+        linear-gradient(-45deg, transparent 75%, #E5E3DE 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
+      <a href="/ja/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">
+        RECNEO
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 lg:gap-9 text-[13px] font-normal text-muted">
+        <a href="/ja/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">フォトフレーム</a>
+        <a href="/ja/combine-photos" class="text-ink font-medium whitespace-nowrap">画像結合</a>
+        <a href="/ja/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">EXIF削除</a>
+        <a href="/ja/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF確認・編集</a>
+        <a href="/ja/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">モザイク・黒塗り</a>
+      </nav>
+
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+      <div class="flex flex-col space-y-2 text-[15px] font-light">
+        <a href="/ja/" class="py-2 text-left text-muted hover:text-ink">ホーム</a>
+        <a href="/ja/photo-frame" class="py-2 text-left text-muted hover:text-ink">フォトフレーム</a>
+        <a href="/ja/combine-photos" class="py-2 text-left text-ink font-normal">画像結合</a>
+        <a href="/ja/remove-exif" class="py-2 text-left text-muted hover:text-ink">EXIF削除</a>
+        <a href="/ja/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF確認・編集</a>
+        <a href="/ja/redact-image" class="py-2 text-left text-muted hover:text-ink">モザイク・黒塗り</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-5 pb-10 lg:pt-6 lg:pb-14">
+      <!-- Single-line Heading -->
+      <div class="mb-5 pb-4 border-b border-hairline/70 flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h1 class="text-[20px] sm:text-[24px] font-light tracking-tight text-ink">画像を結合・写真を横や縦に並べて1枚に連結</h1>
+          <p class="text-[13px] font-light text-muted mt-1">複数の写真や画像を横並び・縦連結・グリッドで1枚に結合。iPhone・Android・PC対応、透かしなし・登録不要・サーバー送信なし。</p>
+        </div>
+        <p class="text-[11px] font-mono text-muted">透かしなし · 高画質 · 100%ローカル処理</p>
+      </div>
+
+      <!-- Hidden file inputs -->
+      <input id="cb-files" type="file" accept="image/*" multiple onchange="handleFileInput(this.files)" class="hidden" />
+      <input id="cb-replace-file" type="file" accept="image/*" onchange="handleReplaceSingleInput(this.files)" class="hidden" />
+
+      <!-- Split Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left 8 cols: Dropzone OR Live Preview Stage -->
+        <div class="lg:col-span-8 space-y-4">
+
+          <!-- Empty State Dropzone -->
+          <div
+            id="cb-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[420px] lg:min-h-[540px] p-8 flex items-center justify-center text-center"
+          >
+            <div class="max-w-md mx-auto space-y-5">
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">2枚以上の写真をドロップ、または <kbd class="px-1.5 py-0.5 text-[13px] font-mono bg-white border border-hairline">⌘V</kbd></p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <label for="cb-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>写真を選択</span>
+                </label>
+                <button type="button" onclick="loadDemoDiptych()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  デモ画像で試す
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Workspace -->
+          <div id="cb-workspace" class="hidden space-y-4">
+
+            <!-- Top Status Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+              <div class="flex items-center gap-2.5">
+                <span id="cb-photo-count" class="text-ink">0枚</span>
+                <span class="text-hairline">·</span>
+                <span id="cb-layout-label" class="text-muted">横並び</span>
+              </div>
+              <span id="cb-single-hint" class="hidden text-amber-700">結合するにはもう1枚追加してください</span>
+            </div>
+
+            <!-- Interactive Stage Container -->
+            <div
+              id="cb-stage-wrap"
+              ondragover="handleStageDragOver(event)"
+              ondragleave="handleStageDragLeave(event)"
+              ondrop="handleStageDrop(event)"
+              class="relative bg-[#F4F3EF] pt-12 pb-5 px-4 sm:pt-14 sm:pb-6 sm:px-6 flex items-center justify-center overflow-hidden min-h-[380px] lg:min-h-[460px]"
+            >
+              <!-- Floating Action Toolbar (Undo / Redo only) -->
+              <div class="absolute top-3 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:top-3.5 lg:right-4 z-10 flex items-center gap-3 bg-white/90 backdrop-blur-sm border border-hairline px-3 py-1.5 text-[11px] font-mono whitespace-nowrap max-w-[calc(100%-1.5rem)]">
+                <button type="button" id="cb-undo-btn" onclick="undo()" disabled class="inline-flex items-center gap-1 text-ink hover:underline underline-offset-4 disabled:opacity-30" title="元に戻す (Cmd+Z)">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                  <span>元に戻す</span>
+                </button>
+                <button type="button" id="cb-redo-btn" onclick="redo()" disabled class="inline-flex items-center gap-1 text-ink hover:underline underline-offset-4 disabled:opacity-30" title="やり直す (Cmd+Shift+Z)">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/></svg>
+                  <span>やり直す</span>
+                </button>
+              </div>
+
+              <div id="cb-canvas-wrap" class="relative inline-block max-w-full leading-none shadow-[0_18px_48px_rgba(0,0,0,0.08)] bg-white select-none">
+                <canvas id="cb-canvas" class="block max-w-full max-h-[62vh] w-auto h-auto cursor-grab select-none"></canvas>
+                <div id="cb-select-box" class="hidden pointer-events-none absolute z-10 border-2 border-[#2563EB] box-border"></div>
+                <div id="cb-source-dim" class="hidden pointer-events-none absolute z-10 bg-white/55 border-2 border-dashed border-ink/40 box-border"></div>
+                <div id="cb-drop-box" class="hidden pointer-events-none absolute z-20 border-2 border-[#2563EB] bg-[#2563EB]/12 box-border"></div>
+              </div>
+
+              <!-- Floating Single-Photo Mini-Menu -->
+              <div
+                id="cb-tile-menu"
+                onpointerdown="event.stopPropagation()"
+                class="hidden absolute z-30 flex items-center gap-1 bg-white/95 backdrop-blur-md border border-hairline rounded-full px-2 py-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.12)] select-none whitespace-nowrap"
+              >
+                <button type="button" onclick="rotateSelected()" class="p-1.5 rounded-full text-ink hover:bg-stoneBg transition-colors" title="90°回転 (R)" aria-label="90度回転">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                </button>
+                <button type="button" onclick="flipSelected()" class="p-1.5 rounded-full text-ink hover:bg-stoneBg transition-colors" title="左右反転 (F)" aria-label="左右反転">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/></svg>
+                </button>
+                <label for="cb-replace-file" class="p-1.5 rounded-full text-ink hover:bg-stoneBg cursor-pointer transition-colors" title="この写真を変更" aria-label="この写真を変更">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
+                </label>
+                <span class="w-px h-4 bg-hairline mx-0.5" aria-hidden="true"></span>
+                <button type="button" onclick="removeSelected()" class="p-1.5 rounded-full text-ink hover:bg-red-50 hover:text-red-700 transition-colors" title="削除 (Del)" aria-label="写真を削除">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+
+              <!-- Floating Drag Ghost Thumbnail -->
+              <div id="cb-drag-ghost" class="hidden pointer-events-none fixed z-50 w-20 h-20 -translate-x-1/2 -translate-y-1/2 border-2 border-[#2563EB] bg-white shadow-2xl overflow-hidden opacity-90">
+                <img id="cb-drag-ghost-img" src="" alt="" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <!-- Output Dimensions & Privacy Status -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted">
+              <div class="flex items-center gap-2">
+                <span id="cb-out-dim" class="text-ink">—</span>
+                <span>·</span>
+                <span id="cb-out-ratio">—</span>
+              </div>
+              <span id="cb-exif-status" class="text-emerald-700">書き出し時にEXIF削除</span>
+            </div>
+
+            <!-- Reorderable Photo Strip -->
+            <div class="pt-1 space-y-2">
+              <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-muted">
+                <span>タップで編集 · 長押しドラッグで並べ替え</span>
+                <span id="cb-limit-label">0 / 20</span>
+              </div>
+              <div id="cb-strip" class="flex items-center gap-2.5 overflow-x-auto pb-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 cols: Hairline Inspector -->
+        <aside class="lg:col-span-4 lg:pl-4 flex flex-col gap-7">
+          <div class="hidden lg:flex lg:order-1 items-center justify-between text-[11px] font-mono text-muted">
+            <span class="uppercase tracking-widest">Inspector</span>
+          </div>
+
+          <!-- 1. Layout & Fit -->
+          <div class="order-2 lg:order-2 pb-6 border-b border-hairline space-y-5">
+            <div class="space-y-3">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">レイアウト</div>
+              <div class="grid grid-cols-3 gap-1.5 text-[12px]">
+                <button type="button" data-layout="horizontal" onclick="setLayout('horizontal')" class="cb-layout-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">横並び</button>
+                <button type="button" data-layout="vertical" onclick="setLayout('vertical')" class="cb-layout-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">縦連結</button>
+                <button type="button" data-layout="grid" onclick="setLayout('grid')" class="cb-layout-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">グリッド</button>
+              </div>
+              <div id="cb-cols-row" class="hidden flex items-center justify-between gap-3 pt-1">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-muted">列数</span>
+                <div class="grid grid-cols-3 gap-1.5 w-36 text-[11px] font-mono">
+                  <button type="button" data-cols="2" onclick="setGridCols(2)" class="cb-cols-btn py-1 border text-center transition-colors">2</button>
+                  <button type="button" data-cols="3" onclick="setGridCols(3)" class="cb-cols-btn py-1 border text-center transition-colors">3</button>
+                  <button type="button" data-cols="4" onclick="setGridCols(4)" class="cb-cols-btn py-1 border text-center transition-colors">4</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-muted">
+                <span>配置・揃え方</span>
+                <span id="cb-fit-hint" class="normal-case tracking-normal text-muted">比率維持</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[12px]">
+                <button type="button" data-fit="match" onclick="setFit('match')" class="cb-fit-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">切り抜きなし</button>
+                <button type="button" data-fit="cover" onclick="setFit('cover')" class="cb-fit-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">均等トリム</button>
+                <button type="button" data-fit="contain" onclick="setFit('contain')" class="cb-fit-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">枠内に収める</button>
+              </div>
+            </div>
+
+            <div id="cb-ratio-row" class="hidden space-y-2.5">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">枠の比率</div>
+              <div class="grid grid-cols-5 gap-1.5 text-[11px] font-mono">
+                <button type="button" data-aspect="auto" onclick="setCellAspect('auto')" class="cb-aspect-btn py-1.5 border text-center transition-colors">自動</button>
+                <button type="button" data-aspect="1:1" onclick="setCellAspect('1:1')" class="cb-aspect-btn py-1.5 border text-center transition-colors">1:1</button>
+                <button type="button" data-aspect="4:5" onclick="setCellAspect('4:5')" class="cb-aspect-btn py-1.5 border text-center transition-colors">4:5</button>
+                <button type="button" data-aspect="3:2" onclick="setCellAspect('3:2')" class="cb-aspect-btn py-1.5 border text-center transition-colors">3:2</button>
+                <button type="button" data-aspect="16:9" onclick="setCellAspect('16:9')" class="cb-aspect-btn py-1.5 border text-center transition-colors">16:9</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Spacing & Background Color -->
+          <div class="order-3 lg:order-3 pb-6 border-b border-hairline space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">余白・枠線</span>
+              <button type="button" onclick="setSeamlessPreset()" class="text-[11px] font-mono text-muted hover:text-ink underline underline-offset-4 transition-colors">余白なし (0)</button>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>画像の間隔</span>
+                <span id="cb-gap-val" class="text-ink">2%</span>
+              </div>
+              <input id="cb-gap-range" type="range" min="0" max="10" step="0.5" value="2" onpointerdown="beginSliderEdit()" oninput="setGap(this.value)" onchange="endSliderEdit()" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>外側の余白</span>
+                <span id="cb-margin-val" class="text-ink">3%</span>
+              </div>
+              <input id="cb-margin-range" type="range" min="0" max="15" step="0.5" value="3" onpointerdown="beginSliderEdit()" oninput="setMargin(this.value)" onchange="endSliderEdit()" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>角丸</span>
+                <span id="cb-radius-val" class="text-ink">0%</span>
+              </div>
+              <input id="cb-radius-range" type="range" min="0" max="12" step="1" value="0" onpointerdown="beginSliderEdit()" oninput="setRadius(this.value)" onchange="endSliderEdit()" class="w-full" />
+            </div>
+
+            <!-- Background Color Picker -->
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-muted">背景色</span>
+                <div class="flex items-center gap-2">
+                  <label class="relative w-4 h-4 border border-neutral-300 cursor-pointer shrink-0 overflow-hidden hover:scale-105 transition-transform" title="カスタムカラー">
+                    <span id="cb-color-swatch" class="block w-full h-full" style="background-color: #FFFFFF;"></span>
+                    <input id="cb-color-picker" type="color" value="#FFFFFF" oninput="setBgColor(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" aria-label="背景色を選択" />
+                  </label>
+                  <input id="cb-hex" type="text" maxlength="7" value="#FFFFFF" onchange="setBgColor(this.value)" class="w-[54px] text-right font-mono text-[11px] text-ink border-b border-hairline focus:border-ink focus:outline-none uppercase" />
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" data-color="transparent" onclick="setTransparentBg()" title="透過背景 (PNG / WebP)" class="cb-swatch cb-checkerboard w-6 h-6 border border-neutral-300 hover:scale-105 transition-transform" aria-label="透過背景"></button>
+                <button type="button" data-color="#FFFFFF" onclick="setBgColor('#FFFFFF')" title="ピュアホワイト" class="cb-swatch w-6 h-6 bg-[#FFFFFF] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#F6F4EE" onclick="setBgColor('#F6F4EE')" title="ウォームペーパー" class="cb-swatch w-6 h-6 bg-[#F6F4EE] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#E6E4DF" onclick="setBgColor('#E6E4DF')" title="ストーン" class="cb-swatch w-6 h-6 bg-[#E6E4DF] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#1D1D1F" onclick="setBgColor('#1D1D1F')" title="チャコール" class="cb-swatch w-6 h-6 bg-[#1D1D1F] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#0E0E0E" onclick="setBgColor('#0E0E0E')" title="オブシディアン" class="cb-swatch w-6 h-6 bg-[#0E0E0E] border border-neutral-300 hover:scale-105 transition-transform"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Export Format, Quality & Privacy -->
+          <div class="order-4 lg:order-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">書き出し形式</span>
+              <div class="flex items-center gap-4 text-[12px] font-mono">
+                <button type="button" data-fmt="jpeg" onclick="setFormat('jpeg')" class="cb-fmt-btn pb-0.5 transition-all">JPEG</button>
+                <button type="button" data-fmt="png" onclick="setFormat('png')" class="cb-fmt-btn pb-0.5 transition-all">PNG</button>
+                <button type="button" data-fmt="webp" onclick="setFormat('webp')" class="cb-fmt-btn pb-0.5 transition-all">WebP</button>
+              </div>
+            </div>
+
+            <div id="cb-quality-wrap" class="space-y-2">
+              <div class="flex justify-between text-[11px] font-mono text-muted">
+                <span>画質</span>
+                <span id="cb-quality-val" class="text-ink">100%</span>
+              </div>
+              <input id="cb-quality-range" type="range" min="60" max="100" step="1" value="100" oninput="setExportQuality(this.value)" class="w-full" />
+            </div>
+
+            <div id="cb-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">
+              <span>圧縮方式</span>
+              <span class="text-ink">無劣化（Lossless）</span>
+            </div>
+
+            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer pt-1" title="書き出し時にEXIF・GPS情報を削除">
+              <span>書き出し時にEXIFを削除</span>
+              <input id="cb-remove-exif" type="checkbox" checked onchange="toggleRemoveExif(this.checked)" class="w-4 h-4 accent-ink" />
+            </label>
+          </div>
+
+          <!-- 4. Primary Export Actions -->
+          <div class="order-1 lg:order-5 -mt-4 lg:-mt-3 pb-6 border-b border-hairline lg:pb-0 lg:border-b-0 space-y-2.5">
+            <div class="flex items-stretch gap-2.5 lg:gap-0">
+              <div id="cb-add-mobile" class="hidden shrink-0">
+                <label for="cb-files" class="flex lg:hidden h-full px-4 py-3.5 bg-white border border-ink text-ink hover:bg-ink hover:text-white items-center justify-center gap-1.5 text-[13px] tracking-wide whitespace-nowrap cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>追加</span>
+                </label>
+              </div>
+              <button
+                type="button"
+                id="cb-download-btn"
+                onclick="downloadCombined()"
+                disabled
+                class="flex-1 py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-35 transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span id="cb-download-label">結合JPEGを保存</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              id="cb-copy-btn"
+              onclick="copyCombined()"
+              disabled
+              class="w-full py-2.5 border border-hairline bg-white text-[12px] font-mono text-ink hover:border-ink disabled:opacity-35 transition-colors flex items-center justify-center gap-2">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>クリップボードにコピー</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Below the Fold: Minimal How It Works & FAQ -->
+    <section class="border-t border-hairline py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">使い方</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink leading-relaxed">
+              <li>01 — 2枚以上の写真を選択・ドロップ（または Cmd+V / Ctrl+V で貼り付け）します。</li>
+              <li>02 — 横並び・縦連結・グリッドを選び、長押しドラッグで並べ替えや余白・白枠を調整します。</li>
+              <li>03 — 透かしなし・高画質のJPEG / PNG / WebPとしてそのままローカル保存します。</li>
+            </ol>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>2枚の写真を画質を落とさず、切り抜きなしで横に並べて結合できますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。2枚以上の写真を選択またはドロップ（または⌘V / Ctrl+Vで貼り付け）し、標準の「横並び」と「切り抜きなし」のまま書き出すだけです。小さい方の辺に合わせて自動で高さを揃えるため、無理な拡大や端の切り落としなく高画質JPEG（品質100%）や無劣化PNGで保存できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>複数の画像やスクリーンショットを縦に長く連結できますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。レイアウトを「縦連結」に切り替えるだけで、複数の写真やチャット画面のスクリーンショットを上から下へ1枚の縦長画像に連結できます。「余白 0」ボタンを押せば、すき間や外枠のないシームレスな連結も可能です。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>iPhoneやAndroidでアプリを入れずに画像を結合できますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。iPhoneやiPadのSafari、AndroidのChromeからこのページを開いて「写真を選択」をタップするだけで、アプリ不要・会員登録なしで複数の写真を1枚に結合できます。iPhoneのSafariではHEIC形式の写真もそのまま読み込めます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Instagram向けの白枠付きコラージュや2枚並べ画像は作れますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。「横並び」または「グリッド」を選び、余白と外枠スライダーでギャラリー風の白い縁を付けられます。配置を「均等トリミング」に切り替えて4:5や1:1を選べば、Instagram投稿にぴったり合う均等な写真コラージュが透かしなしで作成できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>サイズや縦横比が異なる写真を結合するとどうなりますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">「切り抜きなし」モードでは、横並びなら高さ、縦連結なら幅を自動で揃えて全画面を欠けずに配置します。すべての写真を同じ枠サイズに揃えたい場合は「均等トリミング（自動・1:1・4:5・3:2・16:9）」または「枠内に収める」を選択できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>選んだ写真や画像はサーバーにアップロードされますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。画像の読み込みから結合・書き出しまで、すべての処理がお使いのブラウザ（HTML5 Canvas）内で完結します。写真データが外部サーバーへ送信されることはないため、プライベートな写真や仕事のスクリーンショットでも安心して利用できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>最大何枚まで結合できますか？順番の入れ替えや1枚だけの回転はできますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">横並び・縦連結・2〜4列グリッドで最大20枚まで結合できます。キャンバス上の画像をタップすると単体で90度回転・左右反転・差し替え・削除ができ、画像を長押しドラッグすれば直感的に順番を入れ替えられます。元に戻す・やり直し（Cmd+Z）にも対応しています。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>クリップボードから画像を貼り付けたり、結合後にコピーできますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。ページ上でCmd+V（Mac）またはCtrl+V（Windows）を押すと、コピーしたスクリーンショットや画像をそのまま追加できます。結合後は「クリップボードにコピー」からX、Slack、LINE、メールなどへ直接貼り付け可能です。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>対応している画像形式と透過背景・EXIF削除について教えてください。</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">JPEG・PNG・WebP（SafariではiPhoneのHEICにも対応）を読み込め、書き出しは品質調整可能なJPEG・WebP（60%〜100%、標準100%）および無劣化PNGに対応しています。PNG・WebPでは余白の透過背景も選べ、書き出し時にEXIF・GPS情報を自動で削除できます。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/ja/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">すべての写真に美しい余白を。プライバシー重視のローカル写真編集ツール。</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">フォトスタジオ</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ja/photo-frame" class="hover:text-ink transition-colors">フォトフレーム</a></li>
+            <li><a href="/ja/white-border" class="hover:text-ink transition-colors">写真に白枠をつける</a></li>
+            <li><a href="/ja/exif-frame" class="hover:text-ink transition-colors">EXIFフレーム</a></li>
+            <li><a href="/ja/film-frame" class="hover:text-ink transition-colors">フィルム風フレーム</a></li>
+            <li><a href="/ja/combine-photos" class="text-ink font-normal">画像結合・連結</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF・プライバシー</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ja/remove-exif" class="hover:text-ink transition-colors">EXIF削除</a></li>
+            <li><a href="/ja/remove-gps" class="hover:text-ink transition-colors">位置情報（GPS）削除</a></li>
+            <li><a href="/ja/exif-editor" class="hover:text-ink transition-colors">EXIF確認・編集</a></li>
+            <li><a href="/ja/redact-image" class="hover:text-ink transition-colors">モザイク・黒塗り</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100% ローカル処理 · サーバー送信なし</span>
+          <span class="text-hairline">|</span>
+          <a href="/combine-photos" hreflang="en" class="hover:text-ink transition-colors">EN</a>
+          <span class="text-ink">日本語</span>
+          <a href="/ko/combine-photos" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script src="/exif-engine.js"></script>
+  <script src="/combine-engine.js"></script>
+  <script>
+    const MAX_PHOTOS = 20;
+    const MAX_HISTORY = 40;
+    let nextId = 1;
+    let dragSourceIndex = null;
+    let lastPreviewGeom = null;
+    let pendingSliderSnap = null;
+    const undoStack = [];
+    const redoStack = [];
+
+    const canvasDrag = {
+      pointerId: null,
+      pointerType: 'mouse',
+      startX: 0,
+      startY: 0,
+      sourceIndex: -1,
+      targetIndex: -1,
+      active: false,
+      holdTimer: null
+    };
+
+    const state = {
+      photos: [],
+      selectedId: null,
+      layout: 'horizontal',
+      gridCols: 2,
+      fit: 'match',
+      cellAspect: 'auto',
+      gapPct: 2,
+      marginPct: 3,
+      radiusPct: 0,
+      bgColor: '#FFFFFF',
+      transparentBg: false,
+      format: 'jpeg',
+      quality: 100,
+      removeExif: true
+    };
+
+    const LAYOUT_LABELS = {
+      horizontal: '横並び',
+      vertical: '縦連結',
+      grid: 'グリッド'
+    };
+
+    const FIT_HINTS = {
+      match: '比率維持',
+      cover: '均等サイズ',
+      contain: '全体表示'
+    };
+
+    function takeSnapshot() {
+      return {
+        photos: state.photos.map(p => ({ ...p })),
+        selectedId: state.selectedId,
+        layout: state.layout,
+        gridCols: state.gridCols,
+        fit: state.fit,
+        cellAspect: state.cellAspect,
+        gapPct: state.gapPct,
+        marginPct: state.marginPct,
+        radiusPct: state.radiusPct,
+        bgColor: state.bgColor,
+        transparentBg: state.transparentBg
+      };
+    }
+
+    function applySnapshot(snap) {
+      state.photos = snap.photos.map(p => ({ ...p }));
+      state.selectedId = snap.selectedId;
+      state.layout = snap.layout;
+      state.gridCols = snap.gridCols;
+      state.fit = snap.fit;
+      state.cellAspect = snap.cellAspect;
+      state.gapPct = snap.gapPct;
+      state.marginPct = snap.marginPct;
+      state.radiusPct = snap.radiusPct;
+      state.bgColor = snap.bgColor;
+      state.transparentBg = snap.transparentBg;
+      syncUI();
+      renderPreview();
+    }
+
+    function pushHistory(snap) {
+      undoStack.push(snap || takeSnapshot());
+      if (undoStack.length > MAX_HISTORY) undoStack.shift();
+      redoStack.length = 0;
+      syncHistoryButtons();
+    }
+
+    function syncHistoryButtons() {
+      const undoBtn = document.getElementById('cb-undo-btn');
+      const redoBtn = document.getElementById('cb-redo-btn');
+      if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+      if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function undo() {
+      if (!undoStack.length) return;
+      redoStack.push(takeSnapshot());
+      applySnapshot(undoStack.pop());
+    }
+
+    function redo() {
+      if (!redoStack.length) return;
+      undoStack.push(takeSnapshot());
+      applySnapshot(redoStack.pop());
+    }
+
+    function beginSliderEdit() {
+      if (!pendingSliderSnap) pendingSliderSnap = takeSnapshot();
+    }
+
+    function endSliderEdit() {
+      if (pendingSliderSnap) {
+        pushHistory(pendingSliderSnap);
+        pendingSliderSnap = null;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function formatRatio(w, h) {
+      if (!w || !h) return '—';
+      const r = w / h;
+      const presets = [
+        ['1:1', 1], ['4:5', 0.8], ['5:4', 1.25], ['2:3', 2 / 3], ['3:2', 1.5],
+        ['3:4', 0.75], ['4:3', 4 / 3], ['16:9', 16 / 9], ['9:16', 9 / 16], ['2:1', 2], ['1:2', 0.5]
+      ];
+      for (const [label, val] of presets) {
+        if (Math.abs(r - val) < 0.03) return label;
+      }
+      return r >= 1 ? `${r.toFixed(2)}:1` : `1:${(1 / r).toFixed(2)}`;
+    }
+
+    function loadFileAsImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          resolve({
+            id: nextId++,
+            name: file.name || `photo-${nextId}.jpg`,
+            img,
+            thumbUrl: url,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+            rotation: 0,
+            flipX: false
+          });
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error(`画像を読み込めませんでした: ${file.name}`));
+        };
+        img.src = url;
+      });
+    }
+
+    async function addFiles(fileList) {
+      const incoming = Array.from(fileList || []).filter(f => f && (f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)));
+      if (!incoming.length) return;
+
+      const slots = MAX_PHOTOS - state.photos.length;
+      if (slots <= 0) {
+        showToast(`最大${MAX_PHOTOS}枚まで追加できます。`);
+        return;
+      }
+
+      const toLoad = incoming.slice(0, slots);
+      const beforeSnap = state.photos.length ? takeSnapshot() : null;
+      let loaded = 0;
+      for (const file of toLoad) {
+        try {
+          const item = await loadFileAsImage(file);
+          state.photos.push(item);
+          loaded++;
+        } catch (err) {
+          showToast(err.message);
+        }
+      }
+
+      if (loaded > 0 && beforeSnap) {
+        pushHistory(beforeSnap);
+      }
+
+      if (incoming.length > slots) {
+        showToast(`${loaded}枚追加しました（最大${MAX_PHOTOS}枚）。`);
+      }
+
+      if (state.photos.length >= 4 && state.layout === 'horizontal' && loaded >= 4) {
+        state.layout = 'grid';
+      }
+
+      syncUI();
+      renderPreview();
+    }
+
+    function handleFileInput(files) {
+      addFiles(files);
+      const input = document.getElementById('cb-files');
+      if (input) input.value = '';
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('cb-dropzone').classList.add('border-ink');
+    }
+
+    function handleDragLeave() {
+      document.getElementById('cb-dropzone').classList.remove('border-ink');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      handleDragLeave();
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    }
+
+    function handleStageDragOver(e) {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+        e.preventDefault();
+        document.getElementById('cb-stage-wrap').classList.add('ring-1', 'ring-ink');
+      }
+    }
+
+    function handleStageDragLeave() {
+      document.getElementById('cb-stage-wrap').classList.remove('ring-1', 'ring-ink');
+    }
+
+    function handleStageDrop(e) {
+      handleStageDragLeave();
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        e.preventDefault();
+        addFiles(e.dataTransfer.files);
+      }
+    }
+
+    async function loadDemoDiptych() {
+      clearAllPhotos(true);
+      try {
+        const files = await window.RecneoCombine.createDemoPhotos();
+        await addFiles(files);
+        showToast('サンプル写真2枚を読み込みました。');
+      } catch (_) {
+        showToast('サンプル画像を生成できませんでした。');
+      }
+    }
+
+    function getSelectedIndex() {
+      if (state.selectedId == null) return -1;
+      return state.photos.findIndex(p => p.id === state.selectedId);
+    }
+
+    function selectPhotoById(id) {
+      state.selectedId = id;
+      syncSelectionUI();
+      if (state.photos.length) renderStrip();
+    }
+
+    function rotateSelected() {
+      const idx = getSelectedIndex();
+      if (idx === -1) return;
+      pushHistory();
+      state.photos[idx].rotation = ((state.photos[idx].rotation || 0) + 90) % 360;
+      renderPreview();
+      renderStrip();
+    }
+
+    function flipSelected() {
+      const idx = getSelectedIndex();
+      if (idx === -1) return;
+      pushHistory();
+      state.photos[idx].flipX = !state.photos[idx].flipX;
+      renderPreview();
+      renderStrip();
+    }
+
+    async function handleReplaceSingleInput(files) {
+      const file = files && files[0];
+      const input = document.getElementById('cb-replace-file');
+      if (input) input.value = '';
+      if (!file) return;
+      const idx = getSelectedIndex();
+      if (idx === -1) return;
+      try {
+        const replacement = await loadFileAsImage(file);
+        pushHistory();
+        state.photos[idx] = replacement;
+        state.selectedId = replacement.id;
+        syncUI();
+        renderPreview();
+        showToast('写真を差し替えました。');
+      } catch (err) {
+        showToast(err.message || '画像を読み込めませんでした。');
+      }
+    }
+
+    function removeSelected() {
+      if (state.selectedId == null) return;
+      removePhoto(state.selectedId);
+    }
+
+    function removePhoto(id) {
+      const idx = state.photos.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      pushHistory();
+      state.photos.splice(idx, 1);
+      if (state.selectedId === id) {
+        state.selectedId = null;
+      }
+      syncUI();
+      renderPreview();
+    }
+
+    function movePhoto(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= state.photos.length) return;
+      pushHistory();
+      const [item] = state.photos.splice(idx, 1);
+      state.photos.splice(target, 0, item);
+      syncUI();
+      renderPreview();
+    }
+
+    function clearAllPhotos(silent) {
+      state.photos = [];
+      state.selectedId = null;
+      lastPreviewGeom = null;
+      undoStack.length = 0;
+      redoStack.length = 0;
+      if (!silent) {
+        syncUI();
+        renderPreview();
+      }
+    }
+
+    function setLayout(layout) {
+      if (state.layout === layout) return;
+      pushHistory();
+      state.layout = layout;
+      syncUI();
+      renderPreview();
+    }
+
+    function setGridCols(cols) {
+      const n = Math.max(2, Math.min(4, parseInt(cols, 10) || 2));
+      if (state.gridCols === n) return;
+      pushHistory();
+      state.gridCols = n;
+      syncUI();
+      renderPreview();
+    }
+
+    function setFit(fit) {
+      if (state.fit === fit) return;
+      pushHistory();
+      state.fit = fit;
+      syncUI();
+      renderPreview();
+    }
+
+    function setCellAspect(aspect) {
+      if (state.cellAspect === aspect) return;
+      pushHistory();
+      state.cellAspect = aspect;
+      syncUI();
+      renderPreview();
+    }
+
+    function setGap(v) {
+      state.gapPct = parseFloat(v) || 0;
+      document.getElementById('cb-gap-val').textContent = `${state.gapPct}%`;
+      renderPreview();
+    }
+
+    function setMargin(v) {
+      state.marginPct = parseFloat(v) || 0;
+      document.getElementById('cb-margin-val').textContent = `${state.marginPct}%`;
+      renderPreview();
+    }
+
+    function setRadius(v) {
+      state.radiusPct = parseFloat(v) || 0;
+      document.getElementById('cb-radius-val').textContent = `${state.radiusPct}%`;
+      renderPreview();
+    }
+
+    function setSeamlessPreset() {
+      pushHistory();
+      state.gapPct = 0;
+      state.marginPct = 0;
+      state.radiusPct = 0;
+      syncUI();
+      renderPreview();
+      showToast('余白を0%に設定しました。');
+    }
+
+    function setTransparentBg() {
+      pushHistory();
+      state.transparentBg = true;
+      if (state.format === 'jpeg') {
+        state.format = 'png';
+        showToast('透過背景のためPNG形式に切り替えました。');
+      }
+      syncUI();
+      renderPreview();
+    }
+
+    function setBgColor(hex) {
+      let clean = String(hex || '').trim();
+      if (!clean.startsWith('#')) clean = '#' + clean;
+      if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
+      pushHistory();
+      state.transparentBg = false;
+      state.bgColor = clean.toUpperCase();
+      syncUI();
+      renderPreview();
+    }
+
+    function setFormat(fmt) {
+      state.format = fmt === 'png' ? 'png' : (fmt === 'webp' ? 'webp' : 'jpeg');
+      if (state.format === 'jpeg' && state.transparentBg) {
+        state.transparentBg = false;
+        showToast('JPEGは透過非対応のため背景色に戻しました。');
+      }
+      syncUI();
+      renderPreview();
+    }
+
+    function setExportQuality(val) {
+      state.quality = Math.max(60, Math.min(100, parseInt(val, 10) || 100));
+      document.getElementById('cb-quality-val').textContent = `${state.quality}%`;
+    }
+
+    function toggleRemoveExif(checked) {
+      state.removeExif = !!checked;
+      const el = document.getElementById('cb-exif-status');
+      el.textContent = state.removeExif ? '書き出し時にEXIF削除' : 'Canvasフラット書き出し';
+      el.className = state.removeExif ? 'text-emerald-700' : 'text-muted';
+    }
+
+    function syncColorSwatches() {
+      const swatchEl = document.getElementById('cb-color-swatch');
+      const hexInput = document.getElementById('cb-hex');
+      const picker = document.getElementById('cb-color-picker');
+      if (state.transparentBg) {
+        swatchEl.style.backgroundColor = 'transparent';
+        swatchEl.classList.add('cb-checkerboard');
+        hexInput.value = 'NONE';
+      } else {
+        swatchEl.classList.remove('cb-checkerboard');
+        swatchEl.style.backgroundColor = state.bgColor;
+        hexInput.value = state.bgColor;
+        picker.value = state.bgColor;
+      }
+
+      document.querySelectorAll('.cb-swatch').forEach(btn => {
+        const val = btn.dataset.color || '';
+        const active = val === 'transparent'
+          ? state.transparentBg
+          : (!state.transparentBg && val.toUpperCase() === state.bgColor);
+        btn.classList.toggle('ring-1', active);
+        btn.classList.toggle('ring-offset-2', active);
+        btn.classList.toggle('ring-ink', active);
+      });
+    }
+
+    function renderStrip() {
+      const strip = document.getElementById('cb-strip');
+      document.getElementById('cb-limit-label').textContent = `${state.photos.length} / ${MAX_PHOTOS}`;
+
+      const itemsHtml = state.photos.map((p, idx) => {
+        const isSelected = p.id === state.selectedId;
+        const tf = [
+          p.flipX ? 'scaleX(-1)' : '',
+          p.rotation ? `rotate(${p.rotation}deg)` : ''
+        ].filter(Boolean).join(' ');
+        const effW = (p.rotation === 90 || p.rotation === 270) ? p.height : p.width;
+        const effH = (p.rotation === 90 || p.rotation === 270) ? p.width : p.height;
+        return `
+        <div
+          draggable="true"
+          data-idx="${idx}"
+          onclick="selectPhotoById(${p.id})"
+          ondragstart="onThumbDragStart(event, ${idx})"
+          ondragover="onThumbDragOver(event, ${idx})"
+          ondragleave="onThumbDragLeave(event)"
+          ondrop="onThumbDrop(event, ${idx})"
+          ondragend="onThumbDragEnd(event)"
+          class="group relative shrink-0 w-[76px] border ${isSelected ? 'border-[#2563EB] ring-1 ring-[#2563EB]' : 'border-hairline'} bg-white p-1 space-y-1 cursor-grab active:cursor-grabbing select-none"
+        >
+          <div class="relative w-full h-[64px] bg-stoneBg overflow-hidden">
+            <img src="${p.thumbUrl}" alt="${escapeHtml(p.name)}" style="${tf ? `transform:${tf};` : ''}" class="w-full h-full object-cover pointer-events-none transition-transform" />
+            <span class="absolute top-1 left-1 px-1 py-0.5 ${isSelected ? 'bg-[#2563EB]' : 'bg-ink/80'} text-white text-[9px] font-mono leading-none">${idx + 1}</span>
+            <button type="button" onclick="event.stopPropagation(); removePhoto(${p.id})" class="absolute top-1 right-1 w-4 h-4 bg-white/90 text-ink hover:bg-red-700 hover:text-white flex items-center justify-center transition-colors" aria-label="削除">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between text-muted">
+            <button type="button" onclick="event.stopPropagation(); movePhoto(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-0.5 hover:text-ink disabled:opacity-25" aria-label="前へ">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="text-[9px] font-mono truncate max-w-[34px]">${effW}×${effH}</span>
+            <button type="button" onclick="event.stopPropagation(); movePhoto(${idx}, 1)" ${idx === state.photos.length - 1 ? 'disabled' : ''} class="p-0.5 hover:text-ink disabled:opacity-25" aria-label="後ろへ">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      const addTile = state.photos.length < MAX_PHOTOS ? `
+        <label for="cb-files" class="shrink-0 w-[76px] h-[94px] border border-dashed border-hairline hover:border-ink bg-stoneBg/60 hover:bg-white flex flex-col items-center justify-center gap-1 text-[11px] font-mono text-muted hover:text-ink cursor-pointer transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>追加</span>
+        </label>
+      ` : '';
+
+      strip.innerHTML = itemsHtml + addTile;
+    }
+
+    function onThumbDragStart(e, idx) {
+      dragSourceIndex = idx;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', String(idx));
+      e.currentTarget.classList.add('cb-thumb-dragging');
+    }
+
+    function onThumbDragOver(e, idx) {
+      if (dragSourceIndex === null || dragSourceIndex === idx) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      e.currentTarget.classList.add('cb-thumb-over');
+    }
+
+    function onThumbDragLeave(e) {
+      e.currentTarget.classList.remove('cb-thumb-over');
+    }
+
+    function onThumbDrop(e, targetIdx) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('cb-thumb-over');
+      if (dragSourceIndex === null || dragSourceIndex === targetIdx) return;
+      pushHistory();
+      const [moved] = state.photos.splice(dragSourceIndex, 1);
+      state.photos.splice(targetIdx, 0, moved);
+      dragSourceIndex = null;
+      syncUI();
+      renderPreview();
+    }
+
+    function onThumbDragEnd(e) {
+      e.currentTarget.classList.remove('cb-thumb-dragging', 'cb-thumb-over');
+      dragSourceIndex = null;
+    }
+
+    function syncUI() {
+      const hasPhotos = state.photos.length > 0;
+      document.getElementById('cb-dropzone').classList.toggle('hidden', hasPhotos);
+      document.getElementById('cb-workspace').classList.toggle('hidden', !hasPhotos);
+      document.getElementById('cb-add-mobile').classList.toggle('hidden', !hasPhotos);
+
+      document.getElementById('cb-photo-count').textContent = `${state.photos.length}枚`;
+      document.getElementById('cb-layout-label').textContent = state.layout === 'grid'
+        ? `${state.gridCols}列グリッド`
+        : (LAYOUT_LABELS[state.layout] || '横並び');
+      document.getElementById('cb-single-hint').classList.toggle('hidden', state.photos.length !== 1);
+      syncHistoryButtons();
+
+      document.getElementById('cb-download-btn').disabled = !hasPhotos;
+      document.getElementById('cb-copy-btn').disabled = !hasPhotos;
+
+      document.getElementById('cb-gap-range').value = state.gapPct;
+      document.getElementById('cb-margin-range').value = state.marginPct;
+      document.getElementById('cb-radius-range').value = state.radiusPct;
+      document.getElementById('cb-gap-val').textContent = `${state.gapPct}%`;
+      document.getElementById('cb-margin-val').textContent = `${state.marginPct}%`;
+      document.getElementById('cb-radius-val').textContent = `${state.radiusPct}%`;
+
+      document.querySelectorAll('.cb-layout-btn').forEach(btn => {
+        const active = btn.dataset.layout === state.layout;
+        btn.className = active
+          ? 'cb-layout-btn py-2 px-1 border border-ink bg-ink text-white text-center whitespace-nowrap transition-colors'
+          : 'cb-layout-btn py-2 px-1 border border-hairline bg-white text-muted hover:border-ink hover:text-ink text-center whitespace-nowrap transition-colors';
+      });
+      document.getElementById('cb-cols-row').classList.toggle('hidden', state.layout !== 'grid');
+      document.querySelectorAll('.cb-cols-btn').forEach(btn => {
+        const active = Number(btn.dataset.cols) === state.gridCols;
+        btn.className = active
+          ? 'cb-cols-btn py-1 border border-ink bg-ink text-white text-center transition-colors'
+          : 'cb-cols-btn py-1 border border-hairline bg-white text-muted hover:border-ink hover:text-ink text-center transition-colors';
+      });
+
+      document.querySelectorAll('.cb-fit-btn').forEach(btn => {
+        const active = btn.dataset.fit === state.fit;
+        btn.className = active
+          ? 'cb-fit-btn py-2 px-1 border border-ink bg-ink text-white text-center whitespace-nowrap transition-colors'
+          : 'cb-fit-btn py-2 px-1 border border-hairline bg-white text-muted hover:border-ink hover:text-ink text-center whitespace-nowrap transition-colors';
+      });
+      document.getElementById('cb-fit-hint').textContent = FIT_HINTS[state.fit] || '';
+      document.getElementById('cb-ratio-row').classList.toggle('hidden', state.fit === 'match');
+
+      document.querySelectorAll('.cb-aspect-btn').forEach(btn => {
+        const active = btn.dataset.aspect === state.cellAspect;
+        btn.className = active
+          ? 'cb-aspect-btn py-1.5 border border-ink bg-ink text-white text-center transition-colors'
+          : 'cb-aspect-btn py-1.5 border border-hairline bg-white text-muted hover:border-ink hover:text-ink text-center transition-colors';
+      });
+
+      document.querySelectorAll('.cb-fmt-btn').forEach(btn => {
+        const active = btn.dataset.fmt === state.format;
+        btn.className = active
+          ? 'cb-fmt-btn pb-0.5 text-ink border-b border-ink transition-all'
+          : 'cb-fmt-btn pb-0.5 text-muted hover:text-ink border-b border-transparent transition-all';
+      });
+      document.getElementById('cb-quality-wrap').classList.toggle('hidden', state.format === 'png');
+      document.getElementById('cb-png-note').classList.toggle('hidden', state.format !== 'png');
+      const fmtLabel = state.format === 'png' ? 'PNG' : (state.format === 'webp' ? 'WebP' : 'JPEG');
+      document.getElementById('cb-download-label').textContent = `結合${fmtLabel}を保存`;
+
+      const canvasWrap = document.getElementById('cb-canvas-wrap');
+      if (canvasWrap) {
+        canvasWrap.classList.toggle('cb-checkerboard', state.transparentBg);
+        canvasWrap.classList.toggle('bg-white', !state.transparentBg);
+      }
+
+      syncColorSwatches();
+      if (hasPhotos) renderStrip();
+    }
+
+    function placementToCssRect(p) {
+      const canvas = document.getElementById('cb-canvas');
+      if (!canvas || !lastPreviewGeom || !lastPreviewGeom.width || !lastPreviewGeom.height) return null;
+      const sx = canvas.clientWidth / lastPreviewGeom.width;
+      const sy = canvas.clientHeight / lastPreviewGeom.height;
+      return {
+        left: p.x * sx,
+        top: p.y * sy,
+        width: p.w * sx,
+        height: p.h * sy,
+        radius: (lastPreviewGeom.radiusPx || 0) * Math.min(sx, sy)
+      };
+    }
+
+    function hitTestCanvasPhoto(clientX, clientY) {
+      const canvas = document.getElementById('cb-canvas');
+      if (!canvas || !lastPreviewGeom || !lastPreviewGeom.placements.length) return -1;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return -1;
+      const x = ((clientX - rect.left) / rect.width) * lastPreviewGeom.width;
+      const y = ((clientY - rect.top) / rect.height) * lastPreviewGeom.height;
+      for (const p of lastPreviewGeom.placements) {
+        if (x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h) {
+          return p.index;
+        }
+      }
+      return -1;
+    }
+
+    function syncSelectionUI() {
+      const selBox = document.getElementById('cb-select-box');
+      const menu = document.getElementById('cb-tile-menu');
+      const stage = document.getElementById('cb-stage-wrap');
+      const canvasWrap = document.getElementById('cb-canvas-wrap');
+
+      const idx = getSelectedIndex();
+      if (idx === -1 || !lastPreviewGeom || canvasDrag.active) {
+        selBox.classList.add('hidden');
+        menu.classList.add('hidden');
+        return;
+      }
+      const p = lastPreviewGeom.placements.find(item => item.index === idx);
+      if (!p) {
+        selBox.classList.add('hidden');
+        menu.classList.add('hidden');
+        return;
+      }
+      const r = placementToCssRect(p);
+      if (!r || !r.width || !r.height) {
+        selBox.classList.add('hidden');
+        menu.classList.add('hidden');
+        return;
+      }
+
+      selBox.style.left = `${r.left}px`;
+      selBox.style.top = `${r.top}px`;
+      selBox.style.width = `${r.width}px`;
+      selBox.style.height = `${r.height}px`;
+      selBox.style.borderRadius = `${r.radius}px`;
+      selBox.classList.remove('hidden');
+
+      menu.classList.remove('hidden');
+      const stageRect = stage.getBoundingClientRect();
+      const wrapRect = canvasWrap.getBoundingClientRect();
+      const offsetLeft = wrapRect.left - stageRect.left;
+      const offsetTop = wrapRect.top - stageRect.top;
+
+      const menuW = menu.offsetWidth || 156;
+      const menuH = menu.offsetHeight || 40;
+      const centerX = offsetLeft + r.left + r.width / 2;
+      const left = Math.max(8, Math.min(stageRect.width - menuW - 8, centerX - menuW / 2));
+
+      let top = offsetTop + r.top - menuH - 10;
+      if (top < 46) {
+        const below = offsetTop + r.top + r.height + 10;
+        if (below + menuH <= stageRect.height - 8) {
+          top = below;
+        } else {
+          top = Math.max(48, offsetTop + r.top + 8);
+        }
+      }
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+    }
+
+    function updateDragOverlays(clientX, clientY) {
+      const srcDim = document.getElementById('cb-source-dim');
+      const dropBox = document.getElementById('cb-drop-box');
+      const ghost = document.getElementById('cb-drag-ghost');
+
+      if (!canvasDrag.active || !lastPreviewGeom) {
+        srcDim.classList.add('hidden');
+        dropBox.classList.add('hidden');
+        ghost.classList.add('hidden');
+        return;
+      }
+
+      ghost.style.left = `${clientX}px`;
+      ghost.style.top = `${clientY}px`;
+      ghost.classList.remove('hidden');
+
+      const srcP = lastPreviewGeom.placements.find(item => item.index === canvasDrag.sourceIndex);
+      if (srcP) {
+        const r = placementToCssRect(srcP);
+        if (r) {
+          srcDim.style.left = `${r.left}px`;
+          srcDim.style.top = `${r.top}px`;
+          srcDim.style.width = `${r.width}px`;
+          srcDim.style.height = `${r.height}px`;
+          srcDim.style.borderRadius = `${r.radius}px`;
+          srcDim.classList.remove('hidden');
+        }
+      }
+
+      if (canvasDrag.targetIndex !== -1 && canvasDrag.targetIndex !== canvasDrag.sourceIndex) {
+        const dstP = lastPreviewGeom.placements.find(item => item.index === canvasDrag.targetIndex);
+        if (dstP) {
+          const r = placementToCssRect(dstP);
+          if (r) {
+            dropBox.style.left = `${r.left}px`;
+            dropBox.style.top = `${r.top}px`;
+            dropBox.style.width = `${r.width}px`;
+            dropBox.style.height = `${r.height}px`;
+            dropBox.style.borderRadius = `${r.radius}px`;
+            dropBox.classList.remove('hidden');
+          }
+        }
+      } else {
+        dropBox.classList.add('hidden');
+      }
+    }
+
+    function activateCanvasDrag(clientX, clientY) {
+      if (canvasDrag.active || canvasDrag.sourceIndex === -1 || state.photos.length < 2) return;
+      canvasDrag.active = true;
+      canvasDrag.targetIndex = canvasDrag.sourceIndex;
+      const srcPhoto = state.photos[canvasDrag.sourceIndex];
+      const ghostImg = document.getElementById('cb-drag-ghost-img');
+      if (srcPhoto && ghostImg) {
+        ghostImg.src = srcPhoto.thumbUrl;
+        const tf = [
+          srcPhoto.flipX ? 'scaleX(-1)' : '',
+          srcPhoto.rotation ? `rotate(${srcPhoto.rotation}deg)` : ''
+        ].filter(Boolean).join(' ');
+        ghostImg.style.transform = tf;
+      }
+      document.getElementById('cb-canvas').classList.add('cursor-grabbing');
+      document.getElementById('cb-canvas').classList.remove('cursor-grab');
+      if (canvasDrag.pointerType === 'touch' && navigator.vibrate) {
+        try { navigator.vibrate(15); } catch (_) {}
+      }
+      syncSelectionUI();
+      updateDragOverlays(clientX, clientY);
+    }
+
+    function resetCanvasDrag() {
+      clearTimeout(canvasDrag.holdTimer);
+      canvasDrag.holdTimer = null;
+      canvasDrag.pointerId = null;
+      canvasDrag.sourceIndex = -1;
+      canvasDrag.targetIndex = -1;
+      canvasDrag.active = false;
+      const canvas = document.getElementById('cb-canvas');
+      if (canvas) {
+        canvas.classList.remove('cursor-grabbing');
+        canvas.classList.add('cursor-grab');
+      }
+      updateDragOverlays(0, 0);
+    }
+
+    function initCanvasInteractions() {
+      const canvas = document.getElementById('cb-canvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        const idx = hitTestCanvasPhoto(e.clientX, e.clientY);
+        if (idx === -1) {
+          selectPhotoById(null);
+          return;
+        }
+        canvasDrag.pointerId = e.pointerId;
+        canvasDrag.pointerType = e.pointerType || 'mouse';
+        canvasDrag.startX = e.clientX;
+        canvasDrag.startY = e.clientY;
+        canvasDrag.sourceIndex = idx;
+        canvasDrag.targetIndex = idx;
+        canvasDrag.active = false;
+
+        clearTimeout(canvasDrag.holdTimer);
+        if (state.photos.length > 1) {
+          canvasDrag.holdTimer = setTimeout(() => {
+            activateCanvasDrag(canvasDrag.startX, canvasDrag.startY);
+          }, canvasDrag.pointerType === 'touch' ? 220 : 180);
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (canvasDrag.pointerId !== e.pointerId || canvasDrag.sourceIndex === -1) return;
+        const dist = Math.hypot(e.clientX - canvasDrag.startX, e.clientY - canvasDrag.startY);
+
+        if (!canvasDrag.active) {
+          if (canvasDrag.pointerType === 'mouse' && dist > 6 && state.photos.length > 1) {
+            clearTimeout(canvasDrag.holdTimer);
+            activateCanvasDrag(e.clientX, e.clientY);
+          } else if (canvasDrag.pointerType === 'touch' && dist > 10) {
+            resetCanvasDrag();
+            return;
+          }
+        }
+
+        if (canvasDrag.active) {
+          const hit = hitTestCanvasPhoto(e.clientX, e.clientY);
+          if (hit !== -1) canvasDrag.targetIndex = hit;
+          updateDragOverlays(e.clientX, e.clientY);
+        }
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (canvasDrag.active) e.preventDefault();
+      }, { passive: false });
+
+      window.addEventListener('pointerup', (e) => {
+        if (canvasDrag.pointerId !== e.pointerId) return;
+        const wasActive = canvasDrag.active;
+        const srcIdx = canvasDrag.sourceIndex;
+        const dstIdx = canvasDrag.targetIndex;
+        resetCanvasDrag();
+
+        if (wasActive) {
+          if (srcIdx !== -1 && dstIdx !== -1 && srcIdx !== dstIdx) {
+            pushHistory();
+            const [moved] = state.photos.splice(srcIdx, 1);
+            state.photos.splice(dstIdx, 0, moved);
+            state.selectedId = moved.id;
+            syncUI();
+            renderPreview();
+          } else {
+            syncSelectionUI();
+          }
+        } else if (srcIdx !== -1 && state.photos[srcIdx]) {
+          selectPhotoById(state.photos[srcIdx].id);
+        }
+      });
+
+      window.addEventListener('pointercancel', () => {
+        if (canvasDrag.pointerId !== null) {
+          resetCanvasDrag();
+          syncSelectionUI();
+        }
+      });
+
+      document.getElementById('cb-stage-wrap').addEventListener('pointerdown', (e) => {
+        if (e.target.id === 'cb-stage-wrap') {
+          selectPhotoById(null);
+        }
+      });
+
+      window.addEventListener('resize', () => syncSelectionUI());
+
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const mod = e.metaKey || e.ctrlKey;
+        if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undo();
+          return;
+        }
+        if ((mod && e.key.toLowerCase() === 'z' && e.shiftKey) || (mod && e.key.toLowerCase() === 'y')) {
+          e.preventDefault();
+          redo();
+          return;
+        }
+        if (e.key === 'Escape' && state.selectedId !== null) {
+          selectPhotoById(null);
+        } else if ((e.key === 'r' || e.key === 'R') && state.selectedId !== null) {
+          e.preventDefault();
+          rotateSelected();
+        } else if ((e.key === 'f' || e.key === 'F') && state.selectedId !== null) {
+          e.preventDefault();
+          flipSelected();
+        } else if ((e.key === 'Backspace' || e.key === 'Delete') && state.selectedId !== null) {
+          e.preventDefault();
+          removeSelected();
+        }
+      });
+    }
+
+    function getCurrentRenderOptions() {
+      return {
+        layout: state.layout,
+        gridCols: state.gridCols,
+        fit: state.fit,
+        cellAspect: state.cellAspect,
+        gapPct: state.gapPct,
+        marginPct: state.marginPct,
+        radiusPct: state.radiusPct,
+        bgColor: state.bgColor,
+        transparentBg: state.transparentBg
+      };
+    }
+
+    function renderPreview() {
+      if (!state.photos.length) {
+        lastPreviewGeom = null;
+        syncSelectionUI();
+        return;
+      }
+      const canvas = document.getElementById('cb-canvas');
+      const opts = getCurrentRenderOptions();
+
+      lastPreviewGeom = window.RecneoCombine.renderCombined(canvas, state.photos, { ...opts, maxSide: 1800 });
+      const fullGeom = window.RecneoCombine.computeLayout(state.photos, opts);
+      document.getElementById('cb-out-dim').textContent = `${fullGeom.width} × ${fullGeom.height} px`;
+      document.getElementById('cb-out-ratio').textContent = formatRatio(fullGeom.width, fullGeom.height);
+      requestAnimationFrame(() => syncSelectionUI());
+    }
+
+    async function downloadCombined() {
+      if (!state.photos.length) return;
+      const btn = document.getElementById('cb-download-btn');
+      btn.disabled = true;
+      try {
+        const res = await window.RecneoCombine.exportCombined(state.photos, {
+          ...getCurrentRenderOptions(),
+          format: state.format,
+          quality: state.quality,
+          removeExif: state.removeExif
+        });
+        const blob = new Blob([res.bytes], { type: res.mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `recneo-combined-${state.photos.length}-photos.${res.ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(`${res.width}×${res.height} ${res.ext.toUpperCase()} を保存しました。`);
+      } catch (err) {
+        showToast(err.message || '書き出しに失敗しました。');
+      } finally {
+        btn.disabled = !state.photos.length;
+      }
+    }
+
+    async function copyCombined() {
+      if (!state.photos.length) return;
+      if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+        showToast('このブラウザはクリップボードコピーに対応していません。');
+        return;
+      }
+      const btn = document.getElementById('cb-copy-btn');
+      btn.disabled = true;
+      try {
+        const res = await window.RecneoCombine.exportCombined(state.photos, {
+          ...getCurrentRenderOptions(),
+          format: 'png',
+          quality: 100,
+          removeExif: state.removeExif
+        });
+        const blob = new Blob([res.bytes], { type: 'image/png' });
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('結合したPNGをクリップボードにコピーしました。');
+      } catch (_) {
+        showToast('コピーできませんでした。「保存」をお試しください。');
+      } finally {
+        btn.disabled = !state.photos.length;
+      }
+    }
+
+    window.addEventListener('paste', (e) => {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      const files = [];
+      let idx = 1;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const ext = item.type.includes('jpeg') ? 'jpg' : (item.type.includes('webp') ? 'webp' : 'png');
+            const name = (blob.name && blob.name !== 'image.png') ? blob.name : `pasted-photo-${Date.now()}-${idx++}.${ext}`;
+            files.push(new File([blob], name, { type: item.type }));
+          }
+        }
+      }
+      if (files.length) {
+        e.preventDefault();
+        addFiles(files);
+        showToast(`クリップボードから${files.length}枚の画像を貼り付けました。`);
+      }
+    });
+
+    initCanvasInteractions();
+    syncUI();
+  </script>
+</body>
+</html>
