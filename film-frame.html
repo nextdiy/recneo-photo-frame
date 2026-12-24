@@ -175,24 +175,26 @@
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
       <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
 
-      <nav class="hidden sm:flex items-center gap-6 lg:gap-9 text-[13px] font-normal text-muted">
+      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[13px] font-normal text-muted">
         <a href="/photo-frame" class="text-ink font-medium whitespace-nowrap">Photo Frame</a>
         <a href="/combine-photos" class="hover:text-ink transition-colors whitespace-nowrap">Combine Photos</a>
+        <a href="/split-image" class="hover:text-ink transition-colors whitespace-nowrap">Split Image</a>
         <a href="/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">Remove EXIF</a>
         <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
         <a href="/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">Redact Image</a>
       </nav>
 
-      <button onclick="toggleMobileMenu()" class="sm:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 -mr-2 text-ink" aria-label="Menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-6">
       <div class="flex flex-col space-y-2 text-[15px] font-light">
         <a href="/" class="py-2 text-left text-muted hover:text-ink">Home</a>
         <a href="/photo-frame" class="py-2 text-left text-ink font-normal">Photo Frame</a>
         <a href="/combine-photos" class="py-2 text-left text-muted hover:text-ink">Combine Photos</a>
+        <a href="/split-image" class="py-2 text-left text-muted hover:text-ink">Split Image</a>
         <a href="/remove-exif" class="py-2 text-left text-muted hover:text-ink">Remove EXIF</a>
         <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
         <a href="/redact-image" class="py-2 text-left text-muted hover:text-ink">Redact Image</a>
@@ -467,6 +469,7 @@
             <li><a href="/exif-frame" class="block text-left hover:text-ink transition-colors">Camera EXIF Frame</a></li>
             <li><a href="/film-frame" class="block text-left text-ink font-normal">35mm Film Border</a></li>
             <li><a href="/combine-photos" class="hover:text-ink transition-colors">Combine Photos</a></li>
+            <li><a href="/split-image" class="hover:text-ink transition-colors">Split Image</a></li>
           </ul>
         </div>
         <div class="space-y-3">

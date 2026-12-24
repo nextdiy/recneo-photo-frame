@@ -168,24 +168,26 @@
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
       <a href="/ja/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
 
-      <nav class="hidden sm:flex items-center gap-6 lg:gap-9 text-[13px] font-normal text-muted">
+      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[13px] font-normal text-muted">
         <a href="/ja/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">フォトフレーム</a>
         <a href="/ja/combine-photos" class="hover:text-ink transition-colors whitespace-nowrap">画像結合</a>
+        <a href="/ja/split-image" class="hover:text-ink transition-colors whitespace-nowrap">画像分割</a>
         <a href="/ja/remove-exif" class="text-ink font-medium whitespace-nowrap">EXIF削除</a>
         <a href="/ja/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF確認・編集</a>
         <a href="/ja/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">モザイク・黒塗り</a>
       </nav>
 
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-hairline px-6 py-6">
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-6">
       <div class="flex flex-col space-y-2 text-[15px] font-light">
         <a href="/ja/" class="py-2 text-left text-muted hover:text-ink">ホーム</a>
         <a href="/ja/photo-frame" class="py-2 text-left text-muted hover:text-ink">フォトフレーム</a>
         <a href="/ja/combine-photos" class="py-2 text-left text-muted hover:text-ink">画像結合</a>
+        <a href="/ja/split-image" class="py-2 text-left text-muted hover:text-ink">画像分割</a>
         <a href="/ja/remove-exif" class="py-2 text-left text-ink font-normal">EXIF削除</a>
         <a href="/ja/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF確認・編集</a>
         <a href="/ja/redact-image" class="py-2 text-left text-muted hover:text-ink">モザイク・黒塗り</a>
@@ -356,6 +358,7 @@
             <li><a href="/ja/exif-frame" class="block text-left hover:text-ink transition-colors">EXIFフレーム作成</a></li>
             <li><a href="/ja/film-frame" class="block text-left hover:text-ink transition-colors">35mmフィルム枠</a></li>
             <li><a href="/ja/combine-photos" class="hover:text-ink transition-colors">画像結合・連結</a></li>
+            <li><a href="/ja/split-image" class="hover:text-ink transition-colors">画像分割・9分割</a></li>
           </ul>
         </div>
         <div class="space-y-3">
