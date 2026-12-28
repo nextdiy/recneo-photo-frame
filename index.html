@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recneo — Free Photo Frame, White Border &amp; Camera EXIF Generator</title>
+  <title>Recneo — Free Photo Frame, White Border &amp; EXIF Generator</title>
   <meta name="description" content="Add white borders to photos for Instagram, generate camera EXIF frames and 35mm film borders, or strip GPS metadata locally in your browser. Free, no upload." />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -16,12 +16,12 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Recneo" />
-  <meta property="og:title" content="Recneo — Free Photo Frame, White Border &amp; Camera EXIF Generator" />
+  <meta property="og:title" content="Recneo — Free Photo Frame, White Border &amp; EXIF Generator" />
   <meta property="og:description" content="Add white borders to photos for Instagram, generate camera EXIF frames and 35mm film borders, or strip GPS metadata locally in your browser. Free, no upload." />
   <meta property="og:url" content="https://recneo.com/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&h=630&q=85" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Recneo — Free Photo Frame, White Border &amp; Camera EXIF Generator" />
+  <meta name="twitter:title" content="Recneo — Free Photo Frame, White Border &amp; EXIF Generator" />
   <meta name="twitter:description" content="Add white borders to photos for Instagram, generate camera EXIF frames and 35mm film borders, or strip GPS metadata locally in your browser. Free, no upload." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&h=630&q=85" />
 
@@ -29,30 +29,57 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Recneo",
-      "alternateName": "Recneo Camera EXIF Frame & Photo Border Generator",
-      "url": "https://recneo.com/",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
-      "browserRequirements": "Requires a modern web browser with HTML5 Canvas support.",
-      "description": "Free online camera EXIF frame, minimal white photo border, 35mm film border, and editorial mat generator with full-resolution local browser export and no server upload.",
-      "featureList": [
-        "Minimal White photo border",
-        "Classic EXIF camera frame with automatic local EXIF metadata reading",
-        "2.39:1 Cinematic matte",
-        "35mm Film negative border",
-        "Editorial monograph mat",
-        "Frosted Glass blur border",
-        "Gallery Print exhibition frame",
-        "Original, 1:1, 4:5, 3:2, and 16:9 aspect ratios",
-        "Full-resolution lossless PNG and custom JPEG local browser export"
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://recneo.com/#organization",
+          "name": "Recneo",
+          "url": "https://recneo.com/",
+          "logo": "https://recneo.com/favicon.svg",
+          "sameAs": [
+            "https://github.com/nextdiy/recneo-photo-frame"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://recneo.com/#website",
+          "name": "Recneo",
+          "url": "https://recneo.com/",
+          "publisher": {
+            "@id": "https://recneo.com/#organization"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://recneo.com/#app",
+          "name": "Recneo",
+          "alternateName": "Recneo Photo Frame, White Border & EXIF Generator",
+          "url": "https://recneo.com/",
+          "publisher": {
+            "@id": "https://recneo.com/#organization"
+          },
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+          "browserRequirements": "Requires a modern web browser with HTML5 Canvas support.",
+          "description": "Free online camera EXIF frame, minimal white photo border, 35mm film border, and editorial mat generator with full-resolution local browser export and no server upload.",
+          "featureList": [
+            "Minimal White photo border",
+            "Classic EXIF camera frame with automatic local EXIF metadata reading",
+            "2.39:1 Cinematic matte",
+            "35mm Film negative border",
+            "Editorial monograph mat",
+            "Frosted Glass blur border",
+            "Gallery Print exhibition frame",
+            "Original, 1:1, 4:5, 3:2, and 16:9 aspect ratios",
+            "Full-resolution lossless PNG and custom JPEG local browser export"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      ]
     }
   </script>
 
