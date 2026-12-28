@@ -1,5 +1,7 @@
 .git/
 .git/**
+.agents/
+.agents/**
 .wrangler/
 .wrangler/**
 .gitignore
