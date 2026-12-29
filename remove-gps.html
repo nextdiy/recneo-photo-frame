@@ -161,36 +161,111 @@
 <body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
 
   <!-- NAVIGATION -->
-  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
-      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+  <!-- RECNEO:HEADER -->
+  <style>.nav-dropdown.is-open{opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important;}</style>
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-hairline/80">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-[68px] flex items-center justify-between">
+      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink hover:opacity-65 transition-opacity">
+        RECNEO
+      </a>
 
-      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[13px] font-normal text-muted">
-        <a href="/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">Photo Frame</a>
-        <a href="/combine-photos" class="hover:text-ink transition-colors whitespace-nowrap">Combine Photos</a>
-        <a href="/split-image" class="hover:text-ink transition-colors whitespace-nowrap">Split Image</a>
-        <a href="/remove-exif" class="text-ink font-medium whitespace-nowrap">Remove EXIF</a>
-        <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
-        <a href="/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">Redact Image</a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-muted" aria-label="Primary">
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 hover:text-ink py-1 transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>Photo Frame</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-3 z-50 w-[300px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/photo-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">All Photo Frames</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Minimal white, gallery mat, EXIF, film &amp; frosted glass</div>
+              </a>
+              <a href="/white-border" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">White Border for Instagram</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Pad photos to 3:4, 4:5, or 1:1 with zero cropping</div>
+              </a>
+              <a href="/exif-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Camera EXIF Frame</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Print camera model, focal length, aperture &amp; ISO</div>
+              </a>
+              <a href="/film-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">35mm Film Border</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Classic analog sprocket margins &amp; frame numbering</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/combine-photos" class="hover:text-ink py-1 transition-colors whitespace-nowrap">Combine Photos</a>
+        <a href="/split-image" class="hover:text-ink py-1 transition-colors whitespace-nowrap">Split Image</a>
+
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 text-ink font-medium py-1 border-b border-ink transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>EXIF &amp; Privacy</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute right-0 top-full pt-3 z-50 w-[316px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/remove-exif" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Remove EXIF</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Batch strip GPS, camera &amp; device metadata losslessly</div>
+              </a>
+              <a href="/remove-gps" class="block px-4 py-2.5 bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Remove Location &amp; GPS</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Clear GPS coordinates while keeping camera EXIF</div>
+              </a>
+              <a href="/ai-metadata-remover" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">AI Metadata &amp; C2PA Remover</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Strip C2PA, Instagram AI labels, PNG prompts &amp; NAI stealth</div>
+              </a>
+              <a href="/exif-editor" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">EXIF Editor &amp; Viewer</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Inspect and edit camera, lens, date &amp; GPS tags locally</div>
+              </a>
+              <a href="/redact-image" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Redact &amp; Censor Image</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Black out, blur, or pixelate sensitive areas in screenshots</div>
+              </a>
+            </div>
+          </div>
+        </div>
       </nav>
 
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+      <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-ink" aria-label="Menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-6">
-      <div class="flex flex-col space-y-2 text-[15px] font-light">
-        <a href="/" class="py-2 text-left text-muted hover:text-ink">Home</a>
-        <a href="/photo-frame" class="py-2 text-left text-muted hover:text-ink">Photo Frame</a>
-        <a href="/combine-photos" class="py-2 text-left text-muted hover:text-ink">Combine Photos</a>
-        <a href="/split-image" class="py-2 text-left text-muted hover:text-ink">Split Image</a>
-        <a href="/remove-exif" class="py-2 text-left text-ink font-normal">Remove EXIF</a>
-        <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
-        <a href="/redact-image" class="py-2 text-left text-muted hover:text-ink">Redact Image</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-5 max-h-[82vh] overflow-y-auto">
+      <div class="flex flex-col space-y-4 text-[14px] font-light">
+        <div class="flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">Photo Studio</div>
+          <a href="/photo-frame" class="py-1.5 text-left text-muted hover:text-ink">Photo Frame</a>
+          <a href="/white-border" class="py-1.5 text-left text-muted hover:text-ink">White Border</a>
+          <a href="/exif-frame" class="py-1.5 text-left text-muted hover:text-ink">Camera EXIF Frame</a>
+          <a href="/film-frame" class="py-1.5 text-left text-muted hover:text-ink">35mm Film Border</a>
+          <a href="/combine-photos" class="py-1.5 text-left text-muted hover:text-ink">Combine Photos</a>
+          <a href="/split-image" class="py-1.5 text-left text-muted hover:text-ink">Split Image</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">EXIF &amp; Privacy</div>
+          <a href="/remove-exif" class="py-1.5 text-left text-muted hover:text-ink">Remove EXIF</a>
+          <a href="/remove-gps" class="py-1.5 text-left text-ink font-normal">Remove GPS</a>
+          <a href="/ai-metadata-remover" class="py-1.5 text-left text-muted hover:text-ink">AI Metadata Remover</a>
+          <a href="/exif-editor" class="py-1.5 text-left text-muted hover:text-ink">EXIF Editor</a>
+          <a href="/redact-image" class="py-1.5 text-left text-muted hover:text-ink">Redact Image</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex items-center gap-4 text-[12px] font-mono text-muted">
+          <span class="text-ink">EN</span>
+          <a href="/ja/remove-gps" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <a href="/ko/remove-gps" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
       </div>
     </div>
   </header>
+  <script>(function(){if(window.__recneoToggleNav)return;window.__recneoToggleNav=function(btn){var dd=btn.parentElement.querySelector('.nav-dropdown');var open=dd&&dd.classList.contains('is-open');document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});if(dd&&!open)dd.classList.add('is-open');};document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd-wrap')){document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});}});})();</script>
+  <!-- /RECNEO:HEADER -->
 
   <!-- MAIN WORKSPACE -->
   <main class="bg-white min-h-screen">
@@ -377,6 +452,7 @@
   </main>
 
   <!-- FOOTER -->
+  <!-- RECNEO:FOOTER -->
   <footer class="bg-white border-t border-hairline text-[13px]">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
@@ -385,12 +461,12 @@
           <div class="text-[13px] font-light text-muted max-w-xs">Make every frame yours. Privacy-first local browser photography tools.</div>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Frame</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Studio</div>
           <ul class="space-y-2.5 text-muted font-light">
-            <li><a href="/photo-frame" class="block text-left hover:text-ink transition-colors">All Frames</a></li>
-            <li><a href="/white-border" class="block text-left hover:text-ink transition-colors">White Border</a></li>
-            <li><a href="/exif-frame" class="block text-left hover:text-ink transition-colors">Camera EXIF Frame</a></li>
-            <li><a href="/film-frame" class="block text-left hover:text-ink transition-colors">35mm Film Border</a></li>
+            <li><a href="/photo-frame" class="hover:text-ink transition-colors">Photo Frame</a></li>
+            <li><a href="/white-border" class="hover:text-ink transition-colors">White Border</a></li>
+            <li><a href="/exif-frame" class="hover:text-ink transition-colors">Camera EXIF Frame</a></li>
+            <li><a href="/film-frame" class="hover:text-ink transition-colors">35mm Film Border</a></li>
             <li><a href="/combine-photos" class="hover:text-ink transition-colors">Combine Photos</a></li>
             <li><a href="/split-image" class="hover:text-ink transition-colors">Split Image</a></li>
           </ul>
@@ -398,9 +474,10 @@
         <div class="space-y-3">
           <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF &amp; Privacy</div>
           <ul class="space-y-2.5 text-muted font-light">
-            <li><a href="/remove-exif" class="block text-left hover:text-ink transition-colors">Remove EXIF</a></li>
-            <li><a href="/remove-gps" class="block text-left text-ink font-normal">Remove GPS</a></li>
-            <li><a href="/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF Editor</a></li>
+            <li><a href="/remove-exif" class="hover:text-ink transition-colors">Remove EXIF</a></li>
+            <li><a href="/remove-gps" class="text-ink font-normal">Remove GPS</a></li>
+            <li><a href="/ai-metadata-remover" class="hover:text-ink transition-colors">AI Metadata Remover</a></li>
+            <li><a href="/exif-editor" class="hover:text-ink transition-colors">EXIF Editor</a></li>
             <li><a href="/redact-image" class="hover:text-ink transition-colors">Redact Image</a></li>
           </ul>
         </div>
@@ -417,6 +494,7 @@
       </div>
     </div>
   </footer>
+  <!-- /RECNEO:FOOTER -->
 
   <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
 

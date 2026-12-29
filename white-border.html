@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Add White Border to Photo for Instagram (4:5, 1:1) — Recneo</title>
-  <meta name="description" content="Free online white border maker for Instagram and photos. Pad landscape or portrait shots to 4:5, 1:1, or Original without cropping—100% local, no upload." />
+  <title>Add White Border to Photo for Instagram (3:4, 4:5, 1:1) — Recneo</title>
+  <meta name="description" content="Free online white border maker for Instagram and photos. Pad landscape or portrait shots to 3:4, 4:5, 1:1, or Original without cropping—100% local, no upload." />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href="https://recneo.com/white-border" />
@@ -16,13 +16,13 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Recneo" />
-  <meta property="og:title" content="Add White Border to Photo for Instagram (4:5, 1:1) — Recneo" />
-  <meta property="og:description" content="Add clean white borders to photos for Instagram (4:5, 1:1, 3:4, 9:16, or Original) locally in your browser—no cropping, no sign-up, full-resolution export." />
+  <meta property="og:title" content="Add White Border to Photo for Instagram (3:4, 4:5, 1:1) — Recneo" />
+  <meta property="og:description" content="Add clean white borders to photos for Instagram (3:4, 4:5, 1:1, 9:16, or Original) locally in your browser—no cropping, no sign-up, full-resolution export." />
   <meta property="og:url" content="https://recneo.com/white-border" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Add White Border to Photo for Instagram (4:5, 1:1) — Recneo" />
-  <meta name="twitter:description" content="Free browser white border tool for Instagram &amp; galleries—pad any photo to 4:5 or 1:1 without cropping or uploading." />
+  <meta name="twitter:title" content="Add White Border to Photo for Instagram (3:4, 4:5, 1:1) — Recneo" />
+  <meta name="twitter:description" content="Free browser white border tool for Instagram &amp; galleries—pad any photo to 3:4, 4:5, or 1:1 without cropping or uploading." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
 
   <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
@@ -67,7 +67,7 @@
             "name": "What is the best white border aspect ratio for Instagram posts and carousels?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "4:5 is the tallest standard feed ratio on Instagram and gives both horizontal 3:2 photos and vertical shots consistent visual breathing room in a single carousel. Use 1:1 for classic square grids or 9:16 for Instagram Stories."
+              "text": "4:5 is the tallest standard feed ratio on Instagram, while 3:4 matches Instagram's modern profile grid so horizontal 3:2 photos and vertical shots keep clean, uniform breathing room without side cropping. Use 1:1 for classic squares or 9:16 for Instagram Stories."
             }
           },
           {
@@ -171,36 +171,111 @@
 <body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
 
   <!-- NAVIGATION -->
-  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
-      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+  <!-- RECNEO:HEADER -->
+  <style>.nav-dropdown.is-open{opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important;}</style>
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-hairline/80">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-[68px] flex items-center justify-between">
+      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink hover:opacity-65 transition-opacity">
+        RECNEO
+      </a>
 
-      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[13px] font-normal text-muted">
-        <a href="/photo-frame" class="text-ink font-medium whitespace-nowrap">Photo Frame</a>
-        <a href="/combine-photos" class="hover:text-ink transition-colors whitespace-nowrap">Combine Photos</a>
-        <a href="/split-image" class="hover:text-ink transition-colors whitespace-nowrap">Split Image</a>
-        <a href="/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">Remove EXIF</a>
-        <a href="/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF Editor</a>
-        <a href="/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">Redact Image</a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-muted" aria-label="Primary">
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 text-ink font-medium py-1 border-b border-ink transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>Photo Frame</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-3 z-50 w-[300px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/photo-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">All Photo Frames</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Minimal white, gallery mat, EXIF, film &amp; frosted glass</div>
+              </a>
+              <a href="/white-border" class="block px-4 py-2.5 bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">White Border for Instagram</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Pad photos to 3:4, 4:5, or 1:1 with zero cropping</div>
+              </a>
+              <a href="/exif-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Camera EXIF Frame</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Print camera model, focal length, aperture &amp; ISO</div>
+              </a>
+              <a href="/film-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">35mm Film Border</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Classic analog sprocket margins &amp; frame numbering</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/combine-photos" class="hover:text-ink py-1 transition-colors whitespace-nowrap">Combine Photos</a>
+        <a href="/split-image" class="hover:text-ink py-1 transition-colors whitespace-nowrap">Split Image</a>
+
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 hover:text-ink py-1 transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>EXIF &amp; Privacy</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute right-0 top-full pt-3 z-50 w-[316px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/remove-exif" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Remove EXIF</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Batch strip GPS, camera &amp; device metadata losslessly</div>
+              </a>
+              <a href="/remove-gps" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Remove Location &amp; GPS</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Clear GPS coordinates while keeping camera EXIF</div>
+              </a>
+              <a href="/ai-metadata-remover" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">AI Metadata &amp; C2PA Remover</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Strip C2PA, Instagram AI labels, PNG prompts &amp; NAI stealth</div>
+              </a>
+              <a href="/exif-editor" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">EXIF Editor &amp; Viewer</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Inspect and edit camera, lens, date &amp; GPS tags locally</div>
+              </a>
+              <a href="/redact-image" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Redact &amp; Censor Image</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Black out, blur, or pixelate sensitive areas in screenshots</div>
+              </a>
+            </div>
+          </div>
+        </div>
       </nav>
 
-      <button onclick="toggleMobileMenu()" class="md:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+      <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-ink" aria-label="Menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-6">
-      <div class="flex flex-col space-y-2 text-[15px] font-light">
-        <a href="/" class="py-2 text-left text-muted hover:text-ink">Home</a>
-        <a href="/photo-frame" class="py-2 text-left text-ink font-normal">Photo Frame</a>
-        <a href="/combine-photos" class="py-2 text-left text-muted hover:text-ink">Combine Photos</a>
-        <a href="/split-image" class="py-2 text-left text-muted hover:text-ink">Split Image</a>
-        <a href="/remove-exif" class="py-2 text-left text-muted hover:text-ink">Remove EXIF</a>
-        <a href="/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF Editor</a>
-        <a href="/redact-image" class="py-2 text-left text-muted hover:text-ink">Redact Image</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-5 max-h-[82vh] overflow-y-auto">
+      <div class="flex flex-col space-y-4 text-[14px] font-light">
+        <div class="flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">Photo Studio</div>
+          <a href="/photo-frame" class="py-1.5 text-left text-muted hover:text-ink">Photo Frame</a>
+          <a href="/white-border" class="py-1.5 text-left text-ink font-normal">White Border</a>
+          <a href="/exif-frame" class="py-1.5 text-left text-muted hover:text-ink">Camera EXIF Frame</a>
+          <a href="/film-frame" class="py-1.5 text-left text-muted hover:text-ink">35mm Film Border</a>
+          <a href="/combine-photos" class="py-1.5 text-left text-muted hover:text-ink">Combine Photos</a>
+          <a href="/split-image" class="py-1.5 text-left text-muted hover:text-ink">Split Image</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">EXIF &amp; Privacy</div>
+          <a href="/remove-exif" class="py-1.5 text-left text-muted hover:text-ink">Remove EXIF</a>
+          <a href="/remove-gps" class="py-1.5 text-left text-muted hover:text-ink">Remove GPS</a>
+          <a href="/ai-metadata-remover" class="py-1.5 text-left text-muted hover:text-ink">AI Metadata Remover</a>
+          <a href="/exif-editor" class="py-1.5 text-left text-muted hover:text-ink">EXIF Editor</a>
+          <a href="/redact-image" class="py-1.5 text-left text-muted hover:text-ink">Redact Image</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex items-center gap-4 text-[12px] font-mono text-muted">
+          <span class="text-ink">EN</span>
+          <a href="/ja/white-border" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <a href="/ko/white-border" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
       </div>
     </div>
   </header>
+  <script>(function(){if(window.__recneoToggleNav)return;window.__recneoToggleNav=function(btn){var dd=btn.parentElement.querySelector('.nav-dropdown');var open=dd&&dd.classList.contains('is-open');document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});if(dd&&!open)dd.classList.add('is-open');};document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd-wrap')){document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});}});})();</script>
+  <!-- /RECNEO:HEADER -->
 
   <!-- MAIN WORKSPACE -->
   <main class="bg-white min-h-screen">
@@ -208,9 +283,9 @@
       <div class="mb-4 pb-3 border-b border-hairline/70 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h1 class="text-[20px] sm:text-[24px] font-light tracking-tight text-ink">Add White Border to Photo for Instagram</h1>
-          <p class="text-[13px] font-light text-muted mt-0.5">Pad any photo into a clean 4:5, 1:1, or Original white border without cropping—100% local in your browser, full resolution.</p>
+          <p class="text-[13px] font-light text-muted mt-0.5">Pad any photo into a clean 3:4, 4:5, 1:1, or Original white border without cropping—100% local in your browser, full resolution.</p>
         </div>
-        <p class="text-[11px] font-mono text-muted">4:5 &amp; 1:1 No-Crop · Zero upload · Full-res PNG/JPEG</p>
+        <p class="text-[11px] font-mono text-muted">3:4, 4:5 &amp; 1:1 No-Crop · Zero upload · Full-res PNG/JPEG</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -422,7 +497,7 @@
                 <span>What is the best white border aspect ratio for Instagram posts and carousels?</span>
                 <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               </summary>
-              <p class="text-[13px] font-light text-muted mt-3">4:5 is the tallest standard feed ratio on Instagram and gives both horizontal 3:2 photos and vertical shots consistent visual breathing room in a single carousel. Use 1:1 for classic square grids or 9:16 for Instagram Stories.</p>
+              <p class="text-[13px] font-light text-muted mt-3">4:5 is the tallest standard feed ratio on Instagram, while 3:4 matches Instagram's modern profile grid so horizontal 3:2 photos and vertical shots keep clean, uniform breathing room without side cropping. Use 1:1 for classic squares or 9:16 for Instagram Stories.</p>
             </details>
             <details class="py-4 group">
               <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
@@ -459,6 +534,7 @@
   </main>
 
   <!-- FOOTER -->
+  <!-- RECNEO:FOOTER -->
   <footer class="bg-white border-t border-hairline text-[13px]">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
@@ -467,12 +543,12 @@
           <div class="text-[13px] font-light text-muted max-w-xs">Make every frame yours. Privacy-first local browser photography tools.</div>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Frame</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Studio</div>
           <ul class="space-y-2.5 text-muted font-light">
-            <li><a href="/photo-frame" class="block text-left hover:text-ink transition-colors">All Frames</a></li>
-            <li><a href="/white-border" class="block text-left text-ink font-normal">White Border</a></li>
-            <li><a href="/exif-frame" class="block text-left hover:text-ink transition-colors">Camera EXIF Frame</a></li>
-            <li><a href="/film-frame" class="block text-left hover:text-ink transition-colors">35mm Film Border</a></li>
+            <li><a href="/photo-frame" class="hover:text-ink transition-colors">Photo Frame</a></li>
+            <li><a href="/white-border" class="text-ink font-normal">White Border</a></li>
+            <li><a href="/exif-frame" class="hover:text-ink transition-colors">Camera EXIF Frame</a></li>
+            <li><a href="/film-frame" class="hover:text-ink transition-colors">35mm Film Border</a></li>
             <li><a href="/combine-photos" class="hover:text-ink transition-colors">Combine Photos</a></li>
             <li><a href="/split-image" class="hover:text-ink transition-colors">Split Image</a></li>
           </ul>
@@ -480,9 +556,10 @@
         <div class="space-y-3">
           <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF &amp; Privacy</div>
           <ul class="space-y-2.5 text-muted font-light">
-            <li><a href="/remove-exif" class="block text-left hover:text-ink transition-colors">Remove EXIF</a></li>
-            <li><a href="/remove-gps" class="block text-left hover:text-ink transition-colors">Remove GPS</a></li>
-            <li><a href="/exif-editor" class="block text-left hover:text-ink transition-colors">EXIF Editor</a></li>
+            <li><a href="/remove-exif" class="hover:text-ink transition-colors">Remove EXIF</a></li>
+            <li><a href="/remove-gps" class="hover:text-ink transition-colors">Remove GPS</a></li>
+            <li><a href="/ai-metadata-remover" class="hover:text-ink transition-colors">AI Metadata Remover</a></li>
+            <li><a href="/exif-editor" class="hover:text-ink transition-colors">EXIF Editor</a></li>
             <li><a href="/redact-image" class="hover:text-ink transition-colors">Redact Image</a></li>
           </ul>
         </div>
@@ -499,6 +576,7 @@
       </div>
     </div>
   </footer>
+  <!-- /RECNEO:FOOTER -->
 
   <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
 

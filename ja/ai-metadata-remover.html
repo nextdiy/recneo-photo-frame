@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI画像メタデータ・C2PA確認＆削除ツール（無料・ローカル処理）| Recneo</title>
+  <meta name="description" content="AI画像のメタデータ・C2PA Content Credentials・IPTC AIタグ・PNGプロンプト（Stable Diffusion / ComfyUI / NovelAIステルス）をブラウザ内で無料確認＆無劣化削除。サーバー送信なし・一括ZIP対応。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/ja/ai-metadata-remover" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/ai-metadata-remover" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/ai-metadata-remover" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/ai-metadata-remover" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/ai-metadata-remover" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="AI画像メタデータ・C2PA確認＆削除ツール（無料・ローカル処理）| Recneo" />
+  <meta property="og:description" content="C2PA署名・IPTC AIタグ・PNGプロンプト（ComfyUI/SD）・NovelAIステルス情報を100%ブラウザ内で確認・コピー・一括削除。" />
+  <meta property="og:url" content="https://recneo.com/ja/ai-metadata-remover" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI画像メタデータ・C2PA確認＆削除ツール（無料・ローカル処理）| Recneo" />
+  <meta name="twitter:description" content="PNGメタデータ確認・C2PA削除・NovelAIステルス情報消去をサーバー送信なしで完結。" />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&h=630&q=85" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Recneo AI画像メタデータ・C2PA確認＆削除ツール",
+        "url": "https://recneo.com/ja/ai-metadata-remover",
+        "inLanguage": "ja",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+        "browserRequirements": "File API対応のモダンブラウザが必要です。",
+        "description": "C2PA Content Credentials（JPEG APP11・PNG caBX・WebP C2PA）、IPTC DigitalSourceType AIタグ、Stable Diffusion・ComfyUI・MidjourneyのPNGプロンプト、NovelAIアルファチャンネルステルス情報をブラウザ内で安全に確認・無劣化削除できる無料ローカルツール。",
+        "featureList": [
+          "C2PA Content Credentials（JPEG APP11 / PNG caBX / WebP C2PA）の検出と無劣化バイナリ削除",
+          "Instagramの「AI情報」誤付与の原因となるIPTC DigitalSourceType・XMP AIタグの検出と削除",
+          "PNGメタデータ（tEXt・iTXt・zTXt）・Stable Diffusion・ComfyUI・NovelAIプロンプトの閲覧＆コピー",
+          "NovelAIアルファチャンネル隠蔽メタデータ（stealth_pnginfo / stealth_pngcomp）の読み取りと完全消去",
+          "カメラEXIFを残したままAI/C2PAタグだけを削除できる選択オプション",
+          "100%ブラウザ内ローカル処理・サーバー送信なし・複数画像の一括ZIP保存対応"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "画質を落とさずにAI画像のメタデータやC2PA情報を削除できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。JPEG・PNG・WebP画像をドロップして「削除して保存」を押すだけで、C2PAブロック・IPTC/XMP AIタグ・PNGテキストチャンクだけをバイナリレベルで取り除きます。ピクセルデータやICCカラープロファイルには一切触れないため、画質劣化ゼロで処理できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "自分で撮影した写真にInstagramの「AI情報」ラベルが付くのはなぜですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Photoshopの生成塗りつぶし・削除ツールやLightroomのAIノイズ除去などを実写写真に使うと、ファイル内にIPTC DigitalSourceType（compositeWithTrainedAlgorithmicMedia）やC2PA編集履歴が書き込まれます。SNSがこれらのタグを読み取って「AI情報」ラベルを自動付与するため、投稿前にAI/C2PAメタデータを取り除くことで意図しない誤表示を防げます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "どのAIツールやC2PA形式のメタデータ確認・削除に対応していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ChatGPT（OpenAI）・Adobe Firefly・Photoshop・Google AIなどが付与するC2PA（JPEG APP11 / PNG caBX / WebP C2PA）のほか、IPTC DigitalSourceType・XMP・Stable Diffusion（A1111/Forge）・ComfyUIのPNG/WebPワークフロー・Midjourney・NovelAIのステルス情報まで幅広く検出・削除できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "削除する前にPNGメタデータやComfyUI・Stable Diffusionのプロンプトを確認できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。画像を読み込むとすぐにPNGのtEXt・iTXt・圧縮zTXtやEXIF UserComment、ComfyUIのノードJSON、NovelAIステルス情報をローカルで解析します。「詳細」を開くとプロンプト・ネガティブプロンプト・モデル・シード値・ステップ数を確認してワンクリックでコピーできます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "NovelAIのステルス情報（stealth_pnginfo / stealth_pngcomp）とは何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NovelAIは通常のPNGテキストチャンクに加えて、画像ピクセルのアルファチャンネル最下位ビット（LSB）にプロンプト情報を埋め込みます。通常のEXIF削除ツールでは消せませんが、Recneoでは「NovelAIステルス情報を消去」をオンにすることでRGB色味を変えずにアルファ値を255へリセットし、完全に消去できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "カメラのEXIF情報（機種・F値・ISO）は残したまま、AIタグとC2PAだけ消せますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。右側の削除オプションで「カメラEXIF・GPSも削除」のチェックを外すだけで、カメラ機種・レンズ・露出設定を保持したままC2PA署名・IPTC/XMPのAIタグ・プロンプトチャンクだけを取り除けます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "複数枚のAI画像メタデータをまとめて一括削除できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。複数のJPEG・PNG・WebP画像をまとめて選択またはドロップし、「削除してZIP保存」をクリックするだけで、すべての画像をブラウザ内で一括クリーニング＆再検証して1つのZIPファイルにまとめてダウンロードできます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "画像やプロンプトが外部サーバーにアップロードされることはありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。C2PA解析・PNGプロンプト読み取り・ステルス検出・メタデータ削除まですべてお使いのブラウザ内でローカル処理されます。作品データや非公開プロンプトがサーバーへ送信されることは一切ありません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "対応している画像形式と端末（iPhone・Android・PC）を教えてください。",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPEG・PNG・WebPの無劣化バイナリ処理に対応しており、macOS・Windows・iPhone（Safari）・Android（Chrome）からアプリ不要で利用できます。SafariではiPhoneのHEIC写真も読み込み、クリーンなPNGとして保存できます。"
+            }
+          }
+        ]
+      }
+    ]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background-color: #0E0E0E; color: #FFFFFF; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- RECNEO:HEADER -->
+  <style>.nav-dropdown.is-open{opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important;}</style>
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-hairline/80">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-[68px] flex items-center justify-between">
+      <a href="/ja/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink hover:opacity-65 transition-opacity">
+        RECNEO
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-muted" aria-label="メインナビゲーション">
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 hover:text-ink py-1 transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>フォトフレーム</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-3 z-50 w-[300px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/ja/photo-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">すべてのフォトフレーム</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">白枠・ギャラリーマット・EXIF・フィルム・すりガラス</div>
+              </a>
+              <a href="/ja/white-border" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">白枠・インスタ余白追加</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">3:4・4:5・1:1へ切り抜きなしで美しい白枠を追加</div>
+              </a>
+              <a href="/ja/exif-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">カメラEXIFフレーム</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">機種名・焦点距離・F値・シャッター速度・ISOを自動印字</div>
+              </a>
+              <a href="/ja/film-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">35mmフィルム枠</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">パーフォレーションとコマ番号付きのアナログフィルム風</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/ja/combine-photos" class="hover:text-ink py-1 transition-colors whitespace-nowrap">画像結合</a>
+        <a href="/ja/split-image" class="hover:text-ink py-1 transition-colors whitespace-nowrap">画像分割</a>
+
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 text-ink font-medium py-1 border-b border-ink transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>EXIF・プライバシー</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute right-0 top-full pt-3 z-50 w-[316px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/ja/remove-exif" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">EXIF削除（一括無劣化）</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">GPS位置情報・カメラ情報・撮影日時をまとめて削除</div>
+              </a>
+              <a href="/ja/remove-gps" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">位置情報・GPSのみ削除</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">カメラ設定を残したままGPS座標だけを安全に消去</div>
+              </a>
+              <a href="/ja/ai-metadata-remover" class="block px-4 py-2.5 bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">AIメタデータ・C2PA確認＆削除</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">C2PA・IPTC AIタグ・PNGプロンプト・NAIステルスを確認＆削除</div>
+              </a>
+              <a href="/ja/exif-editor" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">EXIF確認・編集</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">カメラ・レンズ・撮影日時・GPS情報をブラウザで閲覧・編集</div>
+              </a>
+              <a href="/ja/redact-image" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">画像モザイク・黒塗り</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">スクショや写真の個人情報・顔・文字をローカルで隠す</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-5 max-h-[82vh] overflow-y-auto">
+      <div class="flex flex-col space-y-4 text-[14px] font-light">
+        <div class="flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">フォトフレーム・編集</div>
+          <a href="/ja/photo-frame" class="py-1.5 text-left text-muted hover:text-ink">フォトフレーム</a>
+          <a href="/ja/white-border" class="py-1.5 text-left text-muted hover:text-ink">白枠追加</a>
+          <a href="/ja/exif-frame" class="py-1.5 text-left text-muted hover:text-ink">EXIFフレーム</a>
+          <a href="/ja/film-frame" class="py-1.5 text-left text-muted hover:text-ink">35mmフィルム枠</a>
+          <a href="/ja/combine-photos" class="py-1.5 text-left text-muted hover:text-ink">画像結合</a>
+          <a href="/ja/split-image" class="py-1.5 text-left text-muted hover:text-ink">画像分割</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">EXIF・プライバシー</div>
+          <a href="/ja/remove-exif" class="py-1.5 text-left text-muted hover:text-ink">EXIF削除</a>
+          <a href="/ja/remove-gps" class="py-1.5 text-left text-muted hover:text-ink">位置情報・GPS削除</a>
+          <a href="/ja/ai-metadata-remover" class="py-1.5 text-left text-ink font-normal">AIメタデータ・C2PA削除</a>
+          <a href="/ja/exif-editor" class="py-1.5 text-left text-muted hover:text-ink">EXIF確認・編集</a>
+          <a href="/ja/redact-image" class="py-1.5 text-left text-muted hover:text-ink">モザイク・黒塗り</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex items-center gap-4 text-[12px] font-mono text-muted">
+          <a href="/ai-metadata-remover" hreflang="en" class="hover:text-ink transition-colors">EN</a>
+          <span class="text-ink">日本語</span>
+          <a href="/ko/ai-metadata-remover" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <script>(function(){if(window.__recneoToggleNav)return;window.__recneoToggleNav=function(btn){var dd=btn.parentElement.querySelector('.nav-dropdown');var open=dd&&dd.classList.contains('is-open');document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});if(dd&&!open)dd.classList.add('is-open');};document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd-wrap')){document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});}});})();</script>
+  <!-- /RECNEO:HEADER -->
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 pb-14 lg:pt-8 lg:pb-20">
+      <div class="mb-6 pb-4 border-b border-hairline/80 flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h1 class="text-[22px] sm:text-[26px] font-light tracking-tight text-ink">AI画像メタデータ・C2PA確認＆削除ツール</h1>
+          <p class="text-[13px] font-light text-muted mt-1">C2PA署名・IPTC AIタグ・PNGプロンプト（Stable Diffusion / ComfyUI）・NovelAIステルス情報をブラウザ内で安全に確認＆削除。</p>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-mono text-muted">
+          <span>サーバー送信なし</span>
+          <span>·</span>
+          <span>無劣化 C2PA / PNG / JPEG / WebP</span>
+          <span>·</span>
+          <span>一括ZIP</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <div
+            id="ai-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[420px] p-8 flex items-center justify-center text-center"
+          >
+            <input id="ai-files" type="file" accept="image/*" multiple onchange="handleFiles(this.files)" class="hidden" />
+
+            <div id="ai-drop-empty" class="max-w-md mx-auto space-y-5">
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">AI画像や写真をドロップ、または <kbd class="px-1.5 py-0.5 text-[13px] font-mono bg-white border border-hairline">⌘V</kbd> で貼り付け</p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <label for="ai-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>画像を選択</span>
+                </label>
+                <button type="button" onclick="loadDemoAiImage()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  デモで試す
+                </button>
+              </div>
+            </div>
+
+            <div id="ai-drop-compact" class="hidden w-full flex flex-wrap items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <label for="ai-files" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-ink text-ink hover:bg-ink hover:text-white text-[12px] tracking-wide cursor-pointer transition-colors shrink-0">
+                  <span>+ 画像を追加</span>
+                </label>
+                <span class="text-[12px] font-light text-muted truncate">またはここにドラッグ＆ドロップ</span>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-muted hidden sm:inline">100% ローカル処理 · 送信なし</span>
+            </div>
+          </div>
+
+          <div id="ai-queue-bar" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-4 border-b border-hairline">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono">
+                <span id="ai-count" class="text-ink">0 枚</span>
+                <span id="ai-flag-alert" class="hidden text-amber-700">AI / C2PA 検出</span>
+                <span id="ai-saved-bytes" class="hidden text-emerald-700"></span>
+              </div>
+              <button type="button" onclick="clearQueue()" class="sm:hidden shrink-0 text-[12px] font-mono text-muted hover:text-ink transition-colors">
+                リセット
+              </button>
+            </div>
+            <div class="w-full sm:w-auto flex items-stretch sm:items-center gap-2.5 sm:gap-4">
+              <label for="ai-files" class="sm:hidden shrink-0 px-3.5 py-3 bg-white border border-ink text-ink hover:bg-ink hover:text-white inline-flex items-center justify-center gap-1.5 text-[12px] tracking-wide whitespace-nowrap cursor-pointer transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                <span>追加</span>
+              </label>
+              <button type="button" onclick="clearQueue()" class="hidden sm:inline text-[12px] font-mono text-muted hover:text-ink transition-colors">
+                リセット
+              </button>
+              <button id="ai-primary-btn" type="button" onclick="handlePrimaryAction()" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 bg-ink text-white text-[13px] sm:text-[12px] tracking-wide hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span id="ai-primary-label">削除して保存</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="ai-list" class="divide-y divide-hairline border-b border-hairline hidden"></div>
+        </div>
+
+        <aside class="lg:col-span-4 lg:pl-4 space-y-6">
+          <div class="border border-hairline p-6 space-y-4">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">削除オプション</div>
+
+            <div class="space-y-3 text-[13px]">
+              <label class="flex items-start justify-between gap-3 cursor-pointer">
+                <div>
+                  <span class="text-ink block">C2PAコンテンツ認証を削除</span>
+                  <span class="font-mono text-[10px] text-muted">JPEG APP11 · PNG caBX · WebP C2PA</span>
+                </div>
+                <input id="opt-c2pa" type="checkbox" checked onchange="onOptionChange()" class="mt-0.5 w-4 h-4 accent-ink shrink-0" />
+              </label>
+
+              <label class="flex items-start justify-between gap-3 cursor-pointer">
+                <div>
+                  <span class="text-ink block">IPTC・XMPのAIタグを削除</span>
+                  <span class="font-mono text-[10px] text-muted">DigitalSourceType · インスタAI情報</span>
+                </div>
+                <input id="opt-xmp-iptc" type="checkbox" checked onchange="onOptionChange()" class="mt-0.5 w-4 h-4 accent-ink shrink-0" />
+              </label>
+
+              <label class="flex items-start justify-between gap-3 cursor-pointer">
+                <div>
+                  <span class="text-ink block">PNGプロンプト・ワークフロー削除</span>
+                  <span class="font-mono text-[10px] text-muted">SD / ComfyUI / NAI tEXt · iTXt · zTXt</span>
+                </div>
+                <input id="opt-prompts" type="checkbox" checked onchange="onOptionChange()" class="mt-0.5 w-4 h-4 accent-ink shrink-0" />
+              </label>
+
+              <label class="flex items-start justify-between gap-3 cursor-pointer">
+                <div>
+                  <span class="text-ink block">NovelAIステルス情報を消去</span>
+                  <span class="font-mono text-[10px] text-muted">Alpha LSB stealth_pnginfo / pngcomp</span>
+                </div>
+                <input id="opt-stealth" type="checkbox" checked onchange="onOptionChange()" class="mt-0.5 w-4 h-4 accent-ink shrink-0" />
+              </label>
+
+              <div class="pt-2 border-t border-hairline">
+                <label class="flex items-start justify-between gap-3 cursor-pointer">
+                  <div>
+                    <span class="text-ink block">カメラEXIF・GPSも削除</span>
+                    <span class="font-mono text-[10px] text-muted">外すとカメラ機種・露出設定を保持</span>
+                  </div>
+                  <input id="opt-exif" type="checkbox" checked onchange="onOptionChange()" class="mt-0.5 w-4 h-4 accent-ink shrink-0" />
+                </label>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-hairline text-[12px] font-light text-muted leading-relaxed">
+              <strong class="font-normal text-ink">標準で無劣化：</strong>ピクセルとICCプロファイル（sRGB / Display P3）をそのまま保持します。NovelAIステルスPNGのみRGB色味を保ったままアルファ値を255へリセットします。
+            </div>
+          </div>
+
+          <div class="bg-stoneBg border border-hairline/80 p-5 space-y-2.5 text-[12px]">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-muted">関連メタデータツール</div>
+            <p class="font-light text-muted leading-relaxed">
+              位置情報だけを消したい場合は <a href="/ja/remove-gps" class="text-ink underline underline-offset-2">GPS削除</a>、カメラEXIFを編集したい場合は <a href="/ja/exif-editor" class="text-ink underline underline-offset-2">EXIF確認・編集</a>、通常写真の一括消去は <a href="/ja/remove-exif" class="text-ink underline underline-offset-2">EXIF削除</a> をご利用ください。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEO Feature Pillars -->
+    <section class="border-t border-hairline py-16 lg:py-20 bg-stoneBg/50">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">01 · C2PA削除</div>
+            <h2 class="text-[16px] font-normal text-ink">C2PAコンテンツ認証を無劣化除去</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">ChatGPT・Adobe Firefly・Photoshop・Google AIが出力するJPEG（<code class="font-mono text-[11px] text-ink">APP11</code>）・PNG（<code class="font-mono text-[11px] text-ink">caBX</code>）・WebP（<code class="font-mono text-[11px] text-ink">C2PA</code>）のC2PAブロックを再圧縮なしで除去します。</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">02 · SNS誤表示対策</div>
+            <h2 class="text-[16px] font-normal text-ink">実写写真の「AI情報」誤付与を防ぐ</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">Photoshopの生成塗りつぶしやLightroomのAIノイズ除去で付与される <code class="font-mono text-[11px] text-ink">compositeWithTrainedAlgorithmicMedia</code> を検出し、カメラEXIFを残したまま除去できます。</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">03 · PNGメタデータ確認</div>
+            <h2 class="text-[16px] font-normal text-ink">SD・ComfyUI・NovelAIプロンプト閲覧</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">PNGの生成パラメータ、ComfyUIノードJSON、NovelAIのアルファチャンネルステルス情報をブラウザ上で読み取ってコピーし、公開前にクリーン化できます。</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">04 · 完全ローカル処理</div>
+            <h2 class="text-[16px] font-normal text-ink">サーバー送信ゼロで安心・高速</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">クラウド型ツールと違い、大切なイラストや非公開プロンプトが外部サーバーへ送られることはありません。解析・削除・再検証すべて端末内で完結します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works & FAQ -->
+    <section class="border-t border-hairline py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">使い方</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink leading-relaxed">
+              <li>01 — AI画像や写真をドロップ（または⌘V / Ctrl+Vで貼り付け）してC2PA・IPTC AIタグ・PNGプロンプト・NovelAIステルス情報をローカル解析します。</li>
+              <li>02 — 「詳細」からプロンプトやチャンク一覧を確認・コピーし、必要に応じてカメラEXIF保持オプションを選びます。</li>
+              <li>03 — 「削除して保存」をクリックすると無劣化でクリーニングし、0残留を再検証したうえで保存します。</li>
+            </ol>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>画質を落とさずにAI画像のメタデータやC2PA情報を削除できますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。JPEG・PNG・WebP画像をドロップして「削除して保存」を押すだけで、C2PAブロック・IPTC/XMP AIタグ・PNGテキストチャンクだけをバイナリレベルで取り除きます。ピクセルデータやICCカラープロファイルには一切触れないため、画質劣化ゼロで処理できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>自分で撮影した写真にInstagramの「AI情報」ラベルが付くのはなぜですか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">Photoshopの生成塗りつぶし・削除ツールやLightroomのAIノイズ除去などを実写写真に使うと、ファイル内にIPTC DigitalSourceType（compositeWithTrainedAlgorithmicMedia）やC2PA編集履歴が書き込まれます。SNSがこれらのタグを読み取って「AI情報」ラベルを自動付与するため、投稿前にAI/C2PAメタデータを取り除くことで意図しない誤表示を防げます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>どのAIツールやC2PA形式のメタデータ確認・削除に対応していますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">ChatGPT（OpenAI）・Adobe Firefly・Photoshop・Google AIなどが付与するC2PA（JPEG APP11 / PNG caBX / WebP C2PA）のほか、IPTC DigitalSourceType・XMP・Stable Diffusion（A1111/Forge）・ComfyUIのPNG/WebPワークフロー・Midjourney・NovelAIのステルス情報まで幅広く検出・削除できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>削除する前にPNGメタデータやComfyUI・Stable Diffusionのプロンプトを確認できますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。画像を読み込むとすぐにPNGのtEXt・iTXt・圧縮zTXtやEXIF UserComment、ComfyUIのノードJSON、NovelAIステルス情報をローカルで解析します。「詳細」を開くとプロンプト・ネガティブプロンプト・モデル・シード値・ステップ数を確認してワンクリックでコピーできます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>NovelAIのステルス情報（stealth_pnginfo / stealth_pngcomp）とは何ですか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">NovelAIは通常のPNGテキストチャンクに加えて、画像ピクセルのアルファチャンネル最下位ビット（LSB）にプロンプト情報を埋め込みます。通常のEXIF削除ツールでは消せませんが、Recneoでは「NovelAIステルス情報を消去」をオンにすることでRGB色味を変えずにアルファ値を255へリセットし、完全に消去できます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>カメラのEXIF情報（機種・F値・ISO）は残したまま、AIタグとC2PAだけ消せますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。右側の削除オプションで「カメラEXIF・GPSも削除」のチェックを外すだけで、カメラ機種・レンズ・露出設定を保持したままC2PA署名・IPTC/XMPのAIタグ・プロンプトチャンクだけを取り除けます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>複数枚のAI画像メタデータをまとめて一括削除できますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">はい。複数のJPEG・PNG・WebP画像をまとめて選択またはドロップし、「削除してZIP保存」をクリックするだけで、すべての画像をブラウザ内で一括クリーニング＆再検証して1つのZIPファイルにまとめてダウンロードできます。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>画像やプロンプトが外部サーバーにアップロードされることはありますか？</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">いいえ。C2PA解析・PNGプロンプト読み取り・ステルス検出・メタデータ削除まですべてお使いのブラウザ内でローカル処理されます。作品データや非公開プロンプトがサーバーへ送信されることは一切ありません。</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>対応している画像形式と端末（iPhone・Android・PC）を教えてください。</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3 leading-relaxed">JPEG・PNG・WebPの無劣化バイナリ処理に対応しており、macOS・Windows・iPhone（Safari）・Android（Chrome）からアプリ不要で利用できます。SafariではiPhoneのHEIC写真も読み込み、クリーンなPNGとして保存できます。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RECNEO:FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/ja/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">すべてのフレームを、あなたの表現に。サーバー送信なしのブラウザ写真ツール。</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">フォトフレーム・編集</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ja/photo-frame" class="hover:text-ink transition-colors">フォトフレーム</a></li>
+            <li><a href="/ja/white-border" class="hover:text-ink transition-colors">白枠追加</a></li>
+            <li><a href="/ja/exif-frame" class="hover:text-ink transition-colors">EXIFフレーム</a></li>
+            <li><a href="/ja/film-frame" class="hover:text-ink transition-colors">35mmフィルム枠</a></li>
+            <li><a href="/ja/combine-photos" class="hover:text-ink transition-colors">画像結合</a></li>
+            <li><a href="/ja/split-image" class="hover:text-ink transition-colors">画像分割</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF・プライバシー</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/ja/remove-exif" class="hover:text-ink transition-colors">EXIF削除</a></li>
+            <li><a href="/ja/remove-gps" class="hover:text-ink transition-colors">位置情報・GPS削除</a></li>
+            <li><a href="/ja/ai-metadata-remover" class="text-ink font-normal">AIメタデータ・C2PA削除</a></li>
+            <li><a href="/ja/exif-editor" class="hover:text-ink transition-colors">EXIF確認・編集</a></li>
+            <li><a href="/ja/redact-image" class="hover:text-ink transition-colors">モザイク・黒塗り</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <span>© Recneo</span>
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+          <span>100% ブラウザ内処理 · サーバー送信なし</span>
+          <span class="text-hairline">|</span>
+          <a href="/ai-metadata-remover" hreflang="en" class="hover:text-ink transition-colors">EN</a>
+          <span class="text-ink">日本語</span>
+          <a href="/ko/ai-metadata-remover" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- /RECNEO:FOOTER -->
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script src="/exif-engine.js"></script>
+  <script>
+    const queue = [];
+    let nextId = 1;
+    let toastTimer;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatBytes(n) {
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getCleanOptions() {
+      return {
+        stripC2pa: document.getElementById('opt-c2pa').checked,
+        stripXmp: document.getElementById('opt-xmp-iptc').checked,
+        stripIptc: document.getElementById('opt-xmp-iptc').checked,
+        stripComments: document.getElementById('opt-prompts').checked,
+        cleanStealth: document.getElementById('opt-stealth').checked,
+        stripExif: document.getElementById('opt-exif').checked
+      };
+    }
+
+    function onOptionChange() {
+      for (const item of queue) { item.cleaned = null; item.postAi = null; }
+      renderQueue();
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('ai-dropzone').classList.add('border-ink', 'bg-[#EFECE6]');
+    }
+    function handleDragLeave() {
+      document.getElementById('ai-dropzone').classList.remove('border-ink', 'bg-[#EFECE6]');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('ai-dropzone').classList.remove('border-ink', 'bg-[#EFECE6]');
+      handleFiles(e.dataTransfer.files);
+    }
+
+    async function decodeImageData(blobOrUrl) {
+      const url = typeof blobOrUrl === 'string' ? blobOrUrl : URL.createObjectURL(blobOrUrl);
+      try {
+        const img = new Image();
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0);
+        return { canvas: c, ctx, imageData: ctx.getImageData(0, 0, c.width, c.height) };
+      } finally {
+        if (typeof blobOrUrl !== 'string') URL.revokeObjectURL(url);
+      }
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+      if (!files.length) return;
+      const wasEmpty = queue.length === 0;
+      for (const file of files) {
+        const buffer = await file.arrayBuffer();
+        const format = window.RecneoExif.detectFormat(buffer);
+        const thumbUrl = URL.createObjectURL(file);
+        let imageData = null;
+        if (format === 'PNG' || format === 'WEBP') {
+          try { imageData = (await decodeImageData(thumbUrl)).imageData; } catch (_) { imageData = null; }
+        }
+        const ai = await window.RecneoExif.inspectAiMetadata(buffer, { imageData });
+        queue.push({
+          id: nextId++, name: file.name, size: buffer.byteLength, buffer, ai, thumbUrl,
+          expanded: wasEmpty && files.length === 1 && ai.aiDetected, cleaned: null, postAi: null
+        });
+      }
+      document.getElementById('ai-files').value = '';
+      renderQueue();
+      showToast(`${files.length}枚の画像をローカル解析しました。`);
+    }
+
+    async function loadDemoAiImage() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 720; canvas.height = 480;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const grad = ctx.createLinearGradient(0, 0, 720, 480);
+      grad.addColorStop(0, '#ECE8DF'); grad.addColorStop(0.55, '#CFC8BC'); grad.addColorStop(1, '#3B3936');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 720, 480);
+      ctx.fillStyle = 'rgba(255,255,255,0.68)'; ctx.fillRect(54, 54, 240, 220);
+      ctx.fillStyle = '#0E0E0E'; ctx.font = '300 24px Inter, sans-serif'; ctx.fillText('RECNEO AI DEMO', 54, 392);
+      ctx.font = '400 13px monospace'; ctx.fillStyle = '#2B2926';
+      ctx.fillText('C2PA caBX · IPTC DigitalSourceType · SD Prompt · NAI Stealth', 54, 422);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const naiJson = JSON.stringify({
+        Software: 'NovelAI',
+        Source: 'NovelAI Diffusion V4',
+        Description: 'minimalist concrete courtyard, morning sunlight, architectural photography, 35mm film grain',
+        Comment: JSON.stringify({
+          prompt: 'minimalist concrete courtyard, morning sunlight, architectural photography, 35mm film grain',
+          uc: 'lowres, blurry, watermark, text, deformed',
+          steps: 28, scale: 5.5, sampler: 'k_euler_ancestral', seed: 4092817412, width: 720, height: 480
+        })
+      });
+      window.RecneoExif.embedNovelAiStealth(imgData, naiJson);
+      ctx.putImageData(imgData, 0, 0);
+
+      const baseBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      let pngBytes = new Uint8Array(await baseBlob.arrayBuffer());
+      const enc = new TextEncoder();
+
+      const sdParams = 'minimalist concrete courtyard, morning sunlight, architectural photography, Leica 35mm lens, soft shadows\nNegative prompt: watermark, blurry, oversaturated, text, artifacts\nSteps: 28, Sampler: DPM++ 2M Karras, CFG scale: 6.5, Seed: 4092817412, Size: 720x480, Model: flux1-dev-fp8';
+      const paramsChunk = new Uint8Array(11 + enc.encode(sdParams).length);
+      paramsChunk.set(enc.encode('parameters'), 0); paramsChunk[10] = 0; paramsChunk.set(enc.encode(sdParams), 11);
+      pngBytes = window.RecneoExif.injectPngChunk(pngBytes, 'tEXt', paramsChunk);
+
+      const xmpXml = '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:iptcExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" xmp:CreatorTool="Adobe Photoshop 26.2 (Generative Fill)" iptcExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>';
+      const xmpKey = enc.encode('XML:com.adobe.xmp'); const xmpVal = enc.encode(xmpXml);
+      const itxtPayload = new Uint8Array(xmpKey.length + 5 + xmpVal.length);
+      itxtPayload.set(xmpKey, 0); itxtPayload.set(xmpVal, xmpKey.length + 5);
+      pngBytes = window.RecneoExif.injectPngChunk(pngBytes, 'iTXt', itxtPayload);
+
+      const c2paPayload = enc.encode('jumb\0\0\0\0c2pa\0claim_generator\0OpenAI / ChatGPT & Adobe Firefly\0c2pa.actions\0c2pa.created\0c2pa.edited\0http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia\0');
+      pngBytes = window.RecneoExif.injectPngChunk(pngBytes, 'caBX', c2paPayload);
+
+      const demoFile = new File([pngBytes], 'demo-ai-c2pa-prompt-stealth.png', { type: 'image/png' });
+      await handleFiles([demoFile]);
+    }
+
+    async function cleanItem(item) {
+      if (item.cleaned) return;
+      const opts = getCleanOptions();
+      const needsAlphaClean = Boolean(opts.cleanStealth && item.ai.stealth && item.ai.stealth.present && item.ai.stealth.mode === 'alpha');
+      let res = null; let cleanMethod = 'lossless';
+
+      if (needsAlphaClean) {
+        const decoded = await decodeImageData(item.thumbUrl);
+        const d = decoded.imageData.data;
+        for (let i = 3; i < d.length; i += 4) d[i] = 255;
+        decoded.ctx.putImageData(decoded.imageData, 0, 0);
+        const cleanBlob = await new Promise(r => decoded.canvas.toBlob(r, 'image/png'));
+        let cleanBytes = new Uint8Array(await cleanBlob.arrayBuffer());
+        if (!opts.stripExif && item.ai.hasExif && item.ai.fields) {
+          const rewritten = window.RecneoExif.writeImageExif(cleanBytes.buffer.slice(cleanBytes.byteOffset, cleanBytes.byteOffset + cleanBytes.byteLength), item.ai.fields);
+          if (rewritten) cleanBytes = rewritten.bytes;
+        }
+        res = { bytes: cleanBytes, mime: 'image/png', ext: 'png', lossless: true, removedBytes: Math.max(0, item.size - cleanBytes.length), removedSegments: 1 };
+        cleanMethod = 'alpha-cleaned';
+      } else {
+        res = window.RecneoExif.stripImageMetadata(item.buffer, opts);
+        if (!res) {
+          const decoded = await decodeImageData(item.thumbUrl);
+          const cleanBlob = await new Promise(r => decoded.canvas.toBlob(r, 'image/png'));
+          const cleanBuf = await cleanBlob.arrayBuffer();
+          res = { bytes: new Uint8Array(cleanBuf), mime: 'image/png', ext: 'png', lossless: false, removedBytes: Math.max(0, item.size - cleanBuf.byteLength), removedSegments: 1 };
+          cleanMethod = 're-encoded';
+        }
+      }
+
+      const base = item.name.replace(/\.[^.]+$/, '') || 'image';
+      item.cleaned = { ...res, cleanMethod, downloadName: `${base}-clean.${res.ext}` };
+
+      const cleanBuf = res.bytes.buffer.slice(res.bytes.byteOffset, res.bytes.byteOffset + res.bytes.byteLength);
+      let postImageData = null;
+      if (res.ext === 'png') {
+        try { postImageData = (await decodeImageData(new Blob([res.bytes], { type: res.mime }))).imageData; } catch (_) { postImageData = null; }
+      }
+      item.postAi = await window.RecneoExif.inspectAiMetadata(cleanBuf, { imageData: postImageData });
+    }
+
+    async function cleanSingle(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item) return;
+      await cleanItem(item); renderQueue(); downloadSingle(id);
+    }
+
+    async function handlePrimaryAction() {
+      if (!queue.length) return;
+      if (queue.some(x => !x.cleaned)) {
+        for (const item of queue) await cleanItem(item);
+        renderQueue();
+      }
+      downloadAllCleaned();
+    }
+
+    function downloadSingle(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item || !item.cleaned) return;
+      const blob = new Blob([item.cleaned.bytes], { type: item.cleaned.mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = item.cleaned.downloadName;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function downloadAllCleaned() {
+      const cleanedItems = queue.filter(x => x.cleaned);
+      if (!cleanedItems.length) return;
+      if (cleanedItems.length === 1) { downloadSingle(cleanedItems[0].id); return; }
+      const used = new Map();
+      const zipEntries = cleanedItems.map(item => {
+        let name = item.cleaned.downloadName;
+        if (used.has(name)) { const n = used.get(name) + 1; used.set(name, n); name = name.replace(/(\.[^.]+)$/, `-${n}$1`); } else { used.set(name, 1); }
+        return { name, bytes: item.cleaned.bytes };
+      });
+      const zipBlob = window.RecneoExif.createZipBlob(zipEntries);
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a'); a.href = url; a.download = `recneo-ai-clean-${cleanedItems.length}.zip`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`${cleanedItems.length}枚のクリーン画像をZIP保存しました。`);
+    }
+
+    function toggleExpand(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item) return;
+      item.expanded = !item.expanded; renderQueue();
+    }
+
+    function removeItem(id) {
+      const idx = queue.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      URL.revokeObjectURL(queue[idx].thumbUrl); queue.splice(idx, 1); renderQueue();
+    }
+
+    function clearQueue() {
+      for (const item of queue) URL.revokeObjectURL(item.thumbUrl);
+      queue.length = 0; renderQueue();
+    }
+
+    async function copyText(id, field) {
+      const item = queue.find(x => x.id === id);
+      if (!item) return;
+      const ai = item.ai;
+      const text = field === 'positive'
+        ? ((ai.promptInfo && ai.promptInfo.positive) || (ai.stealth && ai.stealth.positive) || '')
+        : ((ai.promptInfo && ai.promptInfo.raw) || (ai.stealth && ai.stealth.raw) || '');
+      if (!text) return;
+      try { await navigator.clipboard.writeText(text); showToast('クリップボードにコピーしました。'); }
+      catch (_) { showToast('コピーに失敗しました。手動で選択してください。'); }
+    }
+
+    function buildInspectorHtml(item) {
+      const ai = item.cleaned && item.postAi ? item.postAi : item.ai;
+      const isPost = Boolean(item.cleaned && item.postAi);
+
+      if (isPost && !ai.aiDetected) {
+        const preservedExif = ai.hasExif ? ' · カメラEXIF保持' : '';
+        return `
+          <div class="mt-4 p-4 bg-emerald-50/70 border border-emerald-200/80 text-[12px] font-mono text-emerald-800 flex flex-wrap items-center justify-between gap-2">
+            <span>✓ 再検証クリア: C2PA 0 · IPTC/XMP AI 0 · PNGプロンプト 0 · ステルス 0${preservedExif}</span>
+            <span>${formatBytes(item.cleaned.bytes.length)}</span>
+          </div>
+        `;
+      }
+
+      const blocks = [];
+      if (ai.c2pa && ai.c2pa.present) {
+        const actionsHtml = ai.c2pa.actions.length
+          ? `<div class="flex flex-wrap gap-1.5 mt-2">${ai.c2pa.actions.map(a => `<span class="px-1.5 py-0.5 bg-white border border-hairline text-[10px] font-mono text-muted">${escapeHtml(a)}</span>`).join('')}</div>`
+          : '';
+        blocks.push(`
+          <div class="p-4 bg-white border border-hairline space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-amber-700">C2PA Content Credentials</span>
+              <span class="text-[10px] font-mono text-muted">${escapeHtml(ai.c2pa.container)} · ${formatBytes(ai.c2pa.bytes)}</span>
+            </div>
+            <div class="text-[13px] text-ink font-normal">${escapeHtml(ai.c2pa.claimGenerator)}</div>
+            ${ai.c2pa.digitalSourceType ? `<div class="text-[11px] font-mono text-muted">DigitalSourceType: <span class="text-ink">${escapeHtml(ai.c2pa.digitalSourceType)}</span></div>` : ''}
+            ${actionsHtml}
+          </div>
+        `);
+      }
+
+      if (ai.iptcAi && ai.iptcAi.hasAiFlag) {
+        const igWarn = ai.instagramAiRisk === 'high'
+          ? `<div class="text-[11px] text-amber-700 pt-1">${ai.iptcAi.isCompositeAi ? '複合AI編集タグ — 実写写真のレタッチでInstagramの「AI情報」ラベルが付く主な原因です。' : '明示的なAI生成宣言タグ — SNSの「AI情報」表示判定に利用されます。'}</div>`
+          : '';
+        blocks.push(`
+          <div class="p-4 bg-white border border-hairline space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-amber-700">IPTC / XMP AI宣言</span>
+              <span class="text-[10px] font-mono text-muted">XMP / IPTC</span>
+            </div>
+            ${ai.iptcAi.digitalSourceType ? `<div class="text-[12px] font-mono text-ink break-all">DigitalSourceType: ${escapeHtml(ai.iptcAi.digitalSourceType)}</div>` : ''}
+            ${ai.iptcAi.creatorTool ? `<div class="text-[12px] text-muted">作成ツール: <span class="text-ink">${escapeHtml(ai.iptcAi.creatorTool)}</span></div>` : ''}
+            ${ai.iptcAi.credit ? `<div class="text-[12px] text-muted">クレジット: <span class="text-ink">${escapeHtml(ai.iptcAi.credit)}</span></div>` : ''}
+            ${igWarn}
+          </div>
+        `);
+      }
+
+      const activePrompt = ai.promptInfo || (ai.stealth && ai.stealth.present ? ai.stealth : null);
+      if (activePrompt) {
+        const paramPairs = Object.entries(activePrompt.params || {});
+        const chipsHtml = paramPairs.length
+          ? `<div class="flex flex-wrap gap-1.5 pt-2">${paramPairs.map(([k, v]) => `<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-[10px] font-mono text-ink"><span class="text-muted">${escapeHtml(k)}:</span> ${escapeHtml(v)}</span>`).join('')}</div>`
+          : '';
+        blocks.push(`
+          <div class="p-4 bg-white border border-hairline space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-ink">${escapeHtml(activePrompt.generator || 'AIプロンプト情報')}${ai.comfyWorkflowPresent ? ' + Workflow JSON' : ''}</span>
+              <div class="flex items-center gap-3 text-[11px] font-mono">
+                ${activePrompt.positive ? `<button type="button" onclick="copyText(${item.id}, 'positive')" class="text-muted hover:text-ink underline underline-offset-2">プロンプトをコピー</button>` : ''}
+                ${activePrompt.raw ? `<button type="button" onclick="copyText(${item.id}, 'raw')" class="text-muted hover:text-ink underline underline-offset-2">生データをコピー</button>` : ''}
+              </div>
+            </div>
+            ${activePrompt.positive ? `<div><div class="text-[10px] font-mono uppercase tracking-wider text-muted mb-1">Prompt</div><div class="text-[12px] font-light text-ink bg-stoneBg/70 p-2.5 border border-hairline/70 whitespace-pre-wrap break-words max-h-36 overflow-y-auto">${escapeHtml(activePrompt.positive)}</div></div>` : ''}
+            ${activePrompt.negative ? `<div><div class="text-[10px] font-mono uppercase tracking-wider text-muted mb-1">Negative Prompt</div><div class="text-[12px] font-light text-muted bg-stoneBg/50 p-2.5 border border-hairline/70 whitespace-pre-wrap break-words max-h-24 overflow-y-auto">${escapeHtml(activePrompt.negative)}</div></div>` : ''}
+            ${chipsHtml}
+          </div>
+        `);
+      }
+
+      if (ai.stealth && ai.stealth.present) {
+        const modeNote = ai.stealth.mode === 'alpha'
+          ? 'PNGアルファチャンネルの最下位ビット（LSB）に隠蔽されています。ステルス消去を有効にするとRGB色味を変えずにアルファ値を255へリセットします。'
+          : 'RGBピクセルのLSBに隠蔽されています（stealth_rgb）。JPEG書き出し等で除去できます。';
+        blocks.push(`
+          <div class="p-4 bg-amber-50/50 border border-amber-200/80 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-amber-800">NovelAI ステルス情報 (${escapeHtml(ai.stealth.magic)})</span>
+              <span class="text-[10px] font-mono text-amber-700">${formatBytes(ai.stealth.bytes)} · ${ai.stealth.compressed ? 'gzip' : 'plain'}</span>
+            </div>
+            <p class="text-[12px] font-light text-amber-900/85">${modeNote}</p>
+          </div>
+        `);
+      }
+
+      if (!blocks.length) {
+        const otherNote = ai.hasMetadata
+          ? `C2PAやAIプロンプトは検出されませんでした。通常のメタデータのみ存在します（${[ai.hasExif && 'EXIF', ai.hasGps && 'GPS', ai.hasXmp && 'XMP', ai.hasIptc && 'IPTC', ai.hasComment && 'Text'].filter(Boolean).join(', ')} · ${formatBytes(ai.metadataBytes)}）。`
+          : 'C2PA・AIプロンプト・NovelAIステルス・EXIFメタデータは含まれていません。';
+        blocks.push(`<div class="p-4 bg-white border border-hairline text-[12px] font-light text-muted">${otherNote}</div>`);
+      }
+
+      if (ai.rawChunks && ai.rawChunks.length) {
+        const rowsHtml = ai.rawChunks.map(c => `
+          <div class="flex items-center justify-between gap-3 py-1.5 text-[11px] font-mono">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-ink shrink-0">${escapeHtml(c.container)}</span>
+              <span class="text-muted truncate">${escapeHtml(c.label)}</span>
+            </div>
+            <span class="text-muted shrink-0">${formatBytes(c.bytes)}</span>
+          </div>
+        `).join('');
+        blocks.push(`
+          <details class="bg-white border border-hairline px-4 py-2.5 group">
+            <summary class="flex items-center justify-between cursor-pointer text-[11px] font-mono uppercase tracking-wider text-muted hover:text-ink list-none">
+              <span>検出チャンク一覧 (${ai.rawChunks.length})</span>
+              <svg class="w-3.5 h-3.5 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            </summary>
+            <div class="mt-2 pt-2 border-t border-hairline divide-y divide-hairline/70">${rowsHtml}</div>
+          </details>
+        `);
+      }
+
+      return `<div class="mt-4 p-4 bg-stoneBg/80 border border-hairline/80 space-y-3">${blocks.join('')}</div>`;
+    }
+
+    function renderQueue() {
+      const dropzone = document.getElementById('ai-dropzone');
+      const dropEmpty = document.getElementById('ai-drop-empty');
+      const dropCompact = document.getElementById('ai-drop-compact');
+      const queueBar = document.getElementById('ai-queue-bar');
+      const listEl = document.getElementById('ai-list');
+      const countEl = document.getElementById('ai-count');
+      const alertEl = document.getElementById('ai-flag-alert');
+      const savedEl = document.getElementById('ai-saved-bytes');
+      const primaryLabel = document.getElementById('ai-primary-label');
+
+      if (!queue.length) {
+        dropzone.className = 'bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[420px] p-8 flex items-center justify-center text-center';
+        dropEmpty.classList.remove('hidden'); dropCompact.classList.add('hidden');
+        queueBar.classList.add('hidden'); listEl.classList.add('hidden'); listEl.innerHTML = '';
+        return;
+      }
+
+      dropzone.className = 'hidden sm:block bg-stoneBg border border-dashed border-hairline hover:border-ink/40 transition-all px-4 py-3';
+      dropEmpty.classList.add('hidden'); dropCompact.classList.remove('hidden');
+      queueBar.classList.remove('hidden'); listEl.classList.remove('hidden');
+
+      const uncleanedCount = queue.filter(i => !i.cleaned).length;
+      const cleanedCount = queue.length - uncleanedCount;
+      const uncleanedAiCount = queue.filter(i => !i.cleaned && i.ai.aiDetected).length;
+      const totalSaved = queue.reduce((s, i) => s + (i.cleaned ? i.cleaned.removedBytes : 0), 0);
+
+      countEl.textContent = `${queue.length} 枚`;
+      alertEl.classList.toggle('hidden', uncleanedAiCount === 0);
+      if (uncleanedAiCount > 0) alertEl.textContent = `● ${uncleanedAiCount}枚でAI / C2PA検出`;
+
+      savedEl.classList.toggle('hidden', cleanedCount === 0);
+      if (cleanedCount > 0) {
+        savedEl.textContent = uncleanedCount === 0
+          ? (totalSaved > 0 ? `● 削除完了 · -${formatBytes(totalSaved)}` : '● 削除完了 · 再検証済')
+          : `処理済 ${cleanedCount}/${queue.length}${totalSaved > 0 ? ` · -${formatBytes(totalSaved)}` : ''}`;
+      }
+
+      primaryLabel.textContent = uncleanedCount > 0
+        ? (queue.length > 1 ? `削除してZIP保存 (${queue.length})` : '削除して保存')
+        : (queue.length > 1 ? `ZIP保存 (${queue.length})` : 'クリーン画像を保存');
+
+      listEl.innerHTML = queue.map(item => {
+        const viewAi = item.cleaned && item.postAi ? item.postAi : item.ai;
+        const badges = [];
+        if (item.cleaned) {
+          const methodTag = item.cleaned.cleanMethod === 'alpha-cleaned' ? 'Alpha消去' : (item.cleaned.lossless ? '無劣化' : 'PNG再出力');
+          badges.push(`<span class="px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-mono">削除済 · AIタグ 0</span>`);
+          badges.push(`<span class="text-[11px] font-mono text-muted">${item.cleaned.removedBytes > 0 ? `-${formatBytes(item.cleaned.removedBytes)} · ` : ''}${methodTag}</span>`);
+          if (viewAi.hasExif) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">EXIF保持</span>`);
+        } else {
+          if (viewAi.c2pa && viewAi.c2pa.present) badges.push('<span class="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-mono">C2PA</span>');
+          if (viewAi.iptcAi && viewAi.iptcAi.hasAiFlag) badges.push('<span class="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-mono">IPTC AI</span>');
+          if (viewAi.promptInfo) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-ink text-[10px] font-mono">${escapeHtml(viewAi.promptInfo.generator === 'ComfyUI' ? 'COMFYUI' : 'PNGプロンプト')}</span>`);
+          if (viewAi.stealth && viewAi.stealth.present) badges.push('<span class="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-mono">NAIステルス</span>');
+          if (viewAi.hasExif) badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">EXIF${viewAi.tagCount ? ` (${viewAi.tagCount})` : ''}</span>`);
+          if (viewAi.hasGps) badges.push('<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">GPS</span>');
+          if (!badges.length) badges.push('<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">検出なし</span>');
+        }
+
+        const c2paLine = !item.cleaned && viewAi.c2pa && viewAi.c2pa.present
+          ? `<div class="text-[11px] font-mono text-muted truncate">${escapeHtml([viewAi.c2pa.claimGenerator, viewAi.iptcAi && viewAi.iptcAi.digitalSourceType].filter(Boolean).join(' · '))}</div>`
+          : '';
+
+        return `
+          <div class="py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+              <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-12 h-12 sm:w-14 sm:h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-[13px] sm:text-[14px] text-ink truncate">${escapeHtml(item.name)}</div>
+                      <div class="text-[10px] font-mono text-muted mt-0.5">${escapeHtml(item.ai.format)} · ${formatBytes(item.size)}</div>
+                    </div>
+                    <button type="button" onclick="removeItem(${item.id})" class="sm:hidden -mr-1 p-1 text-muted hover:text-ink shrink-0" aria-label="削除"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 pt-0.5">${badges.join('')}</div>
+                  ${c2paLine}
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                <button type="button" onclick="toggleExpand(${item.id})" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 border border-hairline sm:border-transparent text-[12px] text-ink sm:text-muted hover:border-ink sm:hover:text-ink transition-colors text-center">
+                  ${item.expanded ? '閉じる' : '詳細'}
+                </button>
+                ${item.cleaned
+                  ? `<button type="button" onclick="downloadSingle(${item.id})" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 border border-ink text-ink text-[12px] hover:bg-ink hover:text-white transition-colors text-center">保存</button>`
+                  : `<button type="button" onclick="cleanSingle(${item.id})" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 border border-ink sm:border-hairline text-ink text-[12px] hover:border-ink hover:bg-ink hover:text-white transition-colors text-center">削除して保存</button>`
+                }
+                <button type="button" onclick="removeItem(${item.id})" class="hidden sm:inline-flex p-1.5 text-muted hover:text-ink transition-colors" aria-label="削除"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+              </div>
+            </div>
+            ${item.expanded ? buildInspectorHtml(item) : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('paste', (e) => {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      const files = [];
+      let idx = 1;
+      for (const it of items) {
+        if (it.type && it.type.startsWith('image/')) {
+          const blob = it.getAsFile();
+          if (blob) {
+            const ext = it.type.includes('jpeg') ? 'jpg' : (it.type.includes('webp') ? 'webp' : 'png');
+            const name = (blob.name && blob.name !== 'image.png') ? blob.name : `pasted-image-${idx++}.${ext}`;
+            files.push(new File([blob], name, { type: it.type }));
+          }
+        }
+      }
+      if (files.length) { e.preventDefault(); handleFiles(files); showToast('クリップボードから画像を貼り付けました。'); }
+    });
+  </script>
+</body>
+</html>

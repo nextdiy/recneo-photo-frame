@@ -417,6 +417,8 @@
     let hasXmp = false;
     let hasIptc = false;
     let hasComment = false;
+    let hasC2pa = false;
+    let c2paBytes = 0;
     let metadataBytes = 0;
 
     if (format === 'JPEG') {
@@ -435,13 +437,19 @@
 
         if (marker === 0xE1) {
           const head6 = readAscii(view, offset + 4, 6);
-          const head29 = readAscii(view, offset + 4, 29);
+          const head35 = readAscii(view, offset + 4, 35);
           if (head6 === 'Exif') {
             hasExif = true;
             if (tiffStart < 0) tiffStart = offset + 10;
             metadataBytes += 2 + segLen;
-          } else if (head29.startsWith('http://ns.adobe.com/xap/')) {
+          } else if (head35.startsWith('http://ns.adobe.com/xap/') || head35.startsWith('http://ns.adobe.com/xmp/')) {
             hasXmp = true;
+            metadataBytes += 2 + segLen;
+          }
+        } else if (marker === 0xEB) {
+          if (isJpegC2paSegment(view, offset + 4, segLen - 2)) {
+            hasC2pa = true;
+            c2paBytes += 2 + segLen;
             metadataBytes += 2 + segLen;
           }
         } else if (marker === 0xED) {
@@ -463,8 +471,16 @@
           hasExif = true;
           if (tiffStart < 0) tiffStart = offset + 8;
           metadataBytes += 12 + chunkLen;
+        } else if (type === 'caBX') {
+          hasC2pa = true;
+          c2paBytes += 12 + chunkLen;
+          metadataBytes += 12 + chunkLen;
         } else if (type === 'tEXt' || type === 'iTXt' || type === 'zTXt') {
-          hasComment = true;
+          if (type === 'iTXt' && readAscii(view, offset + 8, 20) === 'XML:com.adobe.xmp') {
+            hasXmp = true;
+          } else {
+            hasComment = true;
+          }
           metadataBytes += 12 + chunkLen;
         }
         if (type === 'IEND') break;
@@ -486,6 +502,10 @@
           metadataBytes += 8 + padded;
         } else if (type === 'XMP ') {
           hasXmp = true;
+          metadataBytes += 8 + padded;
+        } else if (type === 'C2PA' || type === 'JUMB') {
+          hasC2pa = true;
+          c2paBytes += 8 + padded;
           metadataBytes += 8 + padded;
         }
         offset += 8 + padded;
@@ -519,7 +539,7 @@
     };
     const gps = parsed ? parsed.gps : null;
     const tagCount = parsed ? parsed.tagCount : 0;
-    const hasMetadata = hasExif || hasXmp || hasIptc || hasComment || tagCount > 0;
+    const hasMetadata = hasExif || hasXmp || hasIptc || hasComment || hasC2pa || tagCount > 0;
 
     return {
       format,
@@ -531,6 +551,8 @@
       hasXmp,
       hasIptc,
       hasComment,
+      hasC2pa,
+      c2paBytes,
       metadataBytes,
       tagCount,
       allTags: parsed ? parsed.allTags : [],
@@ -539,6 +561,17 @@
       cameraLabel: formatCameraLabel(fields.make, fields.model),
       settingsLine: formatSettingsLine(fields)
     };
+  }
+
+  function isJpegC2paSegment(view, payloadOffset, payloadLen) {
+    if (payloadLen < 12 || payloadOffset + payloadLen > view.byteLength) return false;
+    // JPEG XT APP11 JUMBF common identifier "JP" (0x4A 0x50)
+    if (view.getUint8(payloadOffset) === 0x4A && view.getUint8(payloadOffset + 1) === 0x50) {
+      return true;
+    }
+    // Fallback check for ASCII "jumb" / "c2pa" in the first 64 bytes
+    const sample = readAscii(view, payloadOffset, Math.min(payloadLen, 64)).toLowerCase();
+    return sample.includes('c2pa') || sample.includes('jumb');
   }
 
   // =========================================================================
@@ -555,7 +588,14 @@
     return out;
   }
 
-  function stripImageMetadata(buffer) {
+  function stripImageMetadata(buffer, options) {
+    const opts = options || {};
+    const stripExif = opts.stripExif !== false;
+    const stripXmp = opts.stripXmp !== false;
+    const stripIptc = opts.stripIptc !== false;
+    const stripC2pa = opts.stripC2pa !== false;
+    const stripComments = opts.stripComments !== false;
+
     const format = detectFormat(buffer);
     const src = new Uint8Array(buffer);
     const view = new DataView(buffer);
@@ -565,6 +605,7 @@
       const chunks = [src.subarray(0, 2)]; // SOI
       let offset = 2;
       let removedSegments = 0;
+      let removedC2paSegments = 0;
 
       while (offset + 2 <= len) {
         if (src[offset] !== 0xFF) {
@@ -597,19 +638,29 @@
         }
 
         let strip = false;
+        let isC2pa = false;
         if (marker === 0xE1) {
           const head6 = readAscii(view, markerPos + 4, 6);
-          const head29 = readAscii(view, markerPos + 4, 29);
-          if (head6 === 'Exif' || head29.startsWith('http://ns.adobe.com/xap/')) {
+          const head35 = readAscii(view, markerPos + 4, 35);
+          if (head6 === 'Exif' && stripExif) {
+            strip = true;
+          } else if ((head35.startsWith('http://ns.adobe.com/xap/') || head35.startsWith('http://ns.adobe.com/xmp/')) && stripXmp) {
             strip = true;
           }
-        } else if (marker === 0xED || marker === 0xFE) {
-          // APP13 (IPTC/Photoshop) or COM (Comments)
+        } else if (marker === 0xEB && stripC2pa && isJpegC2paSegment(view, markerPos + 4, segLen - 2)) {
+          strip = true;
+          isC2pa = true;
+        } else if (marker === 0xED && stripIptc) {
+          // APP13 (IPTC/Photoshop)
+          strip = true;
+        } else if (marker === 0xFE && stripComments) {
+          // COM (Comments)
           strip = true;
         }
 
         if (strip) {
           removedSegments++;
+          if (isC2pa) removedC2paSegments++;
         } else {
           chunks.push(src.subarray(offset, segEnd));
         }
@@ -623,7 +674,8 @@
         ext: 'jpg',
         lossless: true,
         removedBytes: Math.max(0, len - out.length),
-        removedSegments
+        removedSegments,
+        removedC2paSegments
       };
     }
 
@@ -631,6 +683,7 @@
       const chunks = [src.subarray(0, 8)];
       let offset = 8;
       let removedSegments = 0;
+      let removedC2paSegments = 0;
 
       while (offset + 12 <= len) {
         const chunkLen = view.getUint32(offset, false);
@@ -640,8 +693,23 @@
           chunks.push(src.subarray(offset));
           break;
         }
-        if (type === 'eXIf' || type === 'tEXt' || type === 'iTXt' || type === 'zTXt') {
+        let strip = false;
+        let isC2pa = false;
+        if (type === 'eXIf' && stripExif) {
+          strip = true;
+        } else if (type === 'caBX' && stripC2pa) {
+          strip = true;
+          isC2pa = true;
+        } else if (type === 'tEXt' || type === 'iTXt' || type === 'zTXt') {
+          const isPngXmp = type === 'iTXt' && readAscii(view, offset + 8, 20) === 'XML:com.adobe.xmp';
+          if (isPngXmp ? stripXmp : stripComments) {
+            strip = true;
+          }
+        }
+
+        if (strip) {
           removedSegments++;
+          if (isC2pa) removedC2paSegments++;
         } else {
           chunks.push(src.subarray(offset, chunkEnd));
         }
@@ -656,7 +724,8 @@
         ext: 'png',
         lossless: true,
         removedBytes: Math.max(0, len - out.length),
-        removedSegments
+        removedSegments,
+        removedC2paSegments
       };
     }
 
@@ -665,18 +734,21 @@
       const chunks = [header];
       let offset = 12;
       let removedSegments = 0;
+      let removedC2paSegments = 0;
 
       while (offset + 8 <= len) {
         const type = readAscii(view, offset, 4);
         const chunkLen = view.getUint32(offset + 4, true);
         const padded = chunkLen + (chunkLen % 2);
         const chunkEnd = Math.min(len, offset + 8 + padded);
-        if (type === 'EXIF' || type === 'XMP ') {
+        if ((type === 'EXIF' && stripExif) || (type === 'XMP ' && stripXmp) || ((type === 'C2PA' || type === 'JUMB') && stripC2pa)) {
           removedSegments++;
+          if (type === 'C2PA' || type === 'JUMB') removedC2paSegments++;
         } else if (type === 'VP8X' && chunkLen >= 10) {
           const vp8x = new Uint8Array(src.subarray(offset, chunkEnd));
-          // Clear EXIF (bit 3 = 0x08) and XMP (bit 2 = 0x04) flags
-          vp8x[8] = vp8x[8] & ~0x0C;
+          // Clear EXIF (bit 3 = 0x08) and XMP (bit 2 = 0x04) flags selectively
+          if (stripExif) vp8x[8] = vp8x[8] & ~0x08;
+          if (stripXmp) vp8x[8] = vp8x[8] & ~0x04;
           chunks.push(vp8x);
         } else {
           chunks.push(src.subarray(offset, chunkEnd));
@@ -693,7 +765,8 @@
         ext: 'webp',
         lossless: true,
         removedBytes: Math.max(0, len - out.length),
-        removedSegments
+        removedSegments,
+        removedC2paSegments
       };
     }
 
@@ -1091,6 +1164,813 @@
     }
   }
 
+  // =========================================================================
+  // 6. AI METADATA, C2PA, PNG PROMPT & NOVELAI STEALTH ENGINE
+  // =========================================================================
+  async function decompressBytes(bytes, format) {
+    if (typeof DecompressionStream === 'undefined') return null;
+    try {
+      const ds = new DecompressionStream(format);
+      const writer = ds.writable.getWriter();
+      const writePromise = writer.write(bytes).then(() => writer.close());
+      const reader = ds.readable.getReader();
+      const parts = [];
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) parts.push(value);
+      }
+      await writePromise;
+      return concatUint8Arrays(parts);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function decodeUtf8(bytes) {
+    try {
+      return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+    } catch (_) {
+      let s = '';
+      for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return s;
+    }
+  }
+
+  function decodeLatin1(bytes) {
+    let out = '';
+    const step = 16384;
+    for (let i = 0; i < bytes.length; i += step) {
+      const slice = bytes.subarray(i, Math.min(bytes.length, i + step));
+      out += String.fromCharCode.apply(null, slice);
+    }
+    return out;
+  }
+
+  function extractPrintableRuns(bytes, minLen = 4, maxBytes = 262144) {
+    const limit = Math.min(bytes.length, maxBytes);
+    const runs = [];
+    let cur = '';
+    for (let i = 0; i < limit; i++) {
+      const b = bytes[i];
+      if (b >= 32 && b <= 126) {
+        cur += String.fromCharCode(b);
+      } else {
+        if (cur.length >= minLen) runs.push(cur);
+        cur = '';
+      }
+    }
+    if (cur.length >= minLen) runs.push(cur);
+    return runs;
+  }
+
+  function extractExifUserComment(buffer, format) {
+    const view = new DataView(buffer);
+    const len = view.byteLength;
+    let tiffStart = -1;
+
+    if (format === 'JPEG') {
+      let offset = 2;
+      while (offset + 4 <= len) {
+        if (view.getUint8(offset) !== 0xFF) break;
+        while (offset + 1 < len && view.getUint8(offset + 1) === 0xFF) offset++;
+        const marker = view.getUint8(offset + 1);
+        if (marker === 0xDA || marker === 0xD9) break;
+        if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { offset += 2; continue; }
+        const segLen = view.getUint16(offset + 2, false);
+        if (segLen < 2 || offset + 2 + segLen > len) break;
+        if (marker === 0xE1 && readAscii(view, offset + 4, 6) === 'Exif') {
+          tiffStart = offset + 10;
+          break;
+        }
+        offset += 2 + segLen;
+      }
+    } else if (format === 'PNG') {
+      let offset = 8;
+      while (offset + 12 <= len) {
+        const chunkLen = view.getUint32(offset, false);
+        const type = readAscii(view, offset + 4, 4);
+        if (offset + 12 + chunkLen > len) break;
+        if (type === 'eXIf') { tiffStart = offset + 8; break; }
+        if (type === 'IEND') break;
+        offset += 12 + chunkLen;
+      }
+    } else if (format === 'WEBP') {
+      let offset = 12;
+      while (offset + 8 <= len) {
+        const type = readAscii(view, offset, 4);
+        const chunkLen = view.getUint32(offset + 4, true);
+        const padded = chunkLen + (chunkLen % 2);
+        if (offset + 8 + chunkLen > len) break;
+        if (type === 'EXIF') {
+          const p = offset + 8;
+          tiffStart = readAscii(view, p, 6) === 'Exif' ? p + 6 : p;
+          break;
+        }
+        offset += 8 + padded;
+      }
+    }
+
+    if (tiffStart < 0 || tiffStart + 8 > len) return '';
+    const endian = view.getUint16(tiffStart, false);
+    const little = endian === 0x4949 ? true : (endian === 0x4D4D ? false : null);
+    if (little === null || view.getUint16(tiffStart + 2, little) !== 0x002A) return '';
+
+    const ifd0Start = tiffStart + view.getUint32(tiffStart + 4, little);
+    if (ifd0Start < 0 || ifd0Start + 2 > len) return '';
+    const ifd0Count = view.getUint16(ifd0Start, little);
+    let exifIfdOffset = -1;
+    for (let i = 0; i < ifd0Count; i++) {
+      const e = ifd0Start + 2 + i * 12;
+      if (e + 12 > len) break;
+      if (view.getUint16(e, little) === 0x8769) {
+        exifIfdOffset = view.getUint32(e + 8, little);
+        break;
+      }
+    }
+    if (exifIfdOffset <= 0) return '';
+    const exifStart = tiffStart + exifIfdOffset;
+    if (exifStart < 0 || exifStart + 2 > len) return '';
+    const exifCount = view.getUint16(exifStart, little);
+    for (let i = 0; i < exifCount; i++) {
+      const e = exifStart + 2 + i * 12;
+      if (e + 12 > len) break;
+      if (view.getUint16(e, little) === 0x9286) {
+        const count = view.getUint32(e + 4, little);
+        const valOff = count <= 4 ? e + 8 : tiffStart + view.getUint32(e + 8, little);
+        if (count < 9 || valOff < 0 || valOff + count > len) return '';
+        const raw = new Uint8Array(buffer, valOff, count);
+        const prefix = readAscii(view, valOff, 8);
+        const body = raw.subarray(8);
+        if (prefix.startsWith('UNICODE')) {
+          try {
+            // Detect UTF-16BE vs UTF-16LE by checking zero-byte positions
+            let zeroEven = 0, zeroOdd = 0;
+            for (let k = 0; k < Math.min(body.length, 64); k += 2) {
+              if (body[k] === 0) zeroEven++;
+              if (body[k + 1] === 0) zeroOdd++;
+            }
+            const enc = zeroEven >= zeroOdd ? 'utf-16be' : 'utf-16le';
+            return new TextDecoder(enc).decode(body).replace(/\0+$/g, '').trim();
+          } catch (_) {
+            return decodeUtf8(body).replace(/\0+/g, '').trim();
+          }
+        }
+        return decodeUtf8(body).replace(/\0+$/g, '').trim();
+      }
+    }
+    return '';
+  }
+
+  function parseC2paSummary(rawChunks, container) {
+    if (!rawChunks.length) {
+      return {
+        present: false,
+        bytes: 0,
+        segmentCount: 0,
+        container: '',
+        claimGenerator: '',
+        actions: [],
+        digitalSourceType: '',
+        hasAiAssertion: false
+      };
+    }
+    const merged = concatUint8Arrays(rawChunks);
+    const runs = extractPrintableRuns(merged, 4, 524288);
+    const joined = runs.join('\n');
+
+    // Detect claim_generator value from CBOR/JUMBF string runs
+    let claimGenerator = '';
+    for (let i = 0; i < runs.length - 1; i++) {
+      if (runs[i].includes('claim_generator') && !runs[i + 1].startsWith('c2pa.')) {
+        const cand = runs[i + 1].trim();
+        if (cand.length >= 2 && cand.length <= 120) {
+          claimGenerator = cand;
+          break;
+        }
+      }
+    }
+    if (!claimGenerator) {
+      const known = [
+        [/ChatGPT|OpenAI|DALL[·\- ]?E/i, 'OpenAI / ChatGPT'],
+        [/Adobe\s+Firefly/i, 'Adobe Firefly'],
+        [/Adobe\s+Photoshop/i, 'Adobe Photoshop'],
+        [/Adobe\s+Lightroom/i, 'Adobe Lightroom'],
+        [/Google\s+LLC|Imagen|Gemini|Made with Google AI/i, 'Google AI'],
+        [/Midjourney/i, 'Midjourney'],
+        [/Leica/i, 'Leica Content Credentials'],
+        [/Sony/i, 'Sony Content Credentials'],
+        [/Nikon/i, 'Nikon Content Credentials'],
+        [/Content\s+Credentials|c2pa/i, 'C2PA Content Credentials']
+      ];
+      for (const [re, label] of known) {
+        if (re.test(joined)) { claimGenerator = label; break; }
+      }
+    }
+
+    const actions = [];
+    const actionChecks = [
+      'c2pa.created',
+      'c2pa.edited',
+      'c2pa.converted',
+      'c2pa.placed',
+      'c2pa.resized',
+      'c2pa.cropped',
+      'c2pa.color_adjustments',
+      'c2pa.drawing'
+    ];
+    for (const act of actionChecks) {
+      if (joined.includes(act)) actions.push(act);
+    }
+
+    let digitalSourceType = '';
+    const dstMatch = joined.match(/digitalsourcetype\/([a-zA-Z0-9_-]+)/i)
+      || joined.match(/(trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia|trainedAlgorithmicData|digitalCapture)/);
+    if (dstMatch) digitalSourceType = dstMatch[1];
+
+    const hasAiAssertion = /trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia|trainedAlgorithmicData|OpenAI|ChatGPT|DALL[·\- ]?E|Firefly|Midjourney|Google AI|Imagen|Gemini/i.test(joined);
+
+    return {
+      present: true,
+      bytes: merged.length,
+      segmentCount: rawChunks.length,
+      container,
+      claimGenerator: claimGenerator || 'C2PA Manifest',
+      actions,
+      digitalSourceType,
+      hasAiAssertion
+    };
+  }
+
+  function parseXmpAndIptcAi(xmpStrings, iptcStrings) {
+    const xmpText = xmpStrings.join('\n');
+    const iptcText = iptcStrings.join('\n');
+    const combined = `${xmpText}\n${iptcText}`;
+
+    if (!combined.trim()) {
+      return {
+        present: false,
+        digitalSourceType: '',
+        creatorTool: '',
+        credit: '',
+        aiSoftware: '',
+        isCompositeAi: false,
+        hasAiFlag: false
+      };
+    }
+
+    let digitalSourceType = '';
+    const dstPatterns = [
+      /DigitalSourceType[^>]*?(?:rdf:resource=["'][^"']*\/([a-zA-Z0-9_-]+)["']|>\s*(?:https?:\/\/[^<\s]*\/)?([a-zA-Z0-9_-]+)\s*<)/i,
+      /DigitalSourceType=["'](?:https?:\/\/[^"']*\/)?([a-zA-Z0-9_-]+)["']/i,
+      /(compositeWithTrainedAlgorithmicMedia|trainedAlgorithmicMedia|algorithmicMedia|trainedAlgorithmicData)/
+    ];
+    for (const re of dstPatterns) {
+      const m = combined.match(re);
+      if (m) {
+        digitalSourceType = (m[1] || m[2] || '').trim();
+        if (digitalSourceType) break;
+      }
+    }
+
+    let creatorTool = '';
+    const ctMatch = xmpText.match(/xmp:CreatorTool=["']([^"']+)["']/i)
+      || xmpText.match(/<xmp:CreatorTool[^>]*>([^<]+)<\/xmp:CreatorTool>/i)
+      || xmpText.match(/tiff:Software=["']([^"']+)["']/i);
+    if (ctMatch) creatorTool = ctMatch[1].trim();
+
+    let credit = '';
+    const crMatch = xmpText.match(/photoshop:Credit=["']([^"']+)["']/i)
+      || xmpText.match(/<photoshop:Credit[^>]*>([^<]+)<\/photoshop:Credit>/i);
+    if (crMatch) credit = crMatch[1].trim();
+
+    if (!credit && /Made with Google AI/i.test(combined)) credit = 'Made with Google AI';
+
+    let aiSoftware = '';
+    const swMatch = combined.match(/(OpenAI|ChatGPT|DALL[·\- ]?E|Adobe\s+Firefly|Midjourney|Stable\s+Diffusion|ComfyUI|NovelAI|Flux|Imagen|Gemini|Ideogram|Leonardo\.Ai|InvokeAI|Automatic1111|Civitai)/i);
+    if (swMatch) aiSoftware = swMatch[1];
+
+    const isCompositeAi = /compositeWithTrainedAlgorithmicMedia/i.test(digitalSourceType);
+    const hasAiFlag = Boolean(
+      /trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia|trainedAlgorithmicData/i.test(digitalSourceType) ||
+      /Google AI|OpenAI|Firefly|Midjourney|AI[- ]generated/i.test(credit) ||
+      aiSoftware
+    );
+
+    return {
+      present: Boolean(xmpText.trim() || iptcText.trim()),
+      digitalSourceType,
+      creatorTool,
+      credit,
+      aiSoftware,
+      isCompositeAi,
+      hasAiFlag
+    };
+  }
+
+  function parseA1111Parameters(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return null;
+    let positive = text;
+    let negative = '';
+    let paramLine = '';
+
+    const negIdx = text.indexOf('\nNegative prompt:');
+    const stepsIdx = text.lastIndexOf('\nSteps:');
+
+    if (stepsIdx >= 0) {
+      paramLine = text.slice(stepsIdx + 1).trim();
+      const head = text.slice(0, stepsIdx);
+      if (negIdx >= 0 && negIdx < stepsIdx) {
+        positive = head.slice(0, negIdx).trim();
+        negative = head.slice(negIdx + '\nNegative prompt:'.length).trim();
+      } else {
+        positive = head.trim();
+      }
+    } else if (negIdx >= 0) {
+      positive = text.slice(0, negIdx).trim();
+      negative = text.slice(negIdx + '\nNegative prompt:'.length).trim();
+    }
+
+    const params = {};
+    if (paramLine) {
+      // Split key: value pairs while respecting quoted JSON values
+      const regex = /([A-Za-z0-9 _-]+):\s*("[^"]*"|[^,]+)(?:,\s*|$)/g;
+      let m;
+      while ((m = regex.exec(paramLine)) !== null) {
+        const k = m[1].trim();
+        const v = m[2].trim().replace(/^"|"$/g, '');
+        if (k) params[k] = v;
+      }
+    }
+
+    return {
+      generator: 'Stable Diffusion / A1111',
+      positive,
+      negative,
+      params,
+      raw: text
+    };
+  }
+
+  function parseComfyUiPrompt(promptJsonStr, workflowJsonStr) {
+    let nodes = null;
+    try {
+      nodes = JSON.parse(promptJsonStr);
+    } catch (_) {
+      return null;
+    }
+    if (!nodes || typeof nodes !== 'object') return null;
+
+    const positives = [];
+    const negatives = [];
+    const params = {};
+    const nodeEntries = Object.values(nodes).filter(n => n && typeof n === 'object');
+    params.Nodes = String(nodeEntries.length);
+
+    for (const node of nodeEntries) {
+      const ct = String(node.class_type || '');
+      const inp = node.inputs || {};
+      if (/CheckpointLoader|UNETLoader|DiffusionModelLoader/i.test(ct)) {
+        const model = inp.ckpt_name || inp.unet_name || inp.model_name;
+        if (model && !params.Model) params.Model = String(model);
+      }
+      if (/KSampler|SamplerCustom/i.test(ct)) {
+        if (inp.steps !== undefined && !params.Steps) params.Steps = String(inp.steps);
+        if (inp.cfg !== undefined && !params['CFG scale']) params['CFG scale'] = String(inp.cfg);
+        if (inp.sampler_name && !params.Sampler) params.Sampler = String(inp.sampler_name);
+        if (inp.scheduler && !params.Scheduler) params.Scheduler = String(inp.scheduler);
+        if (inp.seed !== undefined && !params.Seed) params.Seed = String(inp.seed);
+        if (inp.noise_seed !== undefined && !params.Seed) params.Seed = String(inp.noise_seed);
+      }
+      if (/CLIPTextEncode/i.test(ct) && typeof inp.text === 'string' && inp.text.trim()) {
+        const title = String((node._meta && node._meta.title) || '').toLowerCase();
+        if (title.includes('neg')) negatives.push(inp.text.trim());
+        else positives.push(inp.text.trim());
+      }
+    }
+
+    return {
+      generator: 'ComfyUI',
+      positive: positives.join('\n\n'),
+      negative: negatives.join('\n\n'),
+      params,
+      raw: JSON.stringify(nodes, null, 2),
+      hasWorkflow: Boolean(workflowJsonStr)
+    };
+  }
+
+  function parseNovelAiPayload(rawStr, descriptionFallback, sourceFallback) {
+    let obj = null;
+    try {
+      obj = JSON.parse(rawStr);
+    } catch (_) {
+      return null;
+    }
+    if (!obj || typeof obj !== 'object') return null;
+    // Some NovelAI stealth payloads wrap Comment inside a JSON string
+    let inner = obj;
+    if (typeof obj.Comment === 'string') {
+      try { inner = JSON.parse(obj.Comment); } catch (_) { inner = obj; }
+    }
+    const positive = inner.prompt || obj.Description || descriptionFallback || '';
+    const negative = inner.uc || inner.negative_prompt || '';
+    const params = {};
+    if (obj.Source || sourceFallback) params.Model = String(obj.Source || sourceFallback);
+    if (inner.steps !== undefined) params.Steps = String(inner.steps);
+    if (inner.scale !== undefined) params['CFG scale'] = String(inner.scale);
+    if (inner.sampler) params.Sampler = String(inner.sampler);
+    if (inner.seed !== undefined) params.Seed = String(inner.seed);
+    if (inner.width && inner.height) params.Size = `${inner.width}x${inner.height}`;
+    if (inner.sm !== undefined) params.SMEA = inner.sm ? (inner.sm_dyn ? 'SMEA + DYN' : 'SMEA') : 'Off';
+
+    return {
+      generator: 'NovelAI',
+      positive: String(positive).trim(),
+      negative: String(negative).trim(),
+      params,
+      raw: JSON.stringify(obj, null, 2)
+    };
+  }
+
+  // NovelAI / sd-webui-stealth-pnginfo LSB reader (column-major, MSB-first)
+  async function readNovelAiStealth(imageData) {
+    if (!imageData || !imageData.data || !imageData.width || !imageData.height) {
+      return { present: false };
+    }
+    const { width, height, data } = imageData;
+    const totalPixels = width * height;
+    if (totalPixels < 200) return { present: false };
+
+    function readStream(channelMode) {
+      const bitCap = channelMode === 'alpha' ? totalPixels : totalPixels * 3;
+      const magicLen = 15; // "stealth_pnginfo" / "stealth_pngcomp" / "stealth_rgbinfo" / "stealth_rgbcomp"
+      if (bitCap < (magicLen + 4) * 8) return null;
+
+      let pxIdx = 0;
+      let chanIdx = 0;
+
+      function nextBit() {
+        if (channelMode === 'alpha') {
+          if (pxIdx >= totalPixels) return -1;
+          const x = Math.floor(pxIdx / height);
+          const y = pxIdx % height;
+          pxIdx++;
+          return data[(y * width + x) * 4 + 3] & 1;
+        }
+        if (pxIdx >= totalPixels) return -1;
+        const x = Math.floor(pxIdx / height);
+        const y = pxIdx % height;
+        const bit = data[(y * width + x) * 4 + chanIdx] & 1;
+        chanIdx++;
+        if (chanIdx === 3) { chanIdx = 0; pxIdx++; }
+        return bit;
+      }
+
+      function readBytes(count) {
+        const out = new Uint8Array(count);
+        for (let i = 0; i < count; i++) {
+          let byte = 0;
+          for (let b = 0; b < 8; b++) {
+            const bit = nextBit();
+            if (bit < 0) return null;
+            byte = (byte << 1) | bit;
+          }
+          out[i] = byte;
+        }
+        return out;
+      }
+
+      const magicBytes = readBytes(magicLen);
+      if (!magicBytes) return null;
+      const magic = decodeLatin1(magicBytes);
+      const validMagics = channelMode === 'alpha'
+        ? ['stealth_pnginfo', 'stealth_pngcomp']
+        : ['stealth_rgbinfo', 'stealth_rgbcomp'];
+      if (!validMagics.includes(magic)) return null;
+
+      const lenBytes = readBytes(4);
+      if (!lenBytes) return null;
+      const bitLength = ((lenBytes[0] << 24) | (lenBytes[1] << 16) | (lenBytes[2] << 8) | lenBytes[3]) >>> 0;
+      const byteLength = bitLength >>> 3;
+      if (!byteLength || byteLength > 2 * 1024 * 1024 || (magicLen + 4 + byteLength) * 8 > bitCap) {
+        return null;
+      }
+      const payload = readBytes(byteLength);
+      if (!payload) return null;
+      return {
+        mode: channelMode,
+        magic,
+        compressed: magic.endsWith('comp'),
+        payload
+      };
+    }
+
+    const found = readStream('alpha') || readStream('rgb');
+    if (!found) return { present: false };
+
+    let text = '';
+    if (found.compressed) {
+      const inflated = await decompressBytes(found.payload, 'gzip');
+      if (inflated) text = decodeUtf8(inflated);
+    } else {
+      text = decodeUtf8(found.payload);
+    }
+
+    const parsed = parseNovelAiPayload(text) || parseA1111Parameters(text) || {
+      generator: 'NovelAI Stealth',
+      positive: text.slice(0, 2000),
+      negative: '',
+      params: {},
+      raw: text
+    };
+
+    return {
+      present: true,
+      mode: found.mode,
+      magic: found.magic,
+      compressed: found.compressed,
+      bytes: found.payload.length,
+      ...parsed
+    };
+  }
+
+  // Embeds uncompressed NovelAI-compatible stealth_pnginfo into ImageData alpha LSB (for Demo & tests)
+  function embedNovelAiStealth(imageData, text) {
+    const { width, height, data } = imageData;
+    const enc = new TextEncoder();
+    const magicBytes = enc.encode('stealth_pnginfo');
+    const payloadBytes = enc.encode(String(text || ''));
+    const bitLength = payloadBytes.length * 8;
+    const header = new Uint8Array(magicBytes.length + 4 + payloadBytes.length);
+    header.set(magicBytes, 0);
+    header[15] = (bitLength >>> 24) & 0xFF;
+    header[16] = (bitLength >>> 16) & 0xFF;
+    header[17] = (bitLength >>> 8) & 0xFF;
+    header[18] = bitLength & 0xFF;
+    header.set(payloadBytes, 19);
+
+    const totalBits = header.length * 8;
+    if (totalBits > width * height) {
+      throw new Error('Image too small for stealth payload');
+    }
+
+    // Set all alpha to 254/255 first so image looks fully opaque
+    for (let i = 3; i < data.length; i += 4) data[i] = 255;
+
+    let bitPos = 0;
+    for (let x = 0; x < width && bitPos < totalBits; x++) {
+      for (let y = 0; y < height && bitPos < totalBits; y++) {
+        const byteVal = header[bitPos >>> 3];
+        const bit = (byteVal >>> (7 - (bitPos & 7))) & 1;
+        const idx = (y * width + x) * 4 + 3;
+        data[idx] = (data[idx] & 0xFE) | bit; // 254 or 255 (imperceptible)
+        bitPos++;
+      }
+    }
+    return imageData;
+  }
+
+  // Injects a valid PNG chunk (with IEEE CRC32) right after IHDR (used for Demo & tests)
+  function injectPngChunk(pngBytes, type, payloadBytes) {
+    const src = pngBytes instanceof Uint8Array ? pngBytes : new Uint8Array(pngBytes);
+    const view = new DataView(src.buffer, src.byteOffset, src.byteLength);
+    const ihdrLen = view.getUint32(8, false);
+    const insertAt = 8 + 12 + ihdrLen;
+    const payload = payloadBytes instanceof Uint8Array ? payloadBytes : new Uint8Array(payloadBytes);
+    const chunk = new Uint8Array(12 + payload.length);
+    const cv = new DataView(chunk.buffer);
+    cv.setUint32(0, payload.length, false);
+    for (let i = 0; i < 4; i++) chunk[4 + i] = type.charCodeAt(i);
+    chunk.set(payload, 8);
+    cv.setUint32(8 + payload.length, crc32(chunk, 4, 8 + payload.length), false);
+    return concatUint8Arrays([src.subarray(0, insertAt), chunk, src.subarray(insertAt)]);
+  }
+
+  async function inspectAiMetadata(buffer, options) {
+    const opts = options || {};
+    const base = readImageMetadata(buffer);
+    const format = base.format;
+    const view = new DataView(buffer);
+    const src = new Uint8Array(buffer);
+    const len = view.byteLength;
+
+    const c2paRawChunks = [];
+    let c2paContainer = '';
+    const xmpStrings = [];
+    const iptcStrings = [];
+    const textEntries = []; // { key, source, value }
+    const rawChunks = []; // { container, label, bytes, category }
+
+    if (format === 'JPEG') {
+      let offset = 2;
+      while (offset + 4 <= len) {
+        if (view.getUint8(offset) !== 0xFF) break;
+        while (offset + 1 < len && view.getUint8(offset + 1) === 0xFF) offset++;
+        const marker = view.getUint8(offset + 1);
+        if (marker === 0xDA || marker === 0xD9) break;
+        if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { offset += 2; continue; }
+        const segLen = view.getUint16(offset + 2, false);
+        if (segLen < 2 || offset + 2 + segLen > len) break;
+        const pStart = offset + 4;
+        const pLen = segLen - 2;
+
+        if (marker === 0xE1) {
+          const head6 = readAscii(view, pStart, 6);
+          const head35 = readAscii(view, pStart, 35);
+          if (head6 === 'Exif') {
+            rawChunks.push({ container: 'JPEG APP1', label: `EXIF${base.tagCount ? ` (${base.tagCount} tags)` : ''}`, bytes: 2 + segLen, category: 'exif' });
+          } else if (head35.startsWith('http://ns.adobe.com/xap/') || head35.startsWith('http://ns.adobe.com/xmp/')) {
+            xmpStrings.push(decodeUtf8(src.subarray(pStart, pStart + pLen)));
+            rawChunks.push({ container: 'JPEG APP1', label: 'Adobe XMP', bytes: 2 + segLen, category: 'xmp' });
+          }
+        } else if (marker === 0xEB && isJpegC2paSegment(view, pStart, pLen)) {
+          c2paContainer = 'JPEG APP11';
+          c2paRawChunks.push(src.subarray(pStart, pStart + pLen));
+          rawChunks.push({ container: 'JPEG APP11', label: 'C2PA / JUMBF', bytes: 2 + segLen, category: 'c2pa' });
+        } else if (marker === 0xED) {
+          iptcStrings.push(extractPrintableRuns(src.subarray(pStart, pStart + pLen), 4).join(' '));
+          rawChunks.push({ container: 'JPEG APP13', label: 'IPTC / Photoshop', bytes: 2 + segLen, category: 'iptc' });
+        } else if (marker === 0xFE) {
+          const comTxt = decodeUtf8(src.subarray(pStart, pStart + pLen)).replace(/\0+$/g, '').trim();
+          if (comTxt) textEntries.push({ key: 'JPEG Comment', source: 'JPEG COM', value: comTxt });
+          rawChunks.push({ container: 'JPEG COM', label: 'Comment', bytes: 2 + segLen, category: 'text' });
+        }
+        offset += 2 + segLen;
+      }
+    } else if (format === 'PNG') {
+      let offset = 8;
+      while (offset + 12 <= len) {
+        const chunkLen = view.getUint32(offset, false);
+        const type = readAscii(view, offset + 4, 4);
+        const pStart = offset + 8;
+        if (offset + 12 + chunkLen > len) break;
+
+        if (type === 'eXIf') {
+          rawChunks.push({ container: 'PNG eXIf', label: `EXIF${base.tagCount ? ` (${base.tagCount} tags)` : ''}`, bytes: 12 + chunkLen, category: 'exif' });
+        } else if (type === 'caBX') {
+          c2paContainer = 'PNG caBX';
+          c2paRawChunks.push(src.subarray(pStart, pStart + chunkLen));
+          rawChunks.push({ container: 'PNG caBX', label: 'C2PA / JUMBF', bytes: 12 + chunkLen, category: 'c2pa' });
+        } else if (type === 'tEXt') {
+          const chunk = src.subarray(pStart, pStart + chunkLen);
+          const nul = chunk.indexOf(0);
+          if (nul > 0) {
+            const key = decodeLatin1(chunk.subarray(0, nul));
+            const val = decodeLatin1(chunk.subarray(nul + 1));
+            textEntries.push({ key, source: 'PNG tEXt', value: val });
+            rawChunks.push({ container: 'PNG tEXt', label: key, bytes: 12 + chunkLen, category: 'text' });
+          }
+        } else if (type === 'zTXt') {
+          const chunk = src.subarray(pStart, pStart + chunkLen);
+          const nul = chunk.indexOf(0);
+          if (nul > 0 && nul + 2 < chunk.length) {
+            const key = decodeLatin1(chunk.subarray(0, nul));
+            const inflated = await decompressBytes(chunk.subarray(nul + 2), 'deflate');
+            if (inflated) {
+              textEntries.push({ key, source: 'PNG zTXt', value: decodeUtf8(inflated) });
+            }
+            rawChunks.push({ container: 'PNG zTXt', label: `${key} (zlib)`, bytes: 12 + chunkLen, category: 'text' });
+          }
+        } else if (type === 'iTXt') {
+          const chunk = src.subarray(pStart, pStart + chunkLen);
+          const nul1 = chunk.indexOf(0);
+          if (nul1 > 0 && nul1 + 3 <= chunk.length) {
+            const key = decodeLatin1(chunk.subarray(0, nul1));
+            const compFlag = chunk[nul1 + 1];
+            let pos = nul1 + 3;
+            const nul2 = chunk.indexOf(0, pos);
+            if (nul2 >= 0) {
+              const nul3 = chunk.indexOf(0, nul2 + 1);
+              if (nul3 >= 0) {
+                const rawVal = chunk.subarray(nul3 + 1);
+                let val = '';
+                if (compFlag === 1) {
+                  const inflated = await decompressBytes(rawVal, 'deflate');
+                  val = inflated ? decodeUtf8(inflated) : '';
+                } else {
+                  val = decodeUtf8(rawVal);
+                }
+                if (key === 'XML:com.adobe.xmp') {
+                  xmpStrings.push(val);
+                  rawChunks.push({ container: 'PNG iTXt', label: 'XML:com.adobe.xmp', bytes: 12 + chunkLen, category: 'xmp' });
+                } else {
+                  if (val) textEntries.push({ key, source: 'PNG iTXt', value: val });
+                  rawChunks.push({ container: 'PNG iTXt', label: key, bytes: 12 + chunkLen, category: 'text' });
+                }
+              }
+            }
+          }
+        }
+        if (type === 'IEND') break;
+        offset += 12 + chunkLen;
+      }
+    } else if (format === 'WEBP') {
+      let offset = 12;
+      while (offset + 8 <= len) {
+        const type = readAscii(view, offset, 4);
+        const chunkLen = view.getUint32(offset + 4, true);
+        const padded = chunkLen + (chunkLen % 2);
+        const pStart = offset + 8;
+        if (pStart + chunkLen > len) break;
+        if (type === 'EXIF') {
+          rawChunks.push({ container: 'WebP EXIF', label: `EXIF${base.tagCount ? ` (${base.tagCount} tags)` : ''}`, bytes: 8 + padded, category: 'exif' });
+        } else if (type === 'XMP ') {
+          xmpStrings.push(decodeUtf8(src.subarray(pStart, pStart + chunkLen)));
+          rawChunks.push({ container: 'WebP XMP', label: 'Adobe XMP', bytes: 8 + padded, category: 'xmp' });
+        } else if (type === 'C2PA' || type === 'JUMB') {
+          c2paContainer = `WebP ${type}`;
+          c2paRawChunks.push(src.subarray(pStart, pStart + chunkLen));
+          rawChunks.push({ container: `WebP ${type}`, label: 'C2PA / JUMBF', bytes: 8 + padded, category: 'c2pa' });
+        }
+        offset += 8 + padded;
+      }
+    }
+
+    // Also inspect EXIF UserComment & ComfyUI WebP/JPEG EXIF Make/ImageDescription ("Prompt:" / "Workflow:")
+    const userComment = extractExifUserComment(buffer, format);
+    if (userComment) {
+      textEntries.push({ key: 'UserComment', source: 'EXIF', value: userComment });
+    }
+    const exifFieldsToCheck = [base.fields && base.fields.description, base.fields && base.fields.make];
+    for (const val of exifFieldsToCheck) {
+      if (!val || typeof val !== 'string') continue;
+      if (/^Prompt:\s*\{/i.test(val)) {
+        textEntries.push({ key: 'prompt', source: 'EXIF (ComfyUI)', value: val.replace(/^Prompt:\s*/i, '') });
+      } else if (/^Workflow:\s*\{/i.test(val)) {
+        textEntries.push({ key: 'workflow', source: 'EXIF (ComfyUI)', value: val.replace(/^Workflow:\s*/i, '') });
+      }
+    }
+
+    const c2pa = parseC2paSummary(c2paRawChunks, c2paContainer);
+    const iptcAi = parseXmpAndIptcAi(xmpStrings, iptcStrings);
+
+    // Parse structured AI prompts from PNG text chunks / EXIF UserComment / ComfyUI EXIF
+    const byKey = {};
+    for (const entry of textEntries) {
+      if (!byKey[entry.key]) byKey[entry.key] = entry.value;
+    }
+
+    let promptInfo = null;
+    if (byKey.parameters && /Steps:|Negative prompt:|CFG scale:|Sampler:|Model:/i.test(byKey.parameters)) {
+      promptInfo = parseA1111Parameters(byKey.parameters);
+    } else if (byKey.prompt && byKey.prompt.trim().startsWith('{')) {
+      promptInfo = parseComfyUiPrompt(byKey.prompt, byKey.workflow);
+    } else if ((byKey.Software && /NovelAI/i.test(byKey.Software)) || (byKey.Source && /NovelAI/i.test(byKey.Source)) || (byKey.Comment && /"uc"\s*:|"steps"\s*:/.test(byKey.Comment))) {
+      promptInfo = parseNovelAiPayload(byKey.Comment || '{}', byKey.Description || '', byKey.Source || '');
+    } else if (userComment && /Steps:|Negative prompt:|CFG scale:/i.test(userComment)) {
+      promptInfo = parseA1111Parameters(userComment);
+    } else if (byKey.invokeai_metadata || byKey['sd-metadata'] || byKey.sui_image_params) {
+      const k = byKey.invokeai_metadata ? 'InvokeAI' : (byKey.sui_image_params ? 'SwarmUI' : 'Stable Diffusion');
+      const raw = byKey.invokeai_metadata || byKey.sui_image_params || byKey['sd-metadata'];
+      promptInfo = { generator: k, positive: '', negative: '', params: {}, raw };
+    } else if (byKey.Description && (byKey.Author || byKey.Software || /--\w+/.test(byKey.Description))) {
+      promptInfo = {
+        generator: /Midjourney/i.test(byKey.Author || byKey.Software || '') || /--ar |--v |--stylize /.test(byKey.Description) ? 'Midjourney' : (byKey.Software || 'AI Image Metadata'),
+        positive: byKey.Description,
+        negative: '',
+        params: byKey.Author ? { Author: byKey.Author } : {},
+        raw: byKey.Description
+      };
+    }
+
+    const stealth = opts.imageData ? await readNovelAiStealth(opts.imageData) : { present: false };
+    if (stealth && stealth.present) {
+      rawChunks.push({
+        container: stealth.mode === 'alpha' ? 'PNG Alpha LSB' : 'PNG RGB LSB',
+        label: stealth.magic,
+        bytes: stealth.bytes || 0,
+        category: 'stealth'
+      });
+    }
+
+    const hasAiPrompt = Boolean(promptInfo) || Boolean(byKey.workflow);
+    const hasStealth = Boolean(stealth && stealth.present);
+    const exifSoftwareAi = Boolean(base.fields && /OpenAI|ChatGPT|DALL|Midjourney|Firefly|NovelAI|ComfyUI|Stable Diffusion|Flux|Imagen|Gemini/i.test(base.fields.software || base.fields.description || ''));
+
+    const aiDetected = Boolean(c2pa.present || iptcAi.hasAiFlag || hasAiPrompt || hasStealth || exifSoftwareAi);
+
+    let instagramAiRisk = 'none';
+    if (c2pa.hasAiAssertion || /trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia/i.test(iptcAi.digitalSourceType || c2pa.digitalSourceType || '')) {
+      instagramAiRisk = 'high';
+    } else if (c2pa.present || iptcAi.hasAiFlag || hasAiPrompt || hasStealth || exifSoftwareAi) {
+      instagramAiRisk = 'medium';
+    }
+
+    return {
+      ...base,
+      c2pa,
+      iptcAi,
+      promptInfo,
+      comfyWorkflowPresent: Boolean(byKey.workflow),
+      textEntries,
+      rawChunks,
+      stealth,
+      aiDetected,
+      instagramAiRisk
+    };
+  }
+
   global.RecneoExif = {
     detectFormat,
     readImageMetadata,
@@ -1102,6 +1982,10 @@
     formatCleanNumber,
     formatShutter,
     formatCameraLabel,
-    formatSettingsLine
+    formatSettingsLine,
+    inspectAiMetadata,
+    readNovelAiStealth,
+    embedNovelAiStealth,
+    injectPngChunk
   };
 })(typeof window !== 'undefined' ? window : globalThis);

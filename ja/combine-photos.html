@@ -222,38 +222,111 @@
 <body class="bg-white text-ink font-sans selection:bg-ink selection:text-white">
 
   <!-- NAVIGATION -->
-  <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-full flex items-center justify-between">
-      <a href="/ja/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink">
+  <!-- RECNEO:HEADER -->
+  <style>.nav-dropdown.is-open{opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important;}</style>
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-hairline/80">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-[68px] flex items-center justify-between">
+      <a href="/ja/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink hover:opacity-65 transition-opacity">
         RECNEO
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[13px] font-normal text-muted">
-        <a href="/ja/photo-frame" class="hover:text-ink transition-colors whitespace-nowrap">フォトフレーム</a>
-        <a href="/ja/combine-photos" class="text-ink font-medium whitespace-nowrap">画像結合</a>
-        <a href="/ja/split-image" class="hover:text-ink transition-colors whitespace-nowrap">画像分割</a>
-        <a href="/ja/remove-exif" class="hover:text-ink transition-colors whitespace-nowrap">EXIF削除</a>
-        <a href="/ja/exif-editor" class="hover:text-ink transition-colors whitespace-nowrap">EXIF確認・編集</a>
-        <a href="/ja/redact-image" class="hover:text-ink transition-colors whitespace-nowrap">モザイク・黒塗り</a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-muted" aria-label="メインナビゲーション">
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 hover:text-ink py-1 transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>フォトフレーム</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-3 z-50 w-[300px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/ja/photo-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">すべてのフォトフレーム</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">白枠・ギャラリーマット・EXIF・フィルム・すりガラス</div>
+              </a>
+              <a href="/ja/white-border" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">白枠・インスタ余白追加</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">3:4・4:5・1:1へ切り抜きなしで美しい白枠を追加</div>
+              </a>
+              <a href="/ja/exif-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">カメラEXIFフレーム</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">機種名・焦点距離・F値・シャッター速度・ISOを自動印字</div>
+              </a>
+              <a href="/ja/film-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">35mmフィルム枠</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">パーフォレーションとコマ番号付きのアナログフィルム風</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/ja/combine-photos" class="text-ink font-medium py-1 border-b border-ink transition-colors whitespace-nowrap">画像結合</a>
+        <a href="/ja/split-image" class="hover:text-ink py-1 transition-colors whitespace-nowrap">画像分割</a>
+
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 hover:text-ink py-1 transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>EXIF・プライバシー</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute right-0 top-full pt-3 z-50 w-[316px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/ja/remove-exif" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">EXIF削除（一括無劣化）</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">GPS位置情報・カメラ情報・撮影日時をまとめて削除</div>
+              </a>
+              <a href="/ja/remove-gps" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">位置情報・GPSのみ削除</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">カメラ設定を残したままGPS座標だけを安全に消去</div>
+              </a>
+              <a href="/ja/ai-metadata-remover" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">AIメタデータ・C2PA確認＆削除</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">C2PA・IPTC AIタグ・PNGプロンプト・NAIステルスを確認＆削除</div>
+              </a>
+              <a href="/ja/exif-editor" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">EXIF確認・編集</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">カメラ・レンズ・撮影日時・GPS情報をブラウザで閲覧・編集</div>
+              </a>
+              <a href="/ja/redact-image" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">画像モザイク・黒塗り</div>
+                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">スクショや写真の個人情報・顔・文字をローカルで隠す</div>
+              </a>
+            </div>
+          </div>
+        </div>
       </nav>
 
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
+      <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-ink" aria-label="メニュー">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-6">
-      <div class="flex flex-col space-y-2 text-[15px] font-light">
-        <a href="/ja/" class="py-2 text-left text-muted hover:text-ink">ホーム</a>
-        <a href="/ja/photo-frame" class="py-2 text-left text-muted hover:text-ink">フォトフレーム</a>
-        <a href="/ja/combine-photos" class="py-2 text-left text-ink font-normal">画像結合</a>
-        <a href="/ja/split-image" class="py-2 text-left text-muted hover:text-ink">画像分割</a>
-        <a href="/ja/remove-exif" class="py-2 text-left text-muted hover:text-ink">EXIF削除</a>
-        <a href="/ja/exif-editor" class="py-2 text-left text-muted hover:text-ink">EXIF確認・編集</a>
-        <a href="/ja/redact-image" class="py-2 text-left text-muted hover:text-ink">モザイク・黒塗り</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-5 max-h-[82vh] overflow-y-auto">
+      <div class="flex flex-col space-y-4 text-[14px] font-light">
+        <div class="flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">フォトフレーム・編集</div>
+          <a href="/ja/photo-frame" class="py-1.5 text-left text-muted hover:text-ink">フォトフレーム</a>
+          <a href="/ja/white-border" class="py-1.5 text-left text-muted hover:text-ink">白枠追加</a>
+          <a href="/ja/exif-frame" class="py-1.5 text-left text-muted hover:text-ink">EXIFフレーム</a>
+          <a href="/ja/film-frame" class="py-1.5 text-left text-muted hover:text-ink">35mmフィルム枠</a>
+          <a href="/ja/combine-photos" class="py-1.5 text-left text-ink font-normal">画像結合</a>
+          <a href="/ja/split-image" class="py-1.5 text-left text-muted hover:text-ink">画像分割</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">EXIF・プライバシー</div>
+          <a href="/ja/remove-exif" class="py-1.5 text-left text-muted hover:text-ink">EXIF削除</a>
+          <a href="/ja/remove-gps" class="py-1.5 text-left text-muted hover:text-ink">位置情報・GPS削除</a>
+          <a href="/ja/ai-metadata-remover" class="py-1.5 text-left text-muted hover:text-ink">AIメタデータ・C2PA削除</a>
+          <a href="/ja/exif-editor" class="py-1.5 text-left text-muted hover:text-ink">EXIF確認・編集</a>
+          <a href="/ja/redact-image" class="py-1.5 text-left text-muted hover:text-ink">モザイク・黒塗り</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex items-center gap-4 text-[12px] font-mono text-muted">
+          <a href="/combine-photos" hreflang="en" class="hover:text-ink transition-colors">EN</a>
+          <span class="text-ink">日本語</span>
+          <a href="/ko/combine-photos" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
       </div>
     </div>
   </header>
+  <script>(function(){if(window.__recneoToggleNav)return;window.__recneoToggleNav=function(btn){var dd=btn.parentElement.querySelector('.nav-dropdown');var open=dd&&dd.classList.contains('is-open');document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});if(dd&&!open)dd.classList.add('is-open');};document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd-wrap')){document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});}});})();</script>
+  <!-- /RECNEO:HEADER -->
 
   <!-- MAIN WORKSPACE -->
   <main class="bg-white min-h-screen">
@@ -637,29 +710,31 @@
   </main>
 
   <!-- FOOTER -->
+  <!-- RECNEO:FOOTER -->
   <footer class="bg-white border-t border-hairline text-[13px]">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
         <div class="col-span-2 space-y-3">
           <a href="/ja/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
-          <div class="text-[13px] font-light text-muted max-w-xs">すべての写真に美しい余白を。プライバシー重視のローカル写真編集ツール。</div>
+          <div class="text-[13px] font-light text-muted max-w-xs">すべてのフレームを、あなたの表現に。サーバー送信なしのブラウザ写真ツール。</div>
         </div>
         <div class="space-y-3">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">フォトスタジオ</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">フォトフレーム・編集</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/ja/photo-frame" class="hover:text-ink transition-colors">フォトフレーム</a></li>
-            <li><a href="/ja/white-border" class="hover:text-ink transition-colors">写真に白枠をつける</a></li>
+            <li><a href="/ja/white-border" class="hover:text-ink transition-colors">白枠追加</a></li>
             <li><a href="/ja/exif-frame" class="hover:text-ink transition-colors">EXIFフレーム</a></li>
-            <li><a href="/ja/film-frame" class="hover:text-ink transition-colors">フィルム風フレーム</a></li>
-            <li><a href="/ja/combine-photos" class="text-ink font-normal">画像結合・連結</a></li>
-            <li><a href="/ja/split-image" class="hover:text-ink transition-colors">画像分割・9分割</a></li>
+            <li><a href="/ja/film-frame" class="hover:text-ink transition-colors">35mmフィルム枠</a></li>
+            <li><a href="/ja/combine-photos" class="text-ink font-normal">画像結合</a></li>
+            <li><a href="/ja/split-image" class="hover:text-ink transition-colors">画像分割</a></li>
           </ul>
         </div>
         <div class="space-y-3">
           <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF・プライバシー</div>
           <ul class="space-y-2.5 text-muted font-light">
             <li><a href="/ja/remove-exif" class="hover:text-ink transition-colors">EXIF削除</a></li>
-            <li><a href="/ja/remove-gps" class="hover:text-ink transition-colors">位置情報（GPS）削除</a></li>
+            <li><a href="/ja/remove-gps" class="hover:text-ink transition-colors">位置情報・GPS削除</a></li>
+            <li><a href="/ja/ai-metadata-remover" class="hover:text-ink transition-colors">AIメタデータ・C2PA削除</a></li>
             <li><a href="/ja/exif-editor" class="hover:text-ink transition-colors">EXIF確認・編集</a></li>
             <li><a href="/ja/redact-image" class="hover:text-ink transition-colors">モザイク・黒塗り</a></li>
           </ul>
@@ -668,7 +743,7 @@
       <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
         <span>© Recneo</span>
         <div class="flex items-center gap-4 font-mono text-[11px]">
-          <span>100% ローカル処理 · サーバー送信なし</span>
+          <span>100% ブラウザ内処理 · サーバー送信なし</span>
           <span class="text-hairline">|</span>
           <a href="/combine-photos" hreflang="en" class="hover:text-ink transition-colors">EN</a>
           <span class="text-ink">日本語</span>
@@ -677,6 +752,7 @@
       </div>
     </div>
   </footer>
+  <!-- /RECNEO:FOOTER -->
 
   <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
 
