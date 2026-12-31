@@ -43,6 +43,7 @@ const LOCALES = {
     primaryAria: 'Primary',
     tagline: 'Make every frame yours. Privacy-first local browser photography tools.',
     localBadge: '100% Client-Side · Zero Upload',
+    friendTitle: 'BoxFrame — CD & Album Display Frames',
     nav: {
       frameGroup: 'Photo Frame',
       combine: 'Combine Photos',
@@ -79,6 +80,7 @@ const LOCALES = {
     primaryAria: 'メインナビゲーション',
     tagline: 'すべてのフレームを、あなたの表現に。サーバー送信なしのブラウザ写真ツール。',
     localBadge: '100% ブラウザ内処理 · サーバー送信なし',
+    friendTitle: 'BoxFrame — CD・アルバム用木製ディスプレイフレーム',
     nav: {
       frameGroup: 'フォトフレーム',
       combine: '画像結合',
@@ -115,6 +117,7 @@ const LOCALES = {
     primaryAria: '주요 메뉴',
     tagline: '모든 프레임을 나만의 시선으로. 서버 업로드 없는 무료 브라우저 사진 도구.',
     localBadge: '100% 브라우저 로컬 처리 · 서버 업로드 없음',
+    friendTitle: 'BoxFrame — CD·앨범 원목 디스플레이 액자',
     nav: {
       frameGroup: '포토 프레임',
       combine: '사진 합치기',
@@ -273,6 +276,12 @@ function renderFooter(locale, page) {
     return `            <li><a href="${pageUrl(locale, slug)}" class="${cls}">${esc(label)}</a></li>`;
   };
 
+  const copyrightHtml = `<div class="flex flex-wrap items-center gap-3">
+          <span>© Recneo</span>
+          <span class="text-hairline">·</span>
+          <a href="https://www.boxframe.cn/en/" target="_blank" rel="noopener" title="${esc(cfg.friendTitle)}" class="hover:text-ink transition-colors">BoxFrame</a>
+        </div>`;
+
   return `<!-- RECNEO:FOOTER -->
   <footer class="bg-white border-t border-hairline text-[13px]">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
@@ -295,7 +304,7 @@ ${privacyLinks.map(liHtml).join('\n')}
         </div>
       </div>
       <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
-        <span>© Recneo</span>
+        ${copyrightHtml}
         <div class="flex items-center gap-4 font-mono text-[11px]">
           <span>${esc(cfg.localBadge)}</span>
           <span class="text-hairline">|</span>

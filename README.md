@@ -1,6 +1,6 @@
 # [Recneo](https://recneo.com)
 
-### Add white borders, camera EXIF frames, and 35mm film borders to photos in your browser.
+### Free, browser-local studio for photo frames, social layouts, screenshot redaction, and lossless EXIF / C2PA metadata cleanup.
 
 MIT License · README: English · [日本語](./README.ja.md) · [한국어](./README.ko.md)
 
@@ -8,7 +8,7 @@ MIT License · README: English · [日本語](./README.ja.md) · [한국어](./R
 
 ## What is Recneo?
 
-Recneo is a small, open-source browser studio for framing photos and managing EXIF metadata locally, without installing an app or uploading files to a server.
+Recneo is a small, open-source browser studio for framing photos, preparing social layouts, redacting screenshots, and managing image metadata locally—without installing an app or uploading files to a server.
 
 It started from a simple annoyance: putting a clean white border or camera settings frame on a photo before posting usually meant using a mobile app that compresses the image, adds a watermark, or locks basic layouts behind a subscription.
 
@@ -16,27 +16,36 @@ It started from a simple annoyance: putting a clean white border or camera setti
 
 The main tool is the [Photo Frame Generator](https://recneo.com/photo-frame), which includes seven layouts (Minimal White, Classic EXIF, Cinematic 2.39:1, 35mm Film, Editorial Mat, Frosted Glass, and Gallery Print) and exports at original resolution.
 
-If you want to go straight into a single workflow, there are dedicated pages to [add a white border to photos](https://recneo.com/white-border) for Instagram (`4:5`, `1:1`, `3:4`, `9:16`, or original ratio without cropping), build a [camera EXIF frame](https://recneo.com/exif-frame) with automatic Fujifilm, Leica, Sony, Ricoh GR, Canon, Nikon, or phone shooting parameters, or wrap shots in a [35mm film border](https://recneo.com/film-frame) like Kodak Portra 400, Ilford HP5, and CineStill 800T.
+If you want to go straight into a single workflow, there are dedicated pages to [add a white border to photos](https://recneo.com/white-border) for Instagram (`4:5`, `1:1`, `3:4`, `9:16`, or original ratio without cropping), build a [camera EXIF frame](https://recneo.com/exif-frame) with automatic Fujifilm, Leica, Sony, Ricoh GR, Hasselblad, Canon, Nikon, or phone shooting parameters, or wrap shots in a [35mm film border](https://recneo.com/film-frame) like Kodak Portra 400, Ilford HP5, and CineStill 800T.
 
 When a photo includes EXIF data, Recneo reads the camera model, lens, focal length, aperture, shutter speed, and ISO locally so you can print them cleanly in the margin, or type custom text for film scans.
 
-## EXIF viewer, EXIF editor, and metadata removal
+## Combining photos and splitting grids / carousels
 
-EXIF metadata is useful when you want to display how a photo was shot, and risky when it quietly leaves your GPS location or device details inside a public upload.
+For multi-photo posts and panoramic layouts without cropping surprises:
 
-Because Recneo already parses EXIF bytes in the browser, it also includes a standalone [EXIF viewer and EXIF editor](https://recneo.com/exif-editor) for inspecting full metadata tags and editing fields like Date Taken, camera info, or copyright.
+- [Combine Photos Side by Side](https://recneo.com/combine-photos) merges up to 20 photos horizontally, vertically, or into 2-to-4-column grids with adjustable gaps, white borders or transparent PNG/WebP backgrounds, per-photo rotate/flip/drag-reorder, undo/redo, and optional EXIF removal.
+- [Image Splitter & Instagram Grid / Carousel Maker](https://recneo.com/split-image) cuts a photo into `3×3` grids, `2×2` squares, `1×3` banners, halves, or seamless 2-to-6-slide panorama carousels (`4:5`, `3:4`, `1:1`, `9:16`) with pan-and-zoom framing, reverse profile numbering, single-tile or ZIP export, and optional EXIF removal.
 
-When you just want to clean files before sharing, you can [clear and remove EXIF data](https://recneo.com/remove-exif) (including GPS, XMP, and IPTC, with batch ZIP download) or [remove GPS location from photos](https://recneo.com/remove-gps) while keeping your camera and lens settings intact.
+## EXIF, GPS, AI / C2PA metadata, and screenshot redaction
 
-Unlike canvas-based tools that re-encode the image, the EXIF viewer, editor, and remover modify JPEG and PNG binary segments directly so your original pixels and ICC color profiles stay untouched.
+Metadata is useful when you want to display how a photo was shot, and risky when it quietly leaves your GPS coordinates, device IDs, or embedded generation prompts inside a public upload.
+
+- [EXIF Viewer & Photo Metadata Editor](https://recneo.com/exif-editor) lets you search and inspect full metadata tags and edit fields like Date Taken, camera info, artist, or copyright locally.
+- [Remove EXIF Data](https://recneo.com/remove-exif) strips EXIF, GPS, XMP, IPTC, and text comments across JPEG, PNG, and WebP files with batch ZIP download.
+- [Remove Location & GPS from Photo](https://recneo.com/remove-gps) clears GPS latitude, longitude, and altitude while keeping your camera, lens, and exposure settings intact.
+- [AI Metadata Remover & C2PA Cleaner](https://recneo.com/ai-metadata-remover) inspects and strips C2PA Content Credentials (JPEG APP11, PNG `caBX`, WebP C2PA), IPTC `DigitalSourceType` AI tags, Stable Diffusion / ComfyUI / Midjourney PNG prompts, and NovelAI alpha-channel stealth metadata—with an option to keep normal camera EXIF and export batches as ZIP.
+- [Redact, Censor & Pixelate Image](https://recneo.com/redact-image) auto-detects text blocks in screenshots for one-click blackouts, supports irreversible solid, clean-erase, and noise fills (with anti-width jitter to resist AI reconstruction) as well as face/plate censoring, and automatically strips EXIF, GPS, and device IDs on export.
+
+Unlike canvas-based tools that re-encode the image, the EXIF viewer, editor, EXIF/GPS removers, and standard C2PA/metadata cleaners modify JPEG, PNG, and WebP binary segments directly so your original pixels and ICC color profiles (`sRGB` / `Display P3`) stay untouched.
 
 ## Does anything ever get uploaded?
 
-No. Everything runs inside your browser using plain HTML, CSS, and two vanilla JavaScript files (`frame-studio.js` and `exif-engine.js`). There is no backend, no account system, and no analytics script. You can verify this by reading the source here or watching your browser's Network tab while using the site.
+No. Every image stays strictly inside your browser, processed by plain HTML, CSS, and five vanilla JavaScript engines (`frame-studio.js`, `exif-engine.js`, `combine-engine.js`, `split-engine.js`, and `redact-engine.js`). There is no backend, no server-side image storage, and no account system. You can inspect the source here or watch your browser's Network tab while editing to confirm zero image data leaves your device.
 
 ## Any caveats?
 
-Framing a photo renders a new image on an HTML5 canvas, so JPEG exports will re-encode at the quality level you pick (choose PNG if you want lossless output). Only the standalone EXIF remover and editor operate losslessly on the original file bytes.
+Framing, combining, splitting, and redacting render a new image on an HTML5 canvas, so JPEG exports will re-encode at the quality level you pick (choose PNG if you want lossless output). Only the standalone metadata removers and EXIF editor operate losslessly on the original file bytes (except cleaning NovelAI alpha-channel stealth data, which updates alpha-channel pixels in PNG).
 
 Because everything runs locally in browser memory, exporting very large batches of high-megapixel photos on mobile devices can be limited by available RAM.
 
@@ -48,8 +57,8 @@ There is nothing to install or build. Serve the repository root with any static 
 
     npx serve .
 
-`npx serve .` handles clean routes like `/photo-frame`, `/white-border`, and `/remove-exif` automatically. If you use `python3 -m http.server 8000`, open the `.html` files directly.
+`npx serve .` handles clean routes like `/photo-frame`, `/white-border`, `/redact-image`, and `/remove-exif` automatically. If you use `python3 -m http.server 8000`, open the `.html` files directly.
 
 ## Feedback
 
-If a camera's EXIF tags parse strangely, or you'd like to suggest another film border or aspect ratio, feel free to open an [issue](https://github.com/nextdiy/recneo-photo-frame/issues).
+If a camera's EXIF tags parse strangely, or you'd like to suggest another film border, layout, or metadata format, feel free to open an [issue](https://github.com/nextdiy/recneo-photo-frame/issues).
