@@ -343,10 +343,10 @@
         <h1 class="text-[18px] sm:text-[20px] font-light tracking-tight text-ink">Camera EXIF Frame &amp; Photo Border Generator</h1>
         <p class="text-[11px] font-mono text-muted">Free · No sign-up · Full-res local export</p>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start">
 
         <!-- Left 70%: Template Switcher + Airy Gallery Canvas -->
-        <div class="lg:col-span-8 flex flex-col">
+        <div class="contents lg:col-span-8 lg:flex lg:flex-col">
           <!-- Recessed Segmented Template Selector (Hierarchy Level 2, No Full-Width Divider) -->
           <div class="mb-4 flex items-center justify-between gap-4">
             <div class="inline-flex items-center gap-1 p-1 bg-stoneBg border border-hairline/80 overflow-x-auto no-scrollbar max-w-full" role="tablist" aria-label="Frame templates">
@@ -364,7 +364,7 @@
             ondragover="handleDragOver(event)"
             ondragleave="handleDragLeave(event)"
             ondrop="handleDrop(event)"
-            class="bg-[#F4F3EF] min-h-[440px] lg:min-h-[620px] p-8 sm:p-14 flex items-center justify-center relative overflow-hidden transition-colors"
+            class="sticky top-[68px] z-30 lg:static bg-[#F4F3EF] h-[36vh] min-h-[220px] max-h-[300px] lg:h-auto lg:min-h-[620px] lg:max-h-none p-4 sm:p-6 lg:p-14 flex items-center justify-center relative overflow-hidden transition-colors border-b border-hairline/80 lg:border-b-0"
           >
             <!-- Blurred Backdrop for Frosted Glass Template -->
             <img
@@ -466,7 +466,7 @@
               <span class="text-[11px] font-mono uppercase tracking-widest text-muted">Border Width</span>
               <label class="text-[11px] text-muted flex items-center gap-1.5 cursor-pointer">
                 <input id="wb-ind-toggle" type="checkbox" onchange="toggleWbIndependent(this.checked)" class="accent-ink" />
-                <span>4 Sides</span>
+                <span title="Adjust top, right, bottom, and left borders independently">4 Sides (Independent)</span>
               </label>
             </div>
 
@@ -558,7 +558,7 @@
           </div>
 
           <!-- Primary Export Action -->
-          <div class="-order-1 lg:order-last -mt-3 lg:mt-0 pb-6 border-b border-hairline lg:pb-0 lg:border-b-0 space-y-2.5">
+          <div class="-order-1 lg:order-last -mt-1 lg:mt-0 pb-5 border-b border-hairline lg:sticky lg:bottom-0 lg:z-20 lg:bg-white/95 lg:backdrop-blur-sm lg:pt-4 lg:pb-2 lg:-mx-2 lg:px-2 lg:border-b-0 lg:border-t lg:border-hairline/80 space-y-2.5">
             <button
               id="wb-export-btn"
               onclick="exportFramedImage()"

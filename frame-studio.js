@@ -666,8 +666,10 @@ function applyPreviewFrame() {
     f.style.backgroundColor = state.color;
   }
 
-  // Padding & pixel-accurate aspect ratio preview
-  f.style.padding = `${state.pad.t}px ${state.pad.r}px ${state.pad.b}px ${state.pad.l}px`;
+  // Padding & pixel-accurate aspect ratio preview (scales compactly inside mobile sticky preview)
+  const isCompactMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+  const padScale = isCompactMobile ? 0.52 : 1;
+  f.style.padding = `${Math.round(state.pad.t * padScale)}px ${Math.round(state.pad.r * padScale)}px ${Math.round(state.pad.b * padScale)}px ${Math.round(state.pad.l * padScale)}px`;
   const imgEl = document.getElementById('wb-img');
   if (imgEl && imgEl.parentElement) {
     imgEl.parentElement.classList.remove('bg-neutral-200/60');
@@ -677,16 +679,28 @@ function applyPreviewFrame() {
     f.style.aspectRatio = 'auto';
     f.style.height = '';
     f.style.width = '';
-    if (imgEl) imgEl.className = 'max-h-[430px] w-auto max-w-full object-contain block';
+    f.style.maxHeight = isCompactMobile ? '100%' : '';
+    if (imgEl) {
+      imgEl.className = isCompactMobile
+        ? 'max-h-[calc(36vh-72px)] w-auto max-w-full object-contain block'
+        : 'max-h-[430px] w-auto max-w-full object-contain block';
+    }
   } else {
     const [rw, rh] = state.ratio.split(':').map(Number);
     f.style.aspectRatio = `${rw} / ${rh}`;
-    if (rw <= rh) {
-      f.style.height = 'min(480px, 76vw)';
+    if (isCompactMobile) {
+      f.style.maxHeight = '100%';
+      f.style.height = `min(100%, calc((100vw - 64px) * ${(rh / rw).toFixed(4)}))`;
       f.style.width = '';
     } else {
-      f.style.width = 'min(560px, 100%)';
-      f.style.height = '';
+      f.style.maxHeight = '';
+      if (rw <= rh) {
+        f.style.height = 'min(480px, 76vw)';
+        f.style.width = '';
+      } else {
+        f.style.width = 'min(560px, 100%)';
+        f.style.height = '';
+      }
     }
     if (imgEl) imgEl.className = 'max-h-full max-w-full object-contain block';
   }
@@ -1307,6 +1321,15 @@ window.addEventListener('DOMContentLoaded', () => {
     setWbRatio(targetRatio);
   }
   if (img.complete && img.naturalWidth) updateOutputReadout();
+
+  let lastCompact = window.innerWidth < 1024;
+  window.addEventListener('resize', () => {
+    const nowCompact = window.innerWidth < 1024;
+    if (nowCompact !== lastCompact) {
+      lastCompact = nowCompact;
+      applyPreviewFrame();
+    }
+  });
 });
 
 function setWhiteBorderPreset(ratio, uniformPct, color) {

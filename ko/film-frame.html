@@ -288,8 +288,8 @@
         <p class="text-[11px] font-mono text-muted">35mm 네거티브 · 필름 프리셋 · 업로드 없음</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-8 flex flex-col">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start">
+        <div class="contents lg:col-span-8 lg:flex lg:flex-col">
           <div class="mb-4 flex items-center justify-between gap-4">
             <div class="inline-flex items-center gap-1 p-1 bg-stoneBg border border-hairline/80 overflow-x-auto no-scrollbar max-w-full" role="tablist" aria-label="프레임 템플릿">
               <button onclick="setWbTemplate('film')" data-tpl="film" class="wb-tpl shrink-0 px-3.5 py-1.5 text-[12px] bg-white text-ink font-medium shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all">35mm 필름</button>
@@ -307,7 +307,7 @@
             ondragover="handleDragOver(event)"
             ondragleave="handleDragLeave(event)"
             ondrop="handleDrop(event)"
-            class="bg-[#F4F3EF] min-h-[440px] lg:min-h-[620px] p-8 sm:p-14 flex items-center justify-center relative overflow-hidden transition-colors"
+            class="sticky top-[68px] z-30 lg:static bg-[#F4F3EF] h-[36vh] min-h-[220px] max-h-[300px] lg:h-auto lg:min-h-[620px] lg:max-h-none p-4 sm:p-6 lg:p-14 flex items-center justify-center relative overflow-hidden transition-colors border-b border-hairline/80 lg:border-b-0"
           >
             <img id="wb-glass-bg" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=1080&q=82" crossorigin="anonymous" alt="" aria-hidden="true" class="hidden absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60 transition-opacity duration-500" />
             <div id="wb-frame" class="relative z-10 shadow-[0_24px_60px_rgba(0,0,0,0.09)] transition-all duration-300 flex flex-col justify-center overflow-hidden max-w-full" style="padding: 18px 20px; background-color: #121214;">
@@ -451,7 +451,7 @@
             </div>
           </div>
 
-          <div class="-order-1 lg:order-last -mt-3 lg:mt-0 pb-6 border-b border-hairline lg:pb-0 lg:border-b-0 space-y-2.5">
+          <div class="-order-1 lg:order-last -mt-1 lg:mt-0 pb-5 border-b border-hairline lg:sticky lg:bottom-0 lg:z-20 lg:bg-white/95 lg:backdrop-blur-sm lg:pt-4 lg:pb-2 lg:-mx-2 lg:px-2 lg:border-b-0 lg:border-t lg:border-hairline/80 space-y-2.5">
             <button id="wb-export-btn" onclick="exportFramedImage()" class="w-full py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span class="wb-export-label">이미지 저장</span></button>
             <p class="text-center font-mono text-[10px] text-muted">브라우저 로컬 처리 · 서버 업로드 없음</p>
           </div>
