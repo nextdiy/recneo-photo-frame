@@ -183,7 +183,7 @@
         RECNEO
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-muted" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-[#595753]" aria-label="Primary">
         <div class="relative group nav-dd-wrap">
           <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 hover:text-ink py-1 transition-colors whitespace-nowrap" aria-haspopup="true">
             <span>Photo Frame</span>
@@ -193,19 +193,19 @@
             <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
               <a href="/photo-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">All Photo Frames</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Minimal white, gallery mat, EXIF, film &amp; frosted glass</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Minimal white, gallery mat, EXIF, film &amp; frosted glass</div>
               </a>
               <a href="/white-border" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">White Border for Instagram</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Pad photos to 3:4, 4:5, or 1:1 with zero cropping</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Pad photos to 3:4, 4:5, or 1:1 with zero cropping</div>
               </a>
               <a href="/exif-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">Camera EXIF Frame</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Print camera model, focal length, aperture &amp; ISO</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Print camera model, focal length, aperture &amp; ISO</div>
               </a>
               <a href="/film-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">35mm Film Border</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Classic analog sprocket margins &amp; frame numbering</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Classic analog sprocket margins &amp; frame numbering</div>
               </a>
             </div>
           </div>
@@ -223,23 +223,23 @@
             <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
               <a href="/remove-exif" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">Remove EXIF</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Batch strip GPS, camera &amp; device metadata losslessly</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Batch strip GPS, camera &amp; device metadata losslessly</div>
               </a>
               <a href="/remove-gps" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">Remove Location &amp; GPS</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Clear GPS coordinates while keeping camera EXIF</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Clear GPS coordinates while keeping camera EXIF</div>
               </a>
               <a href="/ai-metadata-remover" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">AI Metadata &amp; C2PA Remover</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Strip C2PA, Instagram AI labels, PNG prompts &amp; NAI stealth</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Strip C2PA, Instagram AI labels, PNG prompts &amp; NAI stealth</div>
               </a>
               <a href="/exif-editor" class="block px-4 py-2.5 bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">EXIF Editor &amp; Viewer</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Inspect and edit camera, lens, date &amp; GPS tags locally</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Inspect and edit camera, lens, date &amp; GPS tags locally</div>
               </a>
               <a href="/redact-image" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">Redact &amp; Censor Image</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Black out, blur, or pixelate sensitive areas in screenshots</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Black out, blur, or pixelate sensitive areas in screenshots</div>
               </a>
             </div>
           </div>
@@ -474,8 +474,7 @@
                 type="text"
                 oninput="renderFullMetadata(this.value)"
                 placeholder="Filter tags (e.g. WhiteBalance, GPS, Flash, Lens)…"
-                class="w-full py-1.5 bg-transparent text-[12px] font-mono text-ink border-b border-hairline focus:border-ink focus:outline-none"
-              />
+                class="w-full py-1.5 bg-transparent text-[12px] font-mono text-ink border-b border-hairline focus:border-ink focus:outline-none" aria-label="Filter EXIF tags" />
               <div id="ed-full-meta-list" class="max-h-[320px] overflow-y-auto divide-y divide-hairline/70 border border-hairline bg-stoneBg/40 px-3.5 text-[11px] font-mono">
                 <div class="py-4 text-muted text-center">Load a photo to inspect all embedded EXIF tags.</div>
               </div>

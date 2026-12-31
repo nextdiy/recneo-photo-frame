@@ -228,7 +228,7 @@
         RECNEO
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-muted" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-[#595753]" aria-label="Primary">
         <div class="relative group nav-dd-wrap">
           <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 hover:text-ink py-1 transition-colors whitespace-nowrap" aria-haspopup="true">
             <span>Photo Frame</span>
@@ -238,19 +238,19 @@
             <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
               <a href="/photo-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">All Photo Frames</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Minimal white, gallery mat, EXIF, film &amp; frosted glass</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Minimal white, gallery mat, EXIF, film &amp; frosted glass</div>
               </a>
               <a href="/white-border" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">White Border for Instagram</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Pad photos to 3:4, 4:5, or 1:1 with zero cropping</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Pad photos to 3:4, 4:5, or 1:1 with zero cropping</div>
               </a>
               <a href="/exif-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">Camera EXIF Frame</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Print camera model, focal length, aperture &amp; ISO</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Print camera model, focal length, aperture &amp; ISO</div>
               </a>
               <a href="/film-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">35mm Film Border</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Classic analog sprocket margins &amp; frame numbering</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Classic analog sprocket margins &amp; frame numbering</div>
               </a>
             </div>
           </div>
@@ -268,23 +268,23 @@
             <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
               <a href="/remove-exif" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">Remove EXIF</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Batch strip GPS, camera &amp; device metadata losslessly</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Batch strip GPS, camera &amp; device metadata losslessly</div>
               </a>
               <a href="/remove-gps" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">Remove Location &amp; GPS</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Clear GPS coordinates while keeping camera EXIF</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Clear GPS coordinates while keeping camera EXIF</div>
               </a>
               <a href="/ai-metadata-remover" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">AI Metadata &amp; C2PA Remover</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Strip C2PA, Instagram AI labels, PNG prompts &amp; NAI stealth</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Strip C2PA, Instagram AI labels, PNG prompts &amp; NAI stealth</div>
               </a>
               <a href="/exif-editor" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">EXIF Editor &amp; Viewer</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Inspect and edit camera, lens, date &amp; GPS tags locally</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Inspect and edit camera, lens, date &amp; GPS tags locally</div>
               </a>
               <a href="/redact-image" class="block px-4 py-2.5 hover:bg-white transition-colors">
                 <div class="text-[13px] font-medium text-ink">Redact &amp; Censor Image</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">Black out, blur, or pixelate sensitive areas in screenshots</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Black out, blur, or pixelate sensitive areas in screenshots</div>
               </a>
             </div>
           </div>
@@ -524,7 +524,7 @@
                 <span>Gap</span>
                 <span id="cb-gap-val" class="text-ink">2%</span>
               </div>
-              <input id="cb-gap-range" type="range" min="0" max="10" step="0.5" value="2" onpointerdown="beginSliderEdit()" oninput="setGap(this.value)" onchange="endSliderEdit()" class="w-full" />
+              <input id="cb-gap-range" type="range" min="0" max="10" step="0.5" value="2" onpointerdown="beginSliderEdit()" oninput="setGap(this.value)" onchange="endSliderEdit()" class="w-full" aria-label="Photo gap" />
             </div>
 
             <div class="space-y-1.5">
@@ -532,7 +532,7 @@
                 <span>Outer Border</span>
                 <span id="cb-margin-val" class="text-ink">3%</span>
               </div>
-              <input id="cb-margin-range" type="range" min="0" max="15" step="0.5" value="3" onpointerdown="beginSliderEdit()" oninput="setMargin(this.value)" onchange="endSliderEdit()" class="w-full" />
+              <input id="cb-margin-range" type="range" min="0" max="15" step="0.5" value="3" onpointerdown="beginSliderEdit()" oninput="setMargin(this.value)" onchange="endSliderEdit()" class="w-full" aria-label="Outer border width" />
             </div>
 
             <div class="space-y-1.5">
@@ -540,7 +540,7 @@
                 <span>Corners</span>
                 <span id="cb-radius-val" class="text-ink">0%</span>
               </div>
-              <input id="cb-radius-range" type="range" min="0" max="12" step="1" value="0" onpointerdown="beginSliderEdit()" oninput="setRadius(this.value)" onchange="endSliderEdit()" class="w-full" />
+              <input id="cb-radius-range" type="range" min="0" max="12" step="1" value="0" onpointerdown="beginSliderEdit()" oninput="setRadius(this.value)" onchange="endSliderEdit()" class="w-full" aria-label="Corner radius" />
             </div>
 
             <!-- Background Color Picker (Matches /photo-frame & /redact-image + Transparent) -->
@@ -552,16 +552,16 @@
                     <span id="cb-color-swatch" class="block w-full h-full" style="background-color: #FFFFFF;"></span>
                     <input id="cb-color-picker" type="color" value="#FFFFFF" oninput="setBgColor(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" aria-label="Pick background color" />
                   </label>
-                  <input id="cb-hex" type="text" maxlength="7" value="#FFFFFF" onchange="setBgColor(this.value)" class="w-[54px] text-right font-mono text-[11px] text-ink border-b border-hairline focus:border-ink focus:outline-none uppercase" />
+                  <input id="cb-hex" type="text" maxlength="7" value="#FFFFFF" onchange="setBgColor(this.value)" class="w-[54px] text-right font-mono text-[11px] text-ink border-b border-hairline focus:border-ink focus:outline-none uppercase" aria-label="Background color hex code" />
                 </div>
               </div>
               <div class="flex items-center gap-3">
                 <button type="button" data-color="transparent" onclick="setTransparentBg()" title="Transparent (PNG / WebP)" class="cb-swatch cb-checkerboard w-6 h-6 border border-neutral-300 hover:scale-105 transition-transform" aria-label="Transparent background"></button>
-                <button type="button" data-color="#FFFFFF" onclick="setBgColor('#FFFFFF')" title="Pure White" class="cb-swatch w-6 h-6 bg-[#FFFFFF] border border-neutral-300 hover:scale-105 transition-transform"></button>
-                <button type="button" data-color="#F6F4EE" onclick="setBgColor('#F6F4EE')" title="Warm Paper" class="cb-swatch w-6 h-6 bg-[#F6F4EE] border border-neutral-300 hover:scale-105 transition-transform"></button>
-                <button type="button" data-color="#E6E4DF" onclick="setBgColor('#E6E4DF')" title="Gallery Stone" class="cb-swatch w-6 h-6 bg-[#E6E4DF] border border-neutral-300 hover:scale-105 transition-transform"></button>
-                <button type="button" data-color="#1D1D1F" onclick="setBgColor('#1D1D1F')" title="Charcoal" class="cb-swatch w-6 h-6 bg-[#1D1D1F] border border-neutral-300 hover:scale-105 transition-transform"></button>
-                <button type="button" data-color="#0E0E0E" onclick="setBgColor('#0E0E0E')" title="Obsidian" class="cb-swatch w-6 h-6 bg-[#0E0E0E] border border-neutral-300 hover:scale-105 transition-transform"></button>
+                <button type="button" data-color="#FFFFFF" onclick="setBgColor('#FFFFFF')" title="Pure White" class="cb-swatch w-6 h-6 bg-[#FFFFFF] border border-neutral-300 hover:scale-105 transition-transform" aria-label="Pure White"></button>
+                <button type="button" data-color="#F6F4EE" onclick="setBgColor('#F6F4EE')" title="Warm Paper" class="cb-swatch w-6 h-6 bg-[#F6F4EE] border border-neutral-300 hover:scale-105 transition-transform" aria-label="Warm Paper"></button>
+                <button type="button" data-color="#E6E4DF" onclick="setBgColor('#E6E4DF')" title="Gallery Stone" class="cb-swatch w-6 h-6 bg-[#E6E4DF] border border-neutral-300 hover:scale-105 transition-transform" aria-label="Gallery Stone"></button>
+                <button type="button" data-color="#1D1D1F" onclick="setBgColor('#1D1D1F')" title="Charcoal" class="cb-swatch w-6 h-6 bg-[#1D1D1F] border border-neutral-300 hover:scale-105 transition-transform" aria-label="Charcoal"></button>
+                <button type="button" data-color="#0E0E0E" onclick="setBgColor('#0E0E0E')" title="Obsidian" class="cb-swatch w-6 h-6 bg-[#0E0E0E] border border-neutral-300 hover:scale-105 transition-transform" aria-label="Obsidian"></button>
               </div>
             </div>
           </div>
@@ -582,7 +582,7 @@
                 <span>Quality</span>
                 <span id="cb-quality-val" class="text-ink">100%</span>
               </div>
-              <input id="cb-quality-range" type="range" min="60" max="100" step="1" value="100" oninput="setExportQuality(this.value)" class="w-full" />
+              <input id="cb-quality-range" type="range" min="60" max="100" step="1" value="100" oninput="setExportQuality(this.value)" class="w-full" aria-label="Export quality" />
             </div>
 
             <div id="cb-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">

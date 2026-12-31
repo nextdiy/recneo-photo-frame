@@ -187,7 +187,7 @@ function renderHeader(locale, page) {
     const bg = active ? 'bg-white' : 'hover:bg-white';
     return `              <a href="${pageUrl(locale, item.slug)}" class="block px-4 py-2.5 ${bg} transition-colors">
                 <div class="text-[13px] font-medium text-ink">${esc(item.title)}</div>
-                <div class="text-[12px] font-light text-muted leading-snug mt-0.5">${esc(item.desc)}</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">${esc(item.desc)}</div>
               </a>`;
   };
 
@@ -205,7 +205,7 @@ function renderHeader(locale, page) {
         RECNEO
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-muted" aria-label="${esc(cfg.primaryAria)}">
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-[#595753]" aria-label="${esc(cfg.primaryAria)}">
         <div class="relative group nav-dd-wrap">
           <button type="button" onclick="window.__recneoToggleNav(this)" class="${triggerClass(isFrameGroup)}" aria-haspopup="true">
             <span>${esc(cfg.nav.frameGroup)}</span>
