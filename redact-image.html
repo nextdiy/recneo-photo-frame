@@ -504,8 +504,8 @@
               <span>Anti-width jitter</span>
               <input id="rd-anti-width" type="checkbox" checked onchange="toggleAntiWidth(this.checked)" class="w-4 h-4 accent-ink" />
             </label>
-            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer" title="Remove EXIF, GPS location, and hidden device IDs on export">
-              <span>Remove EXIF &amp; device IDs</span>
+            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer" title="Remove EXIF, GPS location, AI/C2PA tags, and hidden device IDs on export">
+              <span>Remove EXIF, GPS &amp; AI tags</span>
               <input id="rd-remove-exif" type="checkbox" checked onchange="toggleRemoveExif(this.checked)" class="w-4 h-4 accent-ink" />
             </label>
           </div>
@@ -531,6 +531,15 @@
             <div id="rd-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">
               <span>Compression</span>
               <span class="text-ink">Lossless</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] font-mono text-muted">Print DPI</span>
+              <div class="flex items-center gap-3 text-[11px] font-mono" role="group" aria-label="Export print DPI">
+                <button type="button" data-dpi="0" onclick="setTargetDpi(0)" class="rd-dpi-btn pb-0.5 transition-all">Default</button>
+                <button type="button" data-dpi="200" onclick="setTargetDpi(200)" class="rd-dpi-btn pb-0.5 transition-all">200</button>
+                <button type="button" data-dpi="300" onclick="setTargetDpi(300)" class="rd-dpi-btn pb-0.5 transition-all">300</button>
+              </div>
             </div>
           </div>
 
@@ -753,6 +762,7 @@
       sensitivity: 'standard',
       format: 'jpeg',
       quality: 100,
+      targetDpi: 0,
       comparing: false,
       dragging: false,
       dragStart: null,
@@ -1397,6 +1407,13 @@
           : 'rd-fmt-btn pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all';
       });
 
+      document.querySelectorAll('.rd-dpi-btn').forEach((btn) => {
+        const active = Number(btn.dataset.dpi) === state.targetDpi;
+        btn.className = active
+          ? 'rd-dpi-btn pb-0.5 text-ink border-b border-ink transition-all'
+          : 'rd-dpi-btn pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all';
+      });
+
       const isJpeg = state.format === 'jpeg';
       document.getElementById('rd-quality-wrap').classList.toggle('hidden', !isJpeg);
       document.getElementById('rd-png-note').classList.toggle('hidden', isJpeg);
@@ -1449,10 +1466,16 @@
       if (state.image) positionDeletePill();
     });
 
+    function setTargetDpi(val) {
+      state.targetDpi = Number(val) || 0;
+      syncUI();
+    }
+
     function buildCleanFileName() {
       const base = (state.fileName || 'screenshot').replace(/\.[^.]+$/, '');
       const ext = state.format === 'jpeg' ? 'jpg' : 'png';
-      return `${base}-redacted-clean.${ext}`;
+      const dpiTag = state.targetDpi ? `-${state.targetDpi}dpi` : '';
+      return `${base}-redacted-clean${dpiTag}.${ext}`;
     }
 
     async function downloadRedacted() {
@@ -1465,7 +1488,8 @@
           solidColor: state.solidColor,
           intensity: state.intensity,
           format: state.format,
-          quality: state.quality / 100
+          quality: state.quality / 100,
+          targetDpi: state.targetDpi
         });
         const url = URL.createObjectURL(res.blob);
         const a = document.createElement('a');
@@ -1475,7 +1499,8 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast(state.removeExif ? `Saved clean ${state.format.toUpperCase()} · 0 EXIF.` : `Saved ${state.format.toUpperCase()} (EXIF kept).`);
+        const dpiNote = state.targetDpi ? ` · ${state.targetDpi} DPI` : '';
+        showToast(state.removeExif ? `Saved clean ${state.format.toUpperCase()} · 0 EXIF${dpiNote}.` : `Saved ${state.format.toUpperCase()} (EXIF kept${dpiNote}).`);
       } catch (err) {
         showToast('Export failed: ' + (err.message || err));
       }

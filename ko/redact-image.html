@@ -491,8 +491,8 @@
               <span>너비 랜덤 확장</span>
               <input id="rd-anti-width" type="checkbox" checked onchange="toggleAntiWidth(this.checked)" class="w-4 h-4 accent-ink" />
             </label>
-            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer" title="저장 시 EXIF, GPS 위치정보, 기기 ID를 제거합니다">
-              <span>EXIF·GPS·기기 ID 제거</span>
+            <label class="flex items-center justify-between text-[13px] text-ink cursor-pointer" title="저장 시 EXIF, GPS 위치정보, AI/C2PA 태그, 기기 ID를 제거합니다">
+              <span>EXIF·GPS·AI 메타데이터 제거</span>
               <input id="rd-remove-exif" type="checkbox" checked onchange="toggleRemoveExif(this.checked)" class="w-4 h-4 accent-ink" />
             </label>
           </div>
@@ -517,6 +517,15 @@
             <div id="rd-png-note" class="hidden flex justify-between text-[11px] font-mono text-muted">
               <span>압축 방식</span>
               <span class="text-ink">무손실</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] font-mono text-muted">인쇄 DPI</span>
+              <div class="flex items-center gap-3 text-[11px] font-mono" role="group" aria-label="저장 인쇄 DPI">
+                <button type="button" data-dpi="0" onclick="setTargetDpi(0)" class="rd-dpi-btn pb-0.5 transition-all">기본</button>
+                <button type="button" data-dpi="200" onclick="setTargetDpi(200)" class="rd-dpi-btn pb-0.5 transition-all">200</button>
+                <button type="button" data-dpi="300" onclick="setTargetDpi(300)" class="rd-dpi-btn pb-0.5 transition-all">300</button>
+              </div>
             </div>
           </div>
 
@@ -710,7 +719,7 @@
       image: null, fileName: '', meta: null, detectedBoxes: [], masks: [],
       undoStack: [], redoStack: [], selectedMaskId: null, hoverBoxId: null, hoverMaskId: null,
       mode: 'solid', solidColor: '#0E0E0E', intensity: 16, antiWidth: true, removeExif: true, showDetected: true,
-      sensitivity: 'standard', format: 'jpeg', quality: 100, comparing: false, dragging: false, dragStart: null, dragCurrent: null, maskSeq: 1
+      sensitivity: 'standard', format: 'jpeg', quality: 100, targetDpi: 0, comparing: false, dragging: false, dragStart: null, dragCurrent: null, maskSeq: 1
     };
 
     let toastTimer = null;
@@ -995,6 +1004,10 @@
         const active = btn.dataset.fmt === state.format;
         btn.className = active ? 'rd-fmt-btn pb-0.5 text-ink border-b border-ink transition-all' : 'rd-fmt-btn pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all';
       });
+      document.querySelectorAll('.rd-dpi-btn').forEach((btn) => {
+        const active = Number(btn.dataset.dpi) === state.targetDpi;
+        btn.className = active ? 'rd-dpi-btn pb-0.5 text-ink border-b border-ink transition-all' : 'rd-dpi-btn pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all';
+      });
       const isJpeg = state.format === 'jpeg';
       document.getElementById('rd-quality-wrap').classList.toggle('hidden', !isJpeg);
       document.getElementById('rd-png-note').classList.toggle('hidden', isJpeg);
@@ -1024,14 +1037,16 @@
     });
     window.addEventListener('resize', () => { if (state.image) positionDeletePill(); });
 
-    function buildCleanFileName() { return `${(state.fileName || 'screenshot').replace(/\.[^.]+$/, '')}-redacted-clean.${state.format === 'jpeg' ? 'jpg' : 'png'}`; }
+    function setTargetDpi(val) { state.targetDpi = Number(val) || 0; syncUI(); }
+    function buildCleanFileName() { return `${(state.fileName || 'screenshot').replace(/\.[^.]+$/, '')}-redacted-clean${state.targetDpi ? `-${state.targetDpi}dpi` : ''}.${state.format === 'jpeg' ? 'jpg' : 'png'}`; }
     async function downloadRedacted() {
       if (!state.image) return;
       try {
-        const res = await window.RecneoRedact.exportCleanImage(state.image, state.masks, { antiWidth: state.antiWidth, removeExif: state.removeExif, sourceMeta: state.meta, solidColor: state.solidColor, intensity: state.intensity, format: state.format, quality: state.quality / 100 });
+        const res = await window.RecneoRedact.exportCleanImage(state.image, state.masks, { antiWidth: state.antiWidth, removeExif: state.removeExif, sourceMeta: state.meta, solidColor: state.solidColor, intensity: state.intensity, format: state.format, quality: state.quality / 100, targetDpi: state.targetDpi });
         const url = URL.createObjectURL(res.blob); const a = document.createElement('a'); a.href = url; a.download = buildCleanFileName(); document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast(state.removeExif ? I18N.saved(state.format.toUpperCase()) : I18N.savedKept(state.format.toUpperCase()));
+        const dpiNote = state.targetDpi ? ` · ${state.targetDpi} DPI` : '';
+        showToast((state.removeExif ? I18N.saved(state.format.toUpperCase()) : I18N.savedKept(state.format.toUpperCase())) + dpiNote);
       } catch (err) { showToast(String(err.message || err)); }
     }
     async function copyRedacted() {

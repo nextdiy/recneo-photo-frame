@@ -949,18 +949,22 @@
     return out;
   }
 
-  function writeImageExif(buffer, edits) {
+  function writeImageExif(buffer, edits, options) {
+    const opts = options || {};
+    const stripOpts = opts.preserveNonExif
+      ? { stripExif: true, stripXmp: false, stripIptc: false, stripC2pa: false, stripComments: false }
+      : undefined;
     const format = detectFormat(buffer);
     const tiffBytes = buildTiffExifBytes(edits);
 
     // If user cleared every single field, simply strip metadata losslessly
     if (!tiffBytes) {
-      return stripImageMetadata(buffer);
+      return stripImageMetadata(buffer, stripOpts);
     }
 
     if (format === 'JPEG') {
-      // First strip old Exif/XMP/IPTC/COM segments so stale GPS or tags never linger
-      const cleaned = stripImageMetadata(buffer);
+      // Strip old Exif (and by default XMP/IPTC/C2PA/COM so stale GPS or AI tags never linger)
+      const cleaned = stripImageMetadata(buffer, stripOpts);
       const src = cleaned.bytes;
       const view = new DataView(src.buffer, src.byteOffset, src.byteLength);
 
@@ -989,7 +993,7 @@
     }
 
     if (format === 'PNG') {
-      const cleaned = stripImageMetadata(buffer);
+      const cleaned = stripImageMetadata(buffer, stripOpts);
       const src = cleaned.bytes;
       const view = new DataView(src.buffer, src.byteOffset, src.byteLength);
 
@@ -2255,7 +2259,9 @@
     };
   }
 
-  function writeImageDpi(buffer, targetDpiX, targetDpiY) {
+  function writeImageDpi(buffer, targetDpiX, targetDpiY, options) {
+    const opts = options || {};
+    const skipExifInject = Boolean(opts.skipExifInject);
     const xDpi = Math.min(2400, Math.max(1, Math.round(Number(targetDpiX) || 300)));
     const yDpi = Math.min(2400, Math.max(1, Math.round(Number(targetDpiY) || xDpi)));
     const format = detectFormat(buffer);
@@ -2340,7 +2346,7 @@
         prefix.push(buildJfifApp0(xDpi, yDpi));
         updatedTargets.unshift('JFIF APP0');
       }
-      if (!hasExif) {
+      if (!hasExif && !skipExifInject) {
         prefix.push(buildMinimalDpiExifApp1(xDpi, yDpi));
         updatedTargets.push('EXIF APP1');
       }
@@ -2353,7 +2359,7 @@
         lossless: true,
         dpiX: xDpi,
         dpiY: yDpi,
-        exifPatched: exifPatched || !hasExif,
+        exifPatched: exifPatched || (!hasExif && !skipExifInject),
         updatedTargets
       };
     }
@@ -2416,6 +2422,82 @@
     return null;
   }
 
+  // =========================================================================
+  // 8. COMPOSABLE EXPORT-TIME BINARY PIPELINE (Privacy + AI Clean + DPI)
+  // =========================================================================
+  function applyExportPipeline(buffer, options) {
+    const opts = options || {};
+    const format = detectFormat(buffer);
+    let currentBuf = buffer;
+    let bytes = new Uint8Array(buffer);
+    let mime = format === 'PNG' ? 'image/png' : (format === 'WEBP' ? 'image/webp' : 'image/jpeg');
+    let ext = format === 'PNG' ? 'png' : (format === 'WEBP' ? 'webp' : 'jpg');
+    let lossless = format === 'JPEG' || format === 'PNG' || format === 'WEBP';
+    let strippedMetadata = false;
+    let strippedAiTags = false;
+    let dpiResult = null;
+
+    // Step 1: Strip metadata (either all EXIF/GPS/XMP/IPTC/C2PA, or AI/C2PA/XMP/IPTC while keeping camera EXIF)
+    if (opts.stripAllMetadata) {
+      const s = stripImageMetadata(currentBuf, {
+        stripExif: true,
+        stripXmp: true,
+        stripIptc: true,
+        stripC2pa: true,
+        stripComments: true
+      });
+      if (s && s.bytes) {
+        bytes = s.bytes;
+        mime = s.mime;
+        ext = s.ext;
+        currentBuf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+        strippedMetadata = true;
+        strippedAiTags = true;
+      }
+    } else if (opts.stripAiTags) {
+      const s = stripImageMetadata(currentBuf, {
+        stripExif: false,
+        stripXmp: true,
+        stripIptc: true,
+        stripC2pa: true,
+        stripComments: true
+      });
+      if (s && s.bytes) {
+        bytes = s.bytes;
+        mime = s.mime;
+        ext = s.ext;
+        currentBuf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+        strippedAiTags = true;
+      }
+    }
+
+    // Step 2: Write target DPI (after stripping so DPI header is preserved; avoids re-injecting EXIF if EXIF was stripped)
+    const targetDpi = Number(opts.targetDpi) || 0;
+    if (targetDpi > 0) {
+      const d = writeImageDpi(currentBuf, targetDpi, targetDpi, {
+        skipExifInject: Boolean(opts.stripAllMetadata || opts.skipExifInject)
+      });
+      if (d && d.bytes) {
+        bytes = d.bytes;
+        mime = d.mime;
+        ext = d.ext;
+        dpiResult = d;
+      }
+    }
+
+    return {
+      bytes,
+      mime,
+      ext,
+      lossless,
+      strippedMetadata,
+      strippedAiTags,
+      dpiX: dpiResult ? dpiResult.dpiX : null,
+      dpiY: dpiResult ? dpiResult.dpiY : null,
+      updatedTargets: dpiResult ? dpiResult.updatedTargets : []
+    };
+  }
+
   global.RecneoExif = {
     detectFormat,
     readImageMetadata,
@@ -2433,6 +2515,7 @@
     embedNovelAiStealth,
     injectPngChunk,
     readImageDpi,
-    writeImageDpi
+    writeImageDpi,
+    applyExportPipeline
   };
 })(typeof window !== 'undefined' ? window : globalThis);

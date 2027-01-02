@@ -460,6 +460,17 @@
               </div>
             </div>
 
+            <!-- Export-Time Privacy Option -->
+            <div class="pt-4 border-t border-hairline">
+              <label class="flex items-start justify-between gap-3 cursor-pointer">
+                <div>
+                  <span class="text-[12px] text-ink block">EXIF・GPS・AI情報を同時削除</span>
+                  <span class="text-[10px] font-mono text-muted">位置情報・端末情報を消去（申請書類・SNS向け）</span>
+                </div>
+                <input id="dpi-strip-meta" type="checkbox" onchange="onExportOptChange()" class="mt-0.5 w-4 h-4 accent-ink shrink-0" />
+              </label>
+            </div>
+
             <!-- Lossless Technical Guarantee -->
             <div class="pt-4 border-t border-hairline text-[12px] font-light text-muted leading-relaxed space-y-1.5">
               <p><strong class="font-normal text-ink">再圧縮なしの完全無劣化：</strong>JPEGはJFIF (<code class="font-mono text-[11px] text-ink">APP0</code>)・EXIF (<code class="font-mono text-[11px] text-ink">APP1</code>)・Photoshop (<code class="font-mono text-[11px] text-ink">APP13</code>) の3か所を同期更新。PNGは標準 <code class="font-mono text-[11px] text-ink">pHYs</code> チャンクを書き換えます。</p>
@@ -795,6 +806,16 @@
       }
     }
 
+    function isStripMetaEnabled() {
+      const el = document.getElementById('dpi-strip-meta');
+      return Boolean(el && el.checked);
+    }
+
+    function onExportOptChange() {
+      invalidateConverted();
+      renderQueue();
+    }
+
     function handleDragOver(e) {
       e.preventDefault();
       document.getElementById('dpi-dropzone').classList.add('border-ink', 'bg-[#EFECE6]');
@@ -883,10 +904,17 @@
     }
 
     async function convertItem(item) {
-      if (item.converted && item.converted.dpiX === targetDpi) return;
+      const stripMeta = isStripMetaEnabled();
+      if (item.converted && item.converted.dpiX === targetDpi && Boolean(item.converted.strippedMetadata) === stripMeta) return;
 
-      let res = window.RecneoExif.writeImageDpi(item.buffer, targetDpi, targetDpi);
-      if (!res) {
+      let res = null;
+      if (item.dpiInfo.losslessDpiSupported) {
+        res = window.RecneoExif.applyExportPipeline(item.buffer, {
+          stripAllMetadata: stripMeta,
+          targetDpi
+        });
+      }
+      if (!res || !res.dpiX) {
         const img = new Image();
         await new Promise((resolve, reject) => {
           img.onload = resolve;
@@ -902,7 +930,10 @@
         ctx.drawImage(img, 0, 0);
         const jpegBlob = await new Promise(r => c.toBlob(r, 'image/jpeg', 1.0));
         const jpegBuf = await jpegBlob.arrayBuffer();
-        res = window.RecneoExif.writeImageDpi(jpegBuf, targetDpi, targetDpi);
+        res = window.RecneoExif.applyExportPipeline(jpegBuf, {
+          stripAllMetadata: stripMeta,
+          targetDpi
+        });
         if (res) res.lossless = false;
       }
 
@@ -1048,7 +1079,7 @@
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono">
                   <span class="text-muted">${curDpiLabel}</span>
                   <span class="text-muted">→</span>
-                  <span class="${isDone ? 'text-emerald-700 font-medium' : 'text-ink font-medium'}">${isDone ? `✓ ${item.postDpi.dpiX} DPI` : `${targetDpi} DPI`}</span>
+                  <span class="${isDone ? 'text-emerald-700 font-medium' : 'text-ink font-medium'}">${isDone ? `✓ ${item.postDpi.dpiX} DPI${item.converted.strippedMetadata ? ' · EXIF 0' : ''}` : `${targetDpi} DPI${isStripMetaEnabled() ? ' · EXIF 0' : ''}`}</span>
                   <span class="text-hairline">|</span>
                   <span class="text-muted">${dimText}</span>
                 </div>

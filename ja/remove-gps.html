@@ -307,7 +307,7 @@
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
                   <span>写真を選択</span>
                 </label>
-                <button type="button" onclick="loadDemoExifPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                <button type="button" onclick="loadDemoGpsPhoto()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
                   デモ画像で試す
                 </button>
               </div>
@@ -355,6 +355,24 @@
               <li class="flex items-baseline justify-between gap-3"><span>カメラ・レンズ・F値・ISO</span><span class="font-mono text-[10px] text-emerald-700">保持</span></li>
               <li class="flex items-baseline justify-between gap-3"><span>画素データ・ICCプロファイル</span><span class="font-mono text-[10px] text-emerald-700">無劣化</span></li>
             </ul>
+            <div class="pt-4 border-t border-hairline space-y-3.5">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-muted">書き出しオプション</div>
+              <label class="flex items-start justify-between gap-3 cursor-pointer">
+                <div>
+                  <span class="text-[12px] text-ink block">AI・C2PAタグも同時削除</span>
+                  <span class="text-[10px] font-mono text-muted">IGのAIラベル・XMPを除去（カメラEXIF保持）</span>
+                </div>
+                <input id="opt-strip-ai" type="checkbox" checked onchange="onExportOptChange()" class="mt-0.5 w-4 h-4 accent-ink shrink-0" />
+              </label>
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <span class="text-[12px] text-ink">印刷DPI</span>
+                <div class="flex items-center gap-3 text-[11px] font-mono" role="group" aria-label="書き出し印刷DPI">
+                  <button type="button" data-dpi="0" onclick="setTargetDpi(0)" class="gps-dpi-btn pb-0.5 transition-all">元のまま</button>
+                  <button type="button" data-dpi="200" onclick="setTargetDpi(200)" class="gps-dpi-btn pb-0.5 transition-all">200</button>
+                  <button type="button" data-dpi="300" onclick="setTargetDpi(300)" class="gps-dpi-btn pb-0.5 transition-all">300</button>
+                </div>
+              </div>
+            </div>
             <div class="pt-3 border-t border-hairline text-[12px] font-light text-muted">
               自宅や秘密の撮影スポットを隠しつつ、カメラやレンズ設定は残して共有したい写真家に最適です。
             </div>
@@ -478,7 +496,28 @@
     const queue = [];
     let nextId = 1;
     let mode = 'gps_only'; // 'gps_only' | 'all'
+    let targetDpi = 0;
     let toastTimer;
+
+    function syncExportOptionStyles() {
+      document.querySelectorAll('.gps-dpi-btn').forEach(btn => {
+        const active = Number(btn.dataset.dpi) === targetDpi;
+        btn.className = active
+          ? 'gps-dpi-btn pb-0.5 text-ink border-b border-ink transition-all'
+          : 'gps-dpi-btn pb-0.5 text-muted border-b border-transparent hover:text-ink transition-all';
+      });
+    }
+
+    function setTargetDpi(val) {
+      targetDpi = Number(val) || 0;
+      onExportOptChange();
+    }
+
+    function onExportOptChange() {
+      queue.forEach(item => { item.cleaned = null; item.postMeta = null; });
+      syncExportOptionStyles();
+      renderQueue();
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -582,6 +621,9 @@
       let res = null;
       let keptCameraExif = false;
 
+      const stripAiEl = document.getElementById('opt-strip-ai');
+      const stripAi = Boolean(stripAiEl && stripAiEl.checked);
+
       if (mode === 'gps_only' && item.meta.losslessEditSupported && item.meta.hasExif) {
         const f = item.meta.fields;
         const shutterStr = window.RecneoExif.formatShutter(f.exposureTime).replace(/s$/, '');
@@ -590,7 +632,7 @@
           exposureTime: shutterStr,
           gpsLat: '',
           gpsLng: ''
-        });
+        }, { preserveNonExif: !stripAi });
         if (res) keptCameraExif = true;
       }
 
@@ -615,12 +657,29 @@
         res = { bytes: new Uint8Array(cleanBuf), mime: 'image/png', ext: 'png', lossless: false };
       }
 
+      let strippedAiTags = !keptCameraExif || stripAi;
+
+      if (res && res.bytes && targetDpi > 0) {
+        const curBuf = res.bytes.buffer.slice(res.bytes.byteOffset, res.bytes.byteOffset + res.bytes.byteLength);
+        const piped = window.RecneoExif.applyExportPipeline(curBuf, {
+          stripAiTags: false,
+          targetDpi,
+          skipExifInject: !keptCameraExif
+        });
+        if (piped && piped.bytes) {
+          res = { ...res, bytes: piped.bytes, mime: piped.mime, ext: piped.ext, dpiX: piped.dpiX };
+        }
+      }
+
       const base = item.name.replace(/\.[^.]+$/, '') || 'photo';
       const suffix = keptCameraExif ? 'no-gps' : 'clean';
+      const dpiTag = targetDpi ? `-${targetDpi}dpi` : '';
       item.cleaned = {
         ...res,
         keptCameraExif,
-        downloadName: `${base}-${suffix}.${res.ext}`
+        strippedAiTags,
+        dpiX: res.dpiX || null,
+        downloadName: `${base}-${suffix}${dpiTag}.${res.ext}`
       };
       item.postMeta = window.RecneoExif.readImageMetadata(res.bytes.buffer.slice(res.bytes.byteOffset, res.bytes.byteOffset + res.bytes.byteLength));
     }
@@ -781,6 +840,12 @@
           } else {
             badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-muted text-[10px] font-mono">EXIF 0件</span>`);
           }
+          if (item.cleaned.strippedAiTags) {
+            badges.push(`<span class="px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-mono">AI・C2PA削除済</span>`);
+          }
+          if (item.cleaned.dpiX) {
+            badges.push(`<span class="px-2 py-0.5 bg-stoneBg border border-hairline text-ink text-[10px] font-mono">${item.cleaned.dpiX} DPI</span>`);
+          }
         } else {
           if (m.hasGps) {
             const coord = (m.gps && m.gps.lat !== null && m.gps.lng !== null) ? ` (${m.gps.lat.toFixed(4)}, ${m.gps.lng.toFixed(4)})` : '';
@@ -843,6 +908,7 @@
         showToast('クリップボードから画像を貼り付けました。');
       }
     });
+    syncExportOptionStyles();
   </script>
 </body>
 </html>

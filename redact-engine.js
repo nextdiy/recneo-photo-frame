@@ -547,7 +547,12 @@
     });
 
     const buf = await blob.arrayBuffer();
+    const targetDpi = Number(options.targetDpi) || 0;
+
     if (global.RecneoExif) {
+      let outBytes = null;
+      let exifRemoved = true;
+
       if (!removeExif && options.sourceMeta && typeof global.RecneoExif.writeImageExif === 'function') {
         const m = options.sourceMeta;
         const fields = m.fields || m;
@@ -570,25 +575,38 @@
         };
         const written = global.RecneoExif.writeImageExif(buf, edits);
         if (written && written.bytes) {
-          return {
-            blob: new Blob([written.bytes], { type: format }),
-            width: canvas.width,
-            height: canvas.height,
-            bytes: written.bytes.byteLength,
-            mime: format,
-            exifRemoved: false
-          };
+          outBytes = written.bytes;
+          exifRemoved = false;
         }
       }
-      if (typeof global.RecneoExif.stripImageMetadata === 'function') {
+
+      if (!outBytes && typeof global.RecneoExif.stripImageMetadata === 'function') {
         const stripped = global.RecneoExif.stripImageMetadata(buf);
+        if (stripped && stripped.bytes) {
+          outBytes = stripped.bytes;
+          exifRemoved = true;
+        }
+      }
+
+      if (outBytes && targetDpi > 0 && typeof global.RecneoExif.writeImageDpi === 'function') {
+        const dpiRes = global.RecneoExif.writeImageDpi(
+          outBytes.buffer.slice(outBytes.byteOffset, outBytes.byteOffset + outBytes.byteLength),
+          targetDpi,
+          targetDpi,
+          { skipExifInject: exifRemoved }
+        );
+        if (dpiRes && dpiRes.bytes) outBytes = dpiRes.bytes;
+      }
+
+      if (outBytes) {
         return {
-          blob: new Blob([stripped.bytes], { type: format }),
+          blob: new Blob([outBytes], { type: format }),
           width: canvas.width,
           height: canvas.height,
-          bytes: stripped.bytes.byteLength,
+          bytes: outBytes.byteLength,
           mime: format,
-          exifRemoved: true
+          exifRemoved,
+          dpi: targetDpi || null
         };
       }
     }
@@ -599,7 +617,8 @@
       height: canvas.height,
       bytes: buf.byteLength,
       mime: format,
-      exifRemoved: removeExif
+      exifRemoved: removeExif,
+      dpi: null
     };
   }
 
