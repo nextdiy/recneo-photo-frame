@@ -1971,6 +1971,451 @@
     };
   }
 
+  // =========================================================================
+  // 7. LOSSLESS BINARY DPI READER & WRITER (JPEG JFIF/EXIF/8BIM + PNG pHYs)
+  // =========================================================================
+  function parseTiffDpi(view, tiffStart) {
+    if (tiffStart < 0 || tiffStart + 8 > view.byteLength) return null;
+    const endian = view.getUint16(tiffStart, false);
+    const little = endian === 0x4949 ? true : (endian === 0x4D4D ? false : null);
+    if (little === null || view.getUint16(tiffStart + 2, little) !== 0x002A) return null;
+    const firstIfdOffset = view.getUint32(tiffStart + 4, little);
+    const ifdStart = tiffStart + firstIfdOffset;
+    if (ifdStart < 0 || ifdStart + 2 > view.byteLength) return null;
+    const count = view.getUint16(ifdStart, little);
+
+    let xRes = null;
+    let yRes = null;
+    let unit = 2; // EXIF spec default: 2 = inches
+    let xMeta = null;
+    let yMeta = null;
+    let unitMeta = null;
+
+    for (let i = 0; i < count; i++) {
+      const entryOffset = ifdStart + 2 + i * 12;
+      if (entryOffset + 12 > view.byteLength) break;
+      const tag = view.getUint16(entryOffset, little);
+      const type = view.getUint16(entryOffset + 2, little);
+      const cnt = view.getUint32(entryOffset + 4, little);
+
+      if ((tag === 0x011A || tag === 0x011B) && type === 5 && cnt === 1) {
+        const valOff = tiffStart + view.getUint32(entryOffset + 8, little);
+        const val = readRational(view, valOff, little, false);
+        if (tag === 0x011A) { xRes = val; xMeta = { offset: valOff, little }; }
+        else { yRes = val; yMeta = { offset: valOff, little }; }
+      } else if (tag === 0x0128 && type === 3 && cnt === 1) {
+        unit = view.getUint16(entryOffset + 8, little);
+        unitMeta = { offset: entryOffset + 8, little };
+      }
+    }
+
+    if (xRes === null && yRes === null) return { x: null, y: null, unit, xMeta, yMeta, unitMeta };
+    const factor = unit === 3 ? 2.54 : 1; // 3 = pixels/cm -> pixels/inch
+    const xDpi = xRes ? Math.round(xRes * factor) : null;
+    const yDpi = yRes ? Math.round(yRes * factor) : xDpi;
+    return { x: xDpi, y: yDpi, unit, xMeta, yMeta, unitMeta };
+  }
+
+  function patchTiffDpiInPlace(bytes, tiffStart, xDpi, yDpi) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const info = parseTiffDpi(view, tiffStart);
+    if (!info) return false;
+    let patched = false;
+    if (info.xMeta && info.xMeta.offset + 8 <= bytes.length) {
+      view.setUint32(info.xMeta.offset, Math.round(xDpi) >>> 0, info.xMeta.little);
+      view.setUint32(info.xMeta.offset + 4, 1, info.xMeta.little);
+      patched = true;
+    }
+    if (info.yMeta && info.yMeta.offset + 8 <= bytes.length) {
+      view.setUint32(info.yMeta.offset, Math.round(yDpi) >>> 0, info.yMeta.little);
+      view.setUint32(info.yMeta.offset + 4, 1, info.yMeta.little);
+      patched = true;
+    }
+    if (info.unitMeta && info.unitMeta.offset + 2 <= bytes.length) {
+      view.setUint16(info.unitMeta.offset, 2, info.unitMeta.little); // 2 = inches
+      patched = true;
+    }
+    return patched;
+  }
+
+  function buildMinimalDpiExifApp1(xDpi, yDpi) {
+    // Minimal standard little-endian TIFF with IFD0: XResolution (0x011A), YResolution (0x011B), ResolutionUnit (0x0128 = 2)
+    // TIFF layout (66 bytes):
+    // 0..7:   "II", 42, IFD0 offset = 8
+    // 8..9:   entry count = 3
+    // 10..21: 0x011A RATIONAL(5) count=1 offset=50
+    // 22..33: 0x011B RATIONAL(5) count=1 offset=58
+    // 34..45: 0x0128 SHORT(3)    count=1 value=2
+    // 46..49: next IFD = 0
+    // 50..57: xDpi / 1
+    // 58..65: yDpi / 1
+    const tiffLen = 66;
+    const totalLen = 2 + 2 + 6 + tiffLen; // FF E1 + segLen + "Exif\0\0" + tiff
+    const seg = new Uint8Array(totalLen);
+    const v = new DataView(seg.buffer);
+    seg[0] = 0xFF; seg[1] = 0xE1;
+    v.setUint16(2, totalLen - 2, false);
+    seg[4] = 0x45; seg[5] = 0x78; seg[6] = 0x69; seg[7] = 0x66; seg[8] = 0x00; seg[9] = 0x00;
+    const t = 10;
+    seg[t] = 0x49; seg[t + 1] = 0x49;
+    v.setUint16(t + 2, 0x002A, true);
+    v.setUint32(t + 4, 8, true);
+    v.setUint16(t + 8, 3, true);
+    // Entry 0: XResolution
+    v.setUint16(t + 10, 0x011A, true); v.setUint16(t + 12, 5, true); v.setUint32(t + 14, 1, true); v.setUint32(t + 18, 50, true);
+    // Entry 1: YResolution
+    v.setUint16(t + 22, 0x011B, true); v.setUint16(t + 24, 5, true); v.setUint32(t + 26, 1, true); v.setUint32(t + 30, 58, true);
+    // Entry 2: ResolutionUnit = 2 (inches)
+    v.setUint16(t + 34, 0x0128, true); v.setUint16(t + 36, 3, true); v.setUint32(t + 38, 1, true); v.setUint16(t + 42, 2, true);
+    // Next IFD = 0
+    v.setUint32(t + 46, 0, true);
+    // Rationals
+    v.setUint32(t + 50, Math.round(xDpi) >>> 0, true); v.setUint32(t + 54, 1, true);
+    v.setUint32(t + 58, Math.round(yDpi) >>> 0, true); v.setUint32(t + 62, 1, true);
+    return seg;
+  }
+
+  function buildJfifApp0(xDpi, yDpi) {
+    const seg = new Uint8Array(18);
+    const v = new DataView(seg.buffer);
+    seg[0] = 0xFF; seg[1] = 0xE0;
+    v.setUint16(2, 16, false);
+    // "JFIF\0"
+    seg[4] = 0x4A; seg[5] = 0x46; seg[6] = 0x49; seg[7] = 0x46; seg[8] = 0x00;
+    seg[9] = 1; seg[10] = 1; // version 1.01
+    seg[11] = 1; // units = 1 (dots per inch)
+    v.setUint16(12, Math.min(65535, Math.max(1, Math.round(xDpi))), false);
+    v.setUint16(14, Math.min(65535, Math.max(1, Math.round(yDpi))), false);
+    seg[16] = 0; seg[17] = 0;
+    return seg;
+  }
+
+  function scanApp13Resolution(view, pStart, pLen, patchDpi) {
+    // Photoshop 3.0\0 header = 14 bytes
+    if (pLen < 26) return null;
+    if (readAscii(view, pStart, 14) !== 'Photoshop 3.0') return null;
+    let pos = pStart + 14;
+    const end = pStart + pLen;
+    while (pos + 12 <= end) {
+      if (readAscii(view, pos, 4) !== '8BIM') break;
+      const resId = view.getUint16(pos + 4, false);
+      const nameLen = view.getUint8(pos + 6);
+      const nameTotal = (1 + nameLen) + ((1 + nameLen) % 2);
+      const sizeOff = pos + 6 + nameTotal;
+      if (sizeOff + 4 > end) break;
+      const dataSize = view.getUint32(sizeOff, false);
+      const dataOff = sizeOff + 4;
+      if (dataOff + dataSize > end) break;
+      if (resId === 0x03ED && dataSize >= 16) {
+        if (patchDpi) {
+          const xFixed = (Math.min(32767, Math.max(1, Math.round(patchDpi.x))) << 16) >>> 0;
+          const yFixed = (Math.min(32767, Math.max(1, Math.round(patchDpi.y))) << 16) >>> 0;
+          view.setUint32(dataOff, xFixed, false);
+          view.setUint16(dataOff + 4, 1, false); // 1 = pixels/inch
+          view.setUint32(dataOff + 8, yFixed, false);
+          view.setUint16(dataOff + 12, 1, false); // 1 = pixels/inch
+          return { x: patchDpi.x, y: patchDpi.y, patched: true };
+        }
+        const hRes = view.getUint32(dataOff, false) / 65536;
+        const hUnit = view.getUint16(dataOff + 4, false); // 1 = ppi, 2 = ppcm
+        const vRes = view.getUint32(dataOff + 8, false) / 65536;
+        const vUnit = view.getUint16(dataOff + 12, false);
+        const x = Math.round(hUnit === 2 ? hRes * 2.54 : hRes);
+        const y = Math.round(vUnit === 2 ? vRes * 2.54 : vRes);
+        return { x: x > 0 ? x : null, y: y > 0 ? y : null };
+      }
+      pos = dataOff + dataSize + (dataSize % 2);
+    }
+    return null;
+  }
+
+  function buildPngPhysChunk(xDpi, yDpi) {
+    const xPpm = Math.max(1, Math.round(xDpi / 0.0254));
+    const yPpm = Math.max(1, Math.round(yDpi / 0.0254));
+    const chunk = new Uint8Array(21); // 4 len + 4 type + 9 data + 4 crc
+    const v = new DataView(chunk.buffer);
+    v.setUint32(0, 9, false);
+    chunk[4] = 0x70; chunk[5] = 0x48; chunk[6] = 0x59; chunk[7] = 0x73; // "pHYs"
+    v.setUint32(8, xPpm >>> 0, false);
+    v.setUint32(12, yPpm >>> 0, false);
+    chunk[16] = 1; // unit = meters
+    v.setUint32(17, crc32(chunk, 4, 17), false);
+    return chunk;
+  }
+
+  function readImageDpi(buffer) {
+    const format = detectFormat(buffer);
+    const view = new DataView(buffer);
+    const len = view.byteLength;
+    let width = null;
+    let height = null;
+    const sources = { jfif: null, exif: null, photoshop: null, phys: null };
+
+    if (format === 'JPEG') {
+      let offset = 2;
+      while (offset + 4 <= len) {
+        if (view.getUint8(offset) !== 0xFF) break;
+        while (offset + 1 < len && view.getUint8(offset + 1) === 0xFF) offset++;
+        const marker = view.getUint8(offset + 1);
+        if (marker === 0xDA || marker === 0xD9) break;
+        if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { offset += 2; continue; }
+        const segLen = view.getUint16(offset + 2, false);
+        if (segLen < 2 || offset + 2 + segLen > len) break;
+        const pStart = offset + 4;
+        const pLen = segLen - 2;
+
+        if (marker === 0xE0 && pLen >= 12 && readAscii(view, pStart, 5) === 'JFIF') {
+          const units = view.getUint8(pStart + 7);
+          const xDen = view.getUint16(pStart + 8, false);
+          const yDen = view.getUint16(pStart + 10, false);
+          if (units === 1 && xDen > 0) {
+            sources.jfif = { x: xDen, y: yDen || xDen, unit: 'inch' };
+          } else if (units === 2 && xDen > 0) {
+            sources.jfif = { x: Math.round(xDen * 2.54), y: Math.round((yDen || xDen) * 2.54), unit: 'cm' };
+          }
+        } else if (marker === 0xE1 && pLen >= 14 && readAscii(view, pStart, 6) === 'Exif') {
+          const ex = parseTiffDpi(view, pStart + 6);
+          if (ex && ex.x) sources.exif = { x: ex.x, y: ex.y || ex.x, unit: ex.unit === 3 ? 'cm' : 'inch' };
+        } else if (marker === 0xED) {
+          const ps = scanApp13Resolution(view, pStart, pLen, null);
+          if (ps && ps.x) sources.photoshop = { x: ps.x, y: ps.y || ps.x, unit: 'inch' };
+        } else if ((marker >= 0xC0 && marker <= 0xC3) || (marker >= 0xC5 && marker <= 0xC7) ||
+                   (marker >= 0xC9 && marker <= 0xCB) || (marker >= 0xCD && marker <= 0xCF)) {
+          if (pLen >= 5 && width === null) {
+            height = view.getUint16(pStart + 1, false);
+            width = view.getUint16(pStart + 3, false);
+          }
+        }
+        offset += 2 + segLen;
+      }
+    } else if (format === 'PNG') {
+      if (len >= 24) {
+        width = view.getUint32(16, false);
+        height = view.getUint32(20, false);
+      }
+      let offset = 8;
+      while (offset + 12 <= len) {
+        const chunkLen = view.getUint32(offset, false);
+        const type = readAscii(view, offset + 4, 4);
+        const pStart = offset + 8;
+        if (offset + 12 + chunkLen > len) break;
+        if (type === 'pHYs' && chunkLen === 9) {
+          const xPpm = view.getUint32(pStart, false);
+          const yPpm = view.getUint32(pStart + 4, false);
+          const unit = view.getUint8(pStart + 8);
+          if (unit === 1 && xPpm > 0) {
+            sources.phys = {
+              x: Math.round(xPpm * 0.0254),
+              y: Math.round((yPpm || xPpm) * 0.0254),
+              xPpm,
+              yPpm
+            };
+          }
+        } else if (type === 'eXIf' && chunkLen >= 8) {
+          const ex = parseTiffDpi(view, pStart);
+          if (ex && ex.x) sources.exif = { x: ex.x, y: ex.y || ex.x, unit: ex.unit === 3 ? 'cm' : 'inch' };
+        }
+        if (type === 'IEND') break;
+        offset += 12 + chunkLen;
+      }
+    } else if (format === 'WEBP') {
+      let offset = 12;
+      while (offset + 8 <= len) {
+        const type = readAscii(view, offset, 4);
+        const chunkLen = view.getUint32(offset + 4, true);
+        const padded = chunkLen + (chunkLen % 2);
+        const pStart = offset + 8;
+        if (pStart + chunkLen > len) break;
+        if (type === 'EXIF' && chunkLen >= 8) {
+          const tiffOff = readAscii(view, pStart, 6) === 'Exif' ? pStart + 6 : pStart;
+          const ex = parseTiffDpi(view, tiffOff);
+          if (ex && ex.x) sources.exif = { x: ex.x, y: ex.y || ex.x, unit: ex.unit === 3 ? 'cm' : 'inch' };
+        }
+        offset += 8 + padded;
+      }
+    }
+
+    // Priority order matches real-world viewers (Photoshop/Preview/Windows):
+    // PNG: pHYs > EXIF; JPEG: EXIF > JFIF > Photoshop
+    const primary = format === 'PNG'
+      ? (sources.phys || sources.exif)
+      : (sources.exif || sources.jfif || sources.photoshop);
+
+    return {
+      format,
+      width,
+      height,
+      dpiX: primary ? primary.x : null,
+      dpiY: primary ? primary.y : null,
+      effectiveDpiX: primary ? primary.x : 72,
+      effectiveDpiY: primary ? primary.y : 72,
+      isDefault: !primary,
+      sources,
+      losslessDpiSupported: format === 'JPEG' || format === 'PNG'
+    };
+  }
+
+  function writeImageDpi(buffer, targetDpiX, targetDpiY) {
+    const xDpi = Math.min(2400, Math.max(1, Math.round(Number(targetDpiX) || 300)));
+    const yDpi = Math.min(2400, Math.max(1, Math.round(Number(targetDpiY) || xDpi)));
+    const format = detectFormat(buffer);
+    const src = new Uint8Array(buffer);
+    const view = new DataView(buffer);
+    const len = src.length;
+    const updatedTargets = [];
+
+    if (format === 'JPEG') {
+      const chunks = [];
+      let offset = 2;
+      let hasJfif = false;
+      let hasExif = false;
+      let exifPatched = false;
+
+      while (offset + 2 <= len) {
+        if (src[offset] !== 0xFF) {
+          chunks.push(src.subarray(offset));
+          break;
+        }
+        let markerPos = offset;
+        while (markerPos + 1 < len && src[markerPos + 1] === 0xFF) markerPos++;
+        const marker = src[markerPos + 1];
+
+        if (marker === 0xDA || marker === 0xD9) {
+          chunks.push(src.subarray(offset));
+          break;
+        }
+        if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) {
+          chunks.push(src.subarray(offset, markerPos + 2));
+          offset = markerPos + 2;
+          continue;
+        }
+        if (markerPos + 4 > len) {
+          chunks.push(src.subarray(offset));
+          break;
+        }
+        const segLen = view.getUint16(markerPos + 2, false);
+        const segEnd = markerPos + 2 + segLen;
+        if (segLen < 2 || segEnd > len) {
+          chunks.push(src.subarray(offset));
+          break;
+        }
+
+        const pStart = markerPos + 4;
+        const pLen = segLen - 2;
+
+        if (marker === 0xE0 && pLen >= 12 && readAscii(view, pStart, 5) === 'JFIF') {
+          hasJfif = true;
+          const copy = new Uint8Array(src.subarray(offset, segEnd));
+          const relP = (markerPos - offset) + 4;
+          const cv = new DataView(copy.buffer);
+          copy[relP + 7] = 1; // dots per inch
+          cv.setUint16(relP + 8, xDpi, false);
+          cv.setUint16(relP + 10, yDpi, false);
+          chunks.push(copy);
+          updatedTargets.push('JFIF APP0');
+        } else if (marker === 0xE1 && pLen >= 14 && readAscii(view, pStart, 6) === 'Exif') {
+          hasExif = true;
+          const copy = new Uint8Array(src.subarray(offset, segEnd));
+          const relTiff = (markerPos - offset) + 10;
+          if (patchTiffDpiInPlace(copy, relTiff, xDpi, yDpi)) {
+            exifPatched = true;
+            updatedTargets.push('EXIF APP1');
+          }
+          chunks.push(copy);
+        } else if (marker === 0xED) {
+          const copy = new Uint8Array(src.subarray(offset, segEnd));
+          const relP = (markerPos - offset) + 4;
+          const cv = new DataView(copy.buffer);
+          const psRes = scanApp13Resolution(cv, relP, pLen, { x: xDpi, y: yDpi });
+          if (psRes && psRes.patched) updatedTargets.push('Photoshop APP13');
+          chunks.push(copy);
+        } else {
+          chunks.push(src.subarray(offset, segEnd));
+        }
+        offset = segEnd;
+      }
+
+      const prefix = [src.subarray(0, 2)]; // SOI
+      if (!hasJfif) {
+        prefix.push(buildJfifApp0(xDpi, yDpi));
+        updatedTargets.unshift('JFIF APP0');
+      }
+      if (!hasExif) {
+        prefix.push(buildMinimalDpiExifApp1(xDpi, yDpi));
+        updatedTargets.push('EXIF APP1');
+      }
+
+      const out = concatUint8Arrays([...prefix, ...chunks]);
+      return {
+        bytes: out,
+        mime: 'image/jpeg',
+        ext: 'jpg',
+        lossless: true,
+        dpiX: xDpi,
+        dpiY: yDpi,
+        exifPatched: exifPatched || !hasExif,
+        updatedTargets
+      };
+    }
+
+    if (format === 'PNG') {
+      const chunks = [src.subarray(0, 8)];
+      const physChunk = buildPngPhysChunk(xDpi, yDpi);
+      let offset = 8;
+      let physInserted = false;
+
+      while (offset + 12 <= len) {
+        const chunkLen = view.getUint32(offset, false);
+        const type = readAscii(view, offset + 4, 4);
+        const chunkEnd = offset + 12 + chunkLen;
+        if (chunkEnd > len) {
+          chunks.push(src.subarray(offset));
+          break;
+        }
+
+        if (type === 'IHDR') {
+          chunks.push(src.subarray(offset, chunkEnd));
+          chunks.push(physChunk);
+          physInserted = true;
+          updatedTargets.push('PNG pHYs');
+        } else if (type === 'pHYs') {
+          // Replaced by the freshly built pHYs right after IHDR
+        } else if (type === 'eXIf' && chunkLen >= 8) {
+          const copy = new Uint8Array(src.subarray(offset, chunkEnd));
+          if (patchTiffDpiInPlace(copy, 8, xDpi, yDpi)) {
+            const cv = new DataView(copy.buffer);
+            cv.setUint32(8 + chunkLen, crc32(copy, 4, 8 + chunkLen), false);
+            updatedTargets.push('PNG eXIf');
+          }
+          chunks.push(copy);
+        } else {
+          chunks.push(src.subarray(offset, chunkEnd));
+        }
+
+        offset = chunkEnd;
+        if (type === 'IEND') break;
+      }
+
+      if (!physInserted) {
+        chunks.splice(1, 0, physChunk);
+        updatedTargets.push('PNG pHYs');
+      }
+
+      const out = concatUint8Arrays(chunks);
+      return {
+        bytes: out,
+        mime: 'image/png',
+        ext: 'png',
+        lossless: true,
+        dpiX: xDpi,
+        dpiY: yDpi,
+        updatedTargets
+      };
+    }
+
+    return null;
+  }
+
   global.RecneoExif = {
     detectFormat,
     readImageMetadata,
@@ -1986,6 +2431,8 @@
     inspectAiMetadata,
     readNovelAiStealth,
     embedNovelAiStealth,
-    injectPngChunk
+    injectPngChunk,
+    readImageDpi,
+    writeImageDpi
   };
 })(typeof window !== 'undefined' ? window : globalThis);

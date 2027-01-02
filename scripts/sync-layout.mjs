@@ -32,6 +32,7 @@ const PAGES = [
   { slug: 'remove-gps',          route: '/remove-gps',          priority: '0.9', group: 'privacy' },
   { slug: 'ai-metadata-remover', route: '/ai-metadata-remover', priority: '0.9', group: 'privacy' },
   { slug: 'exif-editor',         route: '/exif-editor',         priority: '0.9', group: 'privacy' },
+  { slug: 'change-image-dpi',    route: '/change-image-dpi',    priority: '0.9', group: 'privacy' },
   { slug: 'redact-image',        route: '/redact-image',        priority: '0.9', group: 'privacy' },
 ];
 
@@ -66,7 +67,8 @@ const LOCALES = {
       { slug: 'remove-gps',          title: 'Remove Location & GPS',       short: 'Remove GPS',          desc: 'Clear GPS coordinates while keeping camera EXIF' },
       { slug: 'ai-metadata-remover', title: 'AI Metadata & C2PA Remover',  short: 'AI Metadata Remover', desc: 'Strip C2PA, Instagram AI labels, PNG prompts & NAI stealth' },
       { slug: 'exif-editor',         title: 'EXIF Editor & Viewer',        short: 'EXIF Editor',         desc: 'Inspect and edit camera, lens, date & GPS tags locally' },
-      { slug: 'redact-image',        title: 'Redact & Censor Image',       short: 'Redact Image',        desc: 'Black out, blur, or pixelate sensitive areas in screenshots' },
+      { slug: 'change-image-dpi',    title: 'Image DPI Converter & Checker', short: 'Change Image DPI',  desc: 'Check DPI & losslessly change JPEG/PNG to 200 or 300 DPI' },
+      { slug: 'redact-image',        title: 'Redact & Censor Image',       short: 'Redact Image',        desc: 'Black out text, blur license plates, faces & sensitive info' },
     ],
     mobileExtra: [
       { slug: 'combine-photos', short: 'Combine Photos' },
@@ -103,6 +105,7 @@ const LOCALES = {
       { slug: 'remove-gps',          title: '位置情報・GPSのみ削除',      short: '位置情報・GPS削除',     desc: 'カメラ設定を残したままGPS座標だけを安全に消去' },
       { slug: 'ai-metadata-remover', title: 'AIメタデータ・C2PA確認＆削除', short: 'AIメタデータ・C2PA削除', desc: 'C2PA・IPTC AIタグ・PNGプロンプト・NAIステルスを確認＆削除' },
       { slug: 'exif-editor',         title: 'EXIF確認・編集',             short: 'EXIF確認・編集',        desc: 'カメラ・レンズ・撮影日時・GPS情報をブラウザで閲覧・編集' },
+      { slug: 'change-image-dpi',    title: '画像DPI変換・解像度変更',     short: 'DPI変換・確認',         desc: 'JPEG・PNGのDPI確認と300・350・600dpi無劣化変換' },
       { slug: 'redact-image',        title: '画像モザイク・黒塗り',       short: 'モザイク・黒塗り',      desc: 'スクショや写真の個人情報・顔・文字をローカルで隠す' },
     ],
     mobileExtra: [
@@ -140,6 +143,7 @@ const LOCALES = {
       { slug: 'remove-gps',          title: '위치정보·GPS만 삭제',        short: '위치정보·GPS 삭제',  desc: '카메라 촬영 설정은 유지하고 GPS 좌표만 안전하게 제거' },
       { slug: 'ai-metadata-remover', title: 'AI 메타데이터·NAI·C2PA 삭제', short: 'AI 메타데이터·C2PA', desc: 'C2PA·IPTC AI 태그·PNG 프롬프트·NAI 스텔스 확인 및 삭제' },
       { slug: 'exif-editor',         title: 'EXIF 확인·편집기',           short: 'EXIF 확인·편집',     desc: '카메라·렌즈·촬영 날짜·GPS 태그를 로컬에서 확인 및 수정' },
+      { slug: 'change-image-dpi',    title: '이미지 DPI 변경·확인',        short: '이미지 DPI 변경',    desc: 'JPEG·PNG 화질 저하 없이 200·300·600 DPI 무손실 변환' },
       { slug: 'redact-image',        title: '사진 모자이크·가리기',       short: '사진 모자이크',      desc: '스크린샷과 사진의 민감한 정보를 안전하게 블러·검은색 가리기' },
     ],
     mobileExtra: [
@@ -178,6 +182,7 @@ const LOCALES = {
       { slug: 'remove-gps',          title: 'Hapus Lokasi & GPS',           short: 'Hapus GPS',            desc: 'Bersihkan koordinat GPS sambil menjaga EXIF kamera' },
       { slug: 'ai-metadata-remover', title: 'Hapus Metadata AI & C2PA',     short: 'Hapus Metadata AI',    desc: 'Bersihkan C2PA, label AI Instagram, prompt PNG & NAI' },
       { slug: 'exif-editor',         title: 'Viewer & Editor EXIF',         short: 'Editor EXIF',          desc: 'Cek dan edit tag kamera, lensa, tanggal & GPS lokal' },
+      { slug: 'change-image-dpi',    title: 'Ubah & Cek DPI Gambar',        short: 'Ubah DPI Gambar',      desc: 'Cek DPI & ubah JPEG/PNG ke 200 atau 300 DPI tanpa kompresi' },
       { slug: 'redact-image',        title: 'Sensor & Blur Gambar',         short: 'Sensor Gambar',        desc: 'Tutup teks sensitif, wajah & plat nomor di screenshot' },
     ],
     mobileExtra: [
@@ -216,6 +221,7 @@ const LOCALES = {
       { slug: 'remove-gps',          title: 'Remover Localização e GPS',    short: 'Remover GPS',         desc: 'Limpe coordenadas GPS mantendo os dados da câmera' },
       { slug: 'ai-metadata-remover', title: 'Remover Metadados IA e C2PA',  short: 'Remover Metadados IA', desc: 'Limpe C2PA, selo IA do Instagram, prompts PNG e NAI' },
       { slug: 'exif-editor',         title: 'Visualizar e Editar EXIF',     short: 'Editor EXIF',         desc: 'Veja e edite tags de câmera, lente, data e GPS' },
+      { slug: 'change-image-dpi',    title: 'Alterar e Verificar DPI',      short: 'Alterar DPI',         desc: 'Verifique e mude JPEG/PNG para 200 ou 300 DPI sem perda' },
       { slug: 'redact-image',        title: 'Censurar e Borrar Imagem',     short: 'Censurar Imagem',     desc: 'Oculte textos sensíveis, rostos e placas em prints' },
     ],
     mobileExtra: [

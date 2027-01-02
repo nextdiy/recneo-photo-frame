@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPI Converter &amp; Checker — Change Image DPI to 200, 300 DPI | Recneo</title>
+  <meta name="description" content="Free online image DPI converter and DPI checker. Check current DPI and print size, or change JPEG &amp; PNG to 72, 150, 200, 300, or 600 DPI losslessly—no upload, no re-compression." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://recneo.com/change-image-dpi" />
+  <link rel="alternate" hreflang="en" href="https://recneo.com/change-image-dpi" />
+  <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/change-image-dpi" />
+  <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/change-image-dpi" />
+  <link rel="alternate" hreflang="x-default" href="https://recneo.com/change-image-dpi" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Recneo" />
+  <meta property="og:title" content="DPI Converter &amp; Checker — Change Image DPI to 200, 300 DPI | Recneo" />
+  <meta property="og:description" content="Check image DPI and physical print size, or change JPEG &amp; PNG to 72, 150, 200, 300, 350, or 600 DPI losslessly in your browser with zero server upload." />
+  <meta property="og:url" content="https://recneo.com/change-image-dpi" />
+  <meta property="og:image" content="https://recneo.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DPI Converter &amp; Checker — Change Image DPI to 200, 300 DPI | Recneo" />
+  <meta name="twitter:description" content="Free lossless image DPI converter &amp; checker. Rewrite JPEG JFIF/EXIF &amp; PNG pHYs density tags locally in your browser—zero upload." />
+  <meta name="twitter:image" content="https://recneo.com/og-image.jpg" />
+
+  <!-- Structured Data (JSON-LD: WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Recneo Image DPI Converter & Checker",
+        "url": "https://recneo.com/change-image-dpi",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All (Web Browser — macOS, Windows, iOS, Android)",
+        "browserRequirements": "Requires a modern web browser with File API support.",
+        "description": "Free client-side image DPI converter and DPI checker. Inspect embedded DPI metadata and physical print dimensions in inches, centimeters, or millimeters, and losslessly change JPEG (JFIF APP0, EXIF APP1, Photoshop APP13) and PNG (pHYs) DPI to 72, 96, 150, 200, 300, 350, 600 DPI, or any custom value directly in your browser without uploading files.",
+        "featureList": [
+          "Instant online DPI checker reading JPEG JFIF, EXIF XResolution/YResolution, Photoshop APP13, and PNG pHYs chunks",
+          "Lossless binary DPI rewriting for JPEG and PNG with zero pixel re-compression",
+          "One-click presets for 72, 96, 150, 200, 300, 350, and 600 DPI plus custom DPI values (1–2400)",
+          "Live physical print size calculator in inches, centimeters, and millimeters",
+          "Preserves camera EXIF tags, MakerNotes, and ICC color profiles while updating resolution headers",
+          "Batch DPI conversion with automatic binary verification and one-click ZIP download—100% local, zero server upload"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "How can I check if an image is 300 DPI online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop or select your JPEG, PNG, or WebP file on Recneo's DPI Checker. It reads the embedded density headers directly in your browser—checking JPEG EXIF XResolution/YResolution, JFIF APP0, Photoshop APP13, and PNG pHYs chunks—and immediately displays the exact DPI, pixel dimensions, and physical print size at 300 DPI."
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "How do I change an image from 72 DPI to 300 DPI without losing quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload or paste your photo, select 300 DPI (or enter any custom value), and click Convert & Download. For JPEG and PNG files, Recneo rewrites only the binary resolution metadata (JFIF APP0, EXIF APP1, Photoshop APP13, or PNG pHYs) while leaving every image pixel and ICC color profile untouched—so there is zero re-compression or quality loss."
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "Does changing DPI change the pixel dimensions or file size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Changing DPI updates the print-density metadata tag that tells printers, Photoshop, Word, and application portals how many pixels fit into one physical inch. Your pixel width, pixel height, and visual clarity remain 100% identical, and file size stays virtually unchanged."
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "Why do printing labs, exams, and passport portals require 200 DPI or 300 DPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Commercial printers expect 300 DPI (or 350 DPI for fine-art and Japanese print layouts) so photos print sharply without visible pixels, while many government forms, visa uploads, and exam portals check the file's DPI header for 200 DPI or 300 DPI before accepting an upload. Even a high-resolution camera photo is often saved with a default 72 DPI tag until you update its density header."
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "Why does Recneo update JFIF, EXIF, and Photoshop headers together on JPEG files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Different apps read DPI from different JPEG headers: Windows Explorer and web portals often check JFIF APP0 or EXIF XResolution, macOS Preview prefers EXIF APP1, and Adobe Photoshop reads its APP13 resolution block first. Updating all three in sync guarantees every operating system and print shop sees the exact same DPI."
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "Can I batch convert multiple images to 300 DPI at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drop or select multiple JPEG or PNG images together, pick your target DPI (such as 200, 300, or 600 DPI), and click Convert & Download ZIP. Every file is updated, re-verified locally in your browser, and bundled into a single ZIP archive."
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "Which image formats are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPEG and PNG are supported for 100% lossless binary DPI conversion without re-encoding pixels. WebP (and iPhone HEIC in Safari) can also be checked and exported as high-quality JPEG or lossless PNG with the exact target DPI embedded."
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Question",
+            "name": "Are my photos or ID documents ever uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All DPI inspection, binary header rewriting, and ZIP packaging run 100% locally inside your browser. Your photos, scans, and ID documents never leave your device."
+            }
+          }
+        ]
+      }
+    ]
+  </script>
+
+  <script defer src="https://www.pvuv.ai/f.js"
+          data-site="qzfmvSRf"
+          data-api="https://in.pvuv.ai"></script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            matBg: '#F2F1ED',
+            hairline: '#E6E4DF',
+            muted: '#787672',
+            ink: '#0E0E0E',
+            obsidian: '#0B0B0C',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.025em',
+            widest: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background-color: #0E0E0E; color: #FFFFFF; }
+    summary::-webkit-details-marker { display: none; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- HEADER -->
+  <!-- RECNEO:HEADER -->
+  <style>.nav-dropdown.is-open{opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important;}</style>
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-hairline/80">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-[68px] flex items-center justify-between">
+      <a href="/" class="text-[14px] font-medium tracking-[0.26em] uppercase text-ink hover:opacity-65 transition-opacity">
+        RECNEO
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] text-[#595753]" aria-label="Primary">
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 hover:text-ink py-1 transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>Photo Frame</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-3 z-50 w-[300px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/photo-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">All Photo Frames</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Minimal white, gallery mat, EXIF, film &amp; frosted glass</div>
+              </a>
+              <a href="/white-border" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">White Border for Instagram</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Pad photos to 3:4, 4:5, or 1:1 with zero cropping</div>
+              </a>
+              <a href="/exif-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Camera EXIF Frame</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Print camera model, focal length, aperture &amp; ISO</div>
+              </a>
+              <a href="/film-frame" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">35mm Film Border</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Classic analog sprocket margins &amp; frame numbering</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/combine-photos" class="hover:text-ink py-1 transition-colors whitespace-nowrap">Combine Photos</a>
+        <a href="/split-image" class="hover:text-ink py-1 transition-colors whitespace-nowrap">Split Image</a>
+
+        <div class="relative group nav-dd-wrap">
+          <button type="button" onclick="window.__recneoToggleNav(this)" class="inline-flex items-center gap-1 text-ink font-medium py-1 border-b border-ink transition-colors whitespace-nowrap" aria-haspopup="true">
+            <span>EXIF &amp; Privacy</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-150 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-150 absolute right-0 top-full pt-3 z-50 w-[316px]">
+            <div class="bg-[#FAF9F6] border border-hairline shadow-[0_18px_44px_rgba(0,0,0,0.08)] py-2">
+              <a href="/remove-exif" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Remove EXIF</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Batch strip GPS, camera &amp; device metadata losslessly</div>
+              </a>
+              <a href="/remove-gps" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Remove Location &amp; GPS</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Clear GPS coordinates while keeping camera EXIF</div>
+              </a>
+              <a href="/ai-metadata-remover" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">AI Metadata &amp; C2PA Remover</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Strip C2PA, Instagram AI labels, PNG prompts &amp; NAI stealth</div>
+              </a>
+              <a href="/exif-editor" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">EXIF Editor &amp; Viewer</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Inspect and edit camera, lens, date &amp; GPS tags locally</div>
+              </a>
+              <a href="/change-image-dpi" class="block px-4 py-2.5 bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Image DPI Converter &amp; Checker</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Check DPI &amp; losslessly change JPEG/PNG to 200 or 300 DPI</div>
+              </a>
+              <a href="/redact-image" class="block px-4 py-2.5 hover:bg-white transition-colors">
+                <div class="text-[13px] font-medium text-ink">Redact &amp; Censor Image</div>
+                <div class="text-[12px] font-light text-[#595753] leading-snug mt-0.5">Black out text, blur license plates, faces &amp; sensitive info</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-5 max-h-[82vh] overflow-y-auto">
+      <div class="flex flex-col space-y-4 text-[14px] font-light">
+        <div class="flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">Photo Studio</div>
+          <a href="/photo-frame" class="py-1.5 text-left text-muted hover:text-ink">Photo Frame</a>
+          <a href="/white-border" class="py-1.5 text-left text-muted hover:text-ink">White Border</a>
+          <a href="/exif-frame" class="py-1.5 text-left text-muted hover:text-ink">Camera EXIF Frame</a>
+          <a href="/film-frame" class="py-1.5 text-left text-muted hover:text-ink">35mm Film Border</a>
+          <a href="/combine-photos" class="py-1.5 text-left text-muted hover:text-ink">Combine Photos</a>
+          <a href="/split-image" class="py-1.5 text-left text-muted hover:text-ink">Split Image</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex flex-col space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">EXIF &amp; Privacy</div>
+          <a href="/remove-exif" class="py-1.5 text-left text-muted hover:text-ink">Remove EXIF</a>
+          <a href="/remove-gps" class="py-1.5 text-left text-muted hover:text-ink">Remove GPS</a>
+          <a href="/ai-metadata-remover" class="py-1.5 text-left text-muted hover:text-ink">AI Metadata Remover</a>
+          <a href="/exif-editor" class="py-1.5 text-left text-muted hover:text-ink">EXIF Editor</a>
+          <a href="/change-image-dpi" class="py-1.5 text-left text-ink font-normal">Change Image DPI</a>
+          <a href="/redact-image" class="py-1.5 text-left text-muted hover:text-ink">Redact Image</a>
+        </div>
+        <div class="pt-3 border-t border-hairline flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] font-mono text-muted">
+          <span class="text-ink">EN</span>
+          <a href="/ja/change-image-dpi" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <a href="/ko/change-image-dpi" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <script>(function(){if(window.__recneoToggleNav)return;window.__recneoToggleNav=function(btn){var dd=btn.parentElement.querySelector('.nav-dropdown');var open=dd&&dd.classList.contains('is-open');document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});if(dd&&!open)dd.classList.add('is-open');};document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd-wrap')){document.querySelectorAll('.nav-dropdown.is-open').forEach(function(el){el.classList.remove('is-open');});}});})();</script>
+  <!-- /RECNEO:HEADER -->
+
+  <!-- MAIN WORKSPACE -->
+  <main class="bg-white min-h-screen">
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 pb-14 lg:pt-8 lg:pb-20">
+      <!-- Single-line Architectural Heading -->
+      <div class="mb-6 pb-4 border-b border-hairline/80 flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h1 class="text-[22px] sm:text-[26px] font-light tracking-tight text-ink">Image DPI Converter &amp; Checker</h1>
+          <p class="text-[13px] font-light text-muted mt-1">Check current DPI &amp; print size, or change JPEG and PNG resolution to 200, 300, or 600 DPI losslessly—no re-encoding, zero upload.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-mono text-muted">
+          <span>Zero upload</span>
+          <span>·</span>
+          <span>Lossless JPEG / PNG</span>
+          <span>·</span>
+          <span>Batch ZIP</span>
+        </div>
+      </div>
+
+      <!-- Split Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left 8 cols: Dropzone + Queue Action Bar + DPI Inspection List -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Dropzone -->
+          <div
+            id="dpi-dropzone"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)"
+            class="bg-[#F4F3EF] border border-dashed border-hairline hover:border-ink/40 transition-all min-h-[340px] sm:min-h-[400px] p-8 flex items-center justify-center text-center"
+          >
+            <input id="dpi-files" type="file" accept="image/*" multiple onchange="handleFiles(this.files)" class="hidden" aria-label="Select images to check or change DPI" />
+
+            <!-- Empty State -->
+            <div id="dpi-drop-empty" class="max-w-md mx-auto space-y-5">
+              <p class="text-[18px] sm:text-[20px] font-light text-ink">Drop photos to check or change DPI, or press <kbd class="px-1.5 py-0.5 text-[13px] font-mono bg-white border border-hairline">⌘V</kbd></p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <label for="dpi-files" class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                  <span>Select Images</span>
+                </label>
+                <button type="button" onclick="loadDemoDpiImage()" class="px-5 py-3 border border-hairline bg-white text-[12px] text-ink hover:border-ink transition-colors">
+                  Try Demo (72 DPI)
+                </button>
+              </div>
+              <p class="text-[11px] font-mono text-muted">JPEG &amp; PNG lossless · WebP &amp; HEIC supported · Runs 100% locally</p>
+            </div>
+
+            <!-- Compact Bar State -->
+            <div id="dpi-drop-compact" class="hidden w-full flex flex-wrap items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <label for="dpi-files" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-ink text-ink hover:bg-ink hover:text-white text-[12px] tracking-wide cursor-pointer transition-colors shrink-0">
+                  <span>+ Add more images</span>
+                </label>
+                <span class="text-[12px] font-light text-muted truncate">or drop files anywhere here</span>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-muted hidden sm:inline">100% Local · Zero Re-encoding</span>
+            </div>
+          </div>
+
+          <!-- Queue Header & Primary Batch Actions -->
+          <div id="dpi-queue-bar" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-4 border-b border-hairline">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono">
+                <span id="dpi-count" class="text-ink">0 images</span>
+                <span class="text-hairline">·</span>
+                <span id="dpi-target-badge" class="text-ink bg-stoneBg border border-hairline px-2 py-0.5">Target: 300 DPI</span>
+                <span id="dpi-verified-badge" class="hidden text-emerald-700"></span>
+              </div>
+              <button type="button" onclick="clearQueue()" class="sm:hidden shrink-0 text-[12px] font-mono text-muted hover:text-ink transition-colors">
+                Reset
+              </button>
+            </div>
+            <div class="w-full sm:w-auto flex items-stretch sm:items-center gap-2.5 sm:gap-4">
+              <label for="dpi-files" class="sm:hidden shrink-0 px-3.5 py-3 bg-white border border-ink text-ink hover:bg-ink hover:text-white inline-flex items-center justify-center gap-1.5 text-[12px] tracking-wide whitespace-nowrap cursor-pointer transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                <span>Add</span>
+              </label>
+              <button type="button" onclick="clearQueue()" class="hidden sm:inline text-[12px] font-mono text-muted hover:text-ink transition-colors">
+                Reset
+              </button>
+              <button id="dpi-primary-btn" type="button" onclick="handlePrimaryAction()" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 bg-ink text-white text-[13px] sm:text-[12px] tracking-wide hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span id="dpi-primary-label">Convert to 300 DPI &amp; Download</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- File List + Live DPI & Print Size Inspector -->
+          <div id="dpi-list" class="divide-y divide-hairline border-b border-hairline hidden"></div>
+        </div>
+
+        <!-- Right 4 cols: Target DPI Presets & Print Size Controls -->
+        <aside class="lg:col-span-4 lg:pl-4 space-y-6">
+          <div class="border border-hairline p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-muted">Target DPI</span>
+              <span id="dpi-mode-hint" class="text-[11px] font-mono text-emerald-700">Lossless Header</span>
+            </div>
+
+            <!-- Preset Square Tiles -->
+            <div class="grid grid-cols-3 gap-2" role="group" aria-label="Common DPI presets">
+              <button type="button" data-dpi="72" onclick="setTargetDpi(72)" class="dpi-preset-btn py-2.5 px-2 border text-center transition-colors">
+                <div class="text-[13px] font-mono font-medium">72</div>
+                <div class="text-[10px] text-muted mt-0.5">Web / Screen</div>
+              </button>
+              <button type="button" data-dpi="96" onclick="setTargetDpi(96)" class="dpi-preset-btn py-2.5 px-2 border text-center transition-colors">
+                <div class="text-[13px] font-mono font-medium">96</div>
+                <div class="text-[10px] text-muted mt-0.5">Windows</div>
+              </button>
+              <button type="button" data-dpi="150" onclick="setTargetDpi(150)" class="dpi-preset-btn py-2.5 px-2 border text-center transition-colors">
+                <div class="text-[13px] font-mono font-medium">150</div>
+                <div class="text-[10px] text-muted mt-0.5">Draft Print</div>
+              </button>
+              <button type="button" data-dpi="200" onclick="setTargetDpi(200)" class="dpi-preset-btn py-2.5 px-2 border text-center transition-colors">
+                <div class="text-[13px] font-mono font-medium">200</div>
+                <div class="text-[10px] text-muted mt-0.5">Forms / ID</div>
+              </button>
+              <button type="button" data-dpi="300" onclick="setTargetDpi(300)" class="dpi-preset-btn py-2.5 px-2 border text-center transition-colors">
+                <div class="text-[13px] font-mono font-medium">300</div>
+                <div class="text-[10px] text-muted mt-0.5">Standard Print</div>
+              </button>
+              <button type="button" data-dpi="350" onclick="setTargetDpi(350)" class="dpi-preset-btn py-2.5 px-2 border text-center transition-colors">
+                <div class="text-[13px] font-mono font-medium">350</div>
+                <div class="text-[10px] text-muted mt-0.5">Fine Print</div>
+              </button>
+              <button type="button" data-dpi="600" onclick="setTargetDpi(600)" class="dpi-preset-btn col-span-3 py-2 px-3 border flex items-center justify-between transition-colors">
+                <span class="text-[13px] font-mono font-medium">600 DPI</span>
+                <span class="text-[11px] text-muted">High-Res / Archival Print</span>
+              </button>
+            </div>
+
+            <!-- Custom DPI Input -->
+            <div class="pt-4 border-t border-hairline space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <label for="dpi-custom" class="text-[12px] text-ink">Custom DPI</label>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    id="dpi-custom"
+                    type="number"
+                    min="1"
+                    max="2400"
+                    step="1"
+                    value="300"
+                    oninput="handleCustomDpiInput(this.value)"
+                    aria-label="Custom target DPI value"
+                    class="w-24 px-2.5 py-1.5 text-right font-mono text-[13px] text-ink border border-hairline focus:border-ink focus:outline-none"
+                  />
+                  <span class="text-[11px] font-mono text-muted">DPI</span>
+                </div>
+              </div>
+              <p class="text-[11px] font-light text-muted">Accepts any integer from 1 to 2400 DPI (applied to both X &amp; Y density).</p>
+            </div>
+
+            <!-- Print Size Unit Selector -->
+            <div class="pt-4 border-t border-hairline flex items-center justify-between gap-3">
+              <span class="text-[12px] text-ink">Print size unit</span>
+              <div class="inline-flex border border-hairline text-[11px] font-mono" role="group" aria-label="Print dimension unit">
+                <button type="button" data-unit="in" onclick="setPrintUnit('in')" class="dpi-unit-btn px-2.5 py-1 transition-colors">in</button>
+                <button type="button" data-unit="cm" onclick="setPrintUnit('cm')" class="dpi-unit-btn px-2.5 py-1 border-l border-hairline transition-colors">cm</button>
+                <button type="button" data-unit="mm" onclick="setPrintUnit('mm')" class="dpi-unit-btn px-2.5 py-1 border-l border-hairline transition-colors">mm</button>
+              </div>
+            </div>
+
+            <!-- Lossless Technical Guarantee -->
+            <div class="pt-4 border-t border-hairline text-[12px] font-light text-muted leading-relaxed space-y-1.5">
+              <p><strong class="font-normal text-ink">Zero pixel re-encoding:</strong> On JPEG, Recneo updates JFIF (<code class="font-mono text-[11px] text-ink">APP0</code>), EXIF (<code class="font-mono text-[11px] text-ink">APP1</code>), and Photoshop (<code class="font-mono text-[11px] text-ink">APP13</code>) headers in sync. On PNG, it writes the standard <code class="font-mono text-[11px] text-ink">pHYs</code> chunk.</p>
+              <p class="text-[11px]">Camera EXIF &amp; ICC color profiles stay preserved. WebP/HEIC files convert cleanly to 100% JPEG with the target DPI embedded.</p>
+            </div>
+          </div>
+
+          <!-- Related Tool Link -->
+          <div class="bg-stoneBg border border-hairline/80 p-5 space-y-2.5 text-[12px]">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-muted">Preparing photos for print?</div>
+            <p class="font-light text-muted leading-relaxed">
+              Add museum white borders or EXIF frames in <a href="/photo-frame" class="text-ink underline underline-offset-2">Photo Frame</a>, inspect all camera tags in <a href="/exif-editor" class="text-ink underline underline-offset-2">EXIF Editor</a>, or strip metadata in <a href="/remove-exif" class="text-ink underline underline-offset-2">Remove EXIF</a>.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEO Feature Pillars -->
+    <section class="border-t border-hairline py-16 lg:py-20 bg-stoneBg/50">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">01 · Lossless DPI</div>
+            <h2 class="text-[16px] font-normal text-ink">No Pixel Re-compression</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">Unlike server-side converters that re-save your JPEG at lower quality, Recneo rewrites only the binary density tags (<code class="font-mono text-[11px] text-ink">APP0</code>, <code class="font-mono text-[11px] text-ink">APP1</code>, <code class="font-mono text-[11px] text-ink">pHYs</code>)—keeping every pixel intact.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">02 · DPI Checker</div>
+            <h2 class="text-[16px] font-normal text-ink">Instant Print Size Calculator</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">Drop any image to verify whether it is 72, 96, 200, or 300 DPI and see the exact physical print width and height in inches, centimeters, or millimeters before ordering prints.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">03 · Print &amp; Forms</div>
+            <h2 class="text-[16px] font-normal text-ink">200, 300 &amp; 600 DPI Ready</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">One click to satisfy 200 DPI exam/passport upload portals, 300 DPI photo labs, 350 DPI book &amp; magazine layouts, or 600 DPI archival print workflows—individually or in batch ZIP.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-muted">04 · Local Privacy</div>
+            <h2 class="text-[16px] font-normal text-ink">100% Browser-Side &amp; Free</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">Scans, passport photos, and high-resolution client files never leave your computer or phone. No upload queues, no sign-up, no watermarks, and no daily file limits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DPI Print Reference Guide -->
+    <section class="border-t border-hairline py-16 lg:py-20 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-4 space-y-3">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">DPI Reference</h2>
+            <p class="text-[20px] font-light text-ink leading-snug">Which DPI value do you need?</p>
+            <p class="text-[13px] font-light text-muted leading-relaxed">DPI (dots per inch) defines physical print density, not pixel count. For sharp prints, divide your image's pixel dimensions by the target DPI to confirm your maximum print size.</p>
+          </div>
+          <div class="lg:col-span-8 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[13px]">
+              <thead>
+                <tr class="border-b border-ink/20 text-[11px] font-mono uppercase tracking-wider text-muted">
+                  <th class="py-3 pr-4 font-normal">Target DPI</th>
+                  <th class="py-3 pr-4 font-normal">Common Use Case</th>
+                  <th class="py-3 font-normal">Pixels Needed for 4×6" / A4</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline font-light text-ink">
+                <tr>
+                  <td class="py-3 pr-4 font-mono">72 / 96 DPI</td>
+                  <td class="py-3 pr-4 text-muted">Websites, social media, email &amp; screen display</td>
+                  <td class="py-3 font-mono text-[12px] text-muted">Screen pixels only (DPI ignored by browsers)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono">150 DPI</td>
+                  <td class="py-3 pr-4 text-muted">Large wall posters viewed from a distance &amp; draft proofs</td>
+                  <td class="py-3 font-mono text-[12px] text-muted">600×900 px (4×6") · 1240×1754 px (A4)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono">200 DPI</td>
+                  <td class="py-3 pr-4 text-muted">Online application forms, exams, passport &amp; visa document scans</td>
+                  <td class="py-3 font-mono text-[12px] text-muted">800×1200 px (4×6") · 1654×2339 px (A4)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono">300 DPI</td>
+                  <td class="py-3 pr-4 text-muted">Standard photo prints, brochures, books, Etsy &amp; print-on-demand</td>
+                  <td class="py-3 font-mono text-[12px] text-muted">1200×1800 px (4×6") · 2480×3508 px (A4)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono">350 / 600 DPI</td>
+                  <td class="py-3 pr-4 text-muted">Fine-art photo books, line-art illustrations &amp; archival scans</td>
+                  <td class="py-3 font-mono text-[12px] text-muted">2400×3600 px (4×6" @ 600) · 4961×7016 px (A4)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below the Fold: How It Works & FAQ -->
+    <section class="border-t border-hairline py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          <div class="lg:col-span-5 space-y-4">
+            <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">How it works</h2>
+            <ol class="space-y-2.5 text-[14px] font-light text-ink">
+              <li>01 — Drop one or multiple images (or paste with Cmd+V / Ctrl+V) to inspect the current DPI, pixel dimensions, and physical print size locally.</li>
+              <li>02 — Choose a preset (72, 96, 150, 200, 300, 350, or 600 DPI) or enter any custom DPI value from 1 to 2400.</li>
+              <li>03 — Click Convert &amp; Download to rewrite the JPEG/PNG density headers losslessly and verify the new DPI automatically.</li>
+            </ol>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How can I check if an image is 300 DPI online?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Drop or select your JPEG, PNG, or WebP file on Recneo's DPI Checker. It reads the embedded density headers directly in your browser—checking JPEG EXIF XResolution/YResolution, JFIF APP0, Photoshop APP13, and PNG pHYs chunks—and immediately displays the exact DPI, pixel dimensions, and physical print size at 300 DPI.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>How do I change an image from 72 DPI to 300 DPI without losing quality?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Upload or paste your photo, select 300 DPI (or enter any custom value), and click Convert &amp; Download. For JPEG and PNG files, Recneo rewrites only the binary resolution metadata (JFIF APP0, EXIF APP1, Photoshop APP13, or PNG pHYs) while leaving every image pixel and ICC color profile untouched—so there is zero re-compression or quality loss.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Does changing DPI change the pixel dimensions or file size?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">No. Changing DPI updates the print-density metadata tag that tells printers, Photoshop, Word, and application portals how many pixels fit into one physical inch. Your pixel width, pixel height, and visual clarity remain 100% identical, and file size stays virtually unchanged.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Why do printing labs, exams, and passport portals require 200 DPI or 300 DPI?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Commercial printers expect 300 DPI (or 350 DPI for fine-art and Japanese print layouts) so photos print sharply without visible pixels, while many government forms, visa uploads, and exam portals check the file's DPI header for 200 DPI or 300 DPI before accepting an upload. Even a high-resolution camera photo is often saved with a default 72 DPI tag until you update its density header.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Why does Recneo update JFIF, EXIF, and Photoshop headers together on JPEG files?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Different apps read DPI from different JPEG headers: Windows Explorer and web portals often check JFIF APP0 or EXIF XResolution, macOS Preview prefers EXIF APP1, and Adobe Photoshop reads its APP13 resolution block first. Updating all three in sync guarantees every operating system and print shop sees the exact same DPI.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Can I batch convert multiple images to 300 DPI at once?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">Yes. Drop or select multiple JPEG or PNG images together, pick your target DPI (such as 200, 300, or 600 DPI), and click Convert &amp; Download ZIP. Every file is updated, re-verified locally in your browser, and bundled into a single ZIP archive.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Which image formats are supported?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">JPEG and PNG are supported for 100% lossless binary DPI conversion without re-encoding pixels. WebP (and iPhone HEIC in Safari) can also be checked and exported as high-quality JPEG or lossless PNG with the exact target DPI embedded.</p>
+            </details>
+            <details class="py-4 group">
+              <summary class="flex justify-between items-center cursor-pointer text-[14px] text-ink list-none">
+                <span>Are my photos or ID documents ever uploaded to a server?</span>
+                <svg class="w-4 h-4 text-muted shrink-0 group-open:rotate-45 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </summary>
+              <p class="text-[13px] font-light text-muted mt-3">No. All DPI inspection, binary header rewriting, and ZIP packaging run 100% locally inside your browser. Your photos, scans, and ID documents never leave your device.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <!-- RECNEO:FOOTER -->
+  <footer class="bg-white border-t border-hairline text-[13px]">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-10 pb-12 border-b border-hairline">
+        <div class="col-span-2 space-y-3">
+          <a href="/" class="inline-block text-[14px] font-medium tracking-[0.26em] uppercase text-ink">RECNEO</a>
+          <div class="text-[13px] font-light text-muted max-w-xs">Make every frame yours. Privacy-first local browser photography tools.</div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">Photo Studio</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/photo-frame" class="hover:text-ink transition-colors">Photo Frame</a></li>
+            <li><a href="/white-border" class="hover:text-ink transition-colors">White Border</a></li>
+            <li><a href="/exif-frame" class="hover:text-ink transition-colors">Camera EXIF Frame</a></li>
+            <li><a href="/film-frame" class="hover:text-ink transition-colors">35mm Film Border</a></li>
+            <li><a href="/combine-photos" class="hover:text-ink transition-colors">Combine Photos</a></li>
+            <li><a href="/split-image" class="hover:text-ink transition-colors">Split Image</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-ink">EXIF &amp; Privacy</div>
+          <ul class="space-y-2.5 text-muted font-light">
+            <li><a href="/remove-exif" class="hover:text-ink transition-colors">Remove EXIF</a></li>
+            <li><a href="/remove-gps" class="hover:text-ink transition-colors">Remove GPS</a></li>
+            <li><a href="/ai-metadata-remover" class="hover:text-ink transition-colors">AI Metadata Remover</a></li>
+            <li><a href="/exif-editor" class="hover:text-ink transition-colors">EXIF Editor</a></li>
+            <li><a href="/change-image-dpi" class="text-ink font-normal">Change Image DPI</a></li>
+            <li><a href="/redact-image" class="hover:text-ink transition-colors">Redact Image</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
+        <div class="flex flex-wrap items-center gap-3">
+          <span>© Recneo</span>
+          <span class="text-hairline">·</span>
+          <a href="https://www.boxframe.cn/en/" target="_blank" rel="noopener" title="BoxFrame — CD &amp; Album Display Frames" class="hover:text-ink transition-colors">BoxFrame</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px]">
+          <span>100% Client-Side · Zero Upload</span>
+          <span class="text-hairline">|</span>
+          <span class="text-ink">EN</span>
+          <a href="/ja/change-image-dpi" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
+          <a href="/ko/change-image-dpi" hreflang="ko" class="hover:text-ink transition-colors">한국어</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- /RECNEO:FOOTER -->
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-ink text-white text-[12px] font-mono px-4 py-2.5 shadow-lg"></div>
+
+  <script src="/exif-engine.js"></script>
+  <script>
+    const queue = [];
+    let nextId = 1;
+    let targetDpi = 300;
+    let printUnit = 'in'; // 'in' | 'cm' | 'mm'
+    let toastTimer;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatBytes(n) {
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function formatPrintSize(w, h, dpi, unit) {
+      if (!w || !h || !dpi) return '—';
+      const wIn = w / dpi;
+      const hIn = h / dpi;
+      if (unit === 'cm') {
+        return `${(wIn * 2.54).toFixed(1)} × ${(hIn * 2.54).toFixed(1)} cm`;
+      }
+      if (unit === 'mm') {
+        return `${Math.round(wIn * 25.4)} × ${Math.round(hIn * 25.4)} mm`;
+      }
+      return `${wIn.toFixed(2)} × ${hIn.toFixed(2)} in`;
+    }
+
+    function formatDpiSources(info) {
+      const tags = [];
+      if (info.sources.jfif) tags.push(`JFIF ${info.sources.jfif.x}`);
+      if (info.sources.exif) tags.push(`EXIF ${info.sources.exif.x}`);
+      if (info.sources.photoshop) tags.push(`PS ${info.sources.photoshop.x}`);
+      if (info.sources.phys) tags.push(`pHYs ${info.sources.phys.x}`);
+      return tags.length ? tags.join(' · ') : 'No DPI tag (default 72)';
+    }
+
+    function updateControlStyles() {
+      document.querySelectorAll('.dpi-preset-btn').forEach(btn => {
+        const val = Number(btn.dataset.dpi);
+        const active = val === targetDpi;
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-ink', !active);
+        btn.classList.toggle('border-hairline', !active);
+        btn.classList.toggle('hover:border-ink/50', !active);
+        const sub = btn.querySelector('div:last-child, span:last-child');
+        if (sub && sub !== btn.firstElementChild) {
+          sub.classList.toggle('text-neutral-300', active);
+          sub.classList.toggle('text-muted', !active);
+        }
+      });
+
+      document.querySelectorAll('.dpi-unit-btn').forEach(btn => {
+        const active = btn.dataset.unit === printUnit;
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-muted', !active);
+      });
+
+      const badge = document.getElementById('dpi-target-badge');
+      if (badge) badge.textContent = `Target: ${targetDpi} DPI`;
+    }
+
+    function setTargetDpi(val) {
+      const clamped = Math.min(2400, Math.max(1, Math.round(Number(val) || 300)));
+      targetDpi = clamped;
+      const input = document.getElementById('dpi-custom');
+      if (input && Number(input.value) !== clamped) input.value = clamped;
+      invalidateConverted();
+      updateControlStyles();
+      renderQueue();
+    }
+
+    function handleCustomDpiInput(raw) {
+      const n = Number(raw);
+      if (!Number.isFinite(n) || n < 1) return;
+      targetDpi = Math.min(2400, Math.round(n));
+      invalidateConverted();
+      updateControlStyles();
+      renderQueue();
+    }
+
+    function setPrintUnit(unit) {
+      printUnit = unit;
+      updateControlStyles();
+      renderQueue();
+    }
+
+    function invalidateConverted() {
+      for (const item of queue) {
+        item.converted = null;
+        item.postDpi = null;
+      }
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dpi-dropzone').classList.add('border-ink', 'bg-[#EFECE6]');
+    }
+    function handleDragLeave() {
+      document.getElementById('dpi-dropzone').classList.remove('border-ink', 'bg-[#EFECE6]');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('dpi-dropzone').classList.remove('border-ink', 'bg-[#EFECE6]');
+      handleFiles(e.dataTransfer.files);
+    }
+
+    async function probeDimensions(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
+        img.onerror = () => resolve({ width: null, height: null });
+        img.src = url;
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+      if (!files.length) return;
+
+      for (const file of files) {
+        const buffer = await file.arrayBuffer();
+        const dpiInfo = window.RecneoExif.readImageDpi(buffer);
+        const thumbUrl = URL.createObjectURL(file);
+
+        let width = dpiInfo.width;
+        let height = dpiInfo.height;
+        if (!width || !height) {
+          const dims = await probeDimensions(thumbUrl);
+          width = dims.width;
+          height = dims.height;
+        }
+
+        queue.push({
+          id: nextId++,
+          name: file.name,
+          size: buffer.byteLength,
+          buffer,
+          thumbUrl,
+          width,
+          height,
+          dpiInfo,
+          converted: null,
+          postDpi: null
+        });
+      }
+
+      document.getElementById('dpi-files').value = '';
+      renderQueue();
+      showToast(`Checked DPI on ${files.length} image${files.length > 1 ? 's' : ''} locally.`);
+    }
+
+    async function loadDemoDpiImage() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2400;
+      canvas.height = 1600;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 2400, 1600);
+      grad.addColorStop(0, '#EFECE4');
+      grad.addColorStop(0.55, '#D7D1C5');
+      grad.addColorStop(1, '#363430');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 2400, 1600);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.fillRect(180, 180, 820, 760);
+      ctx.fillStyle = '#0E0E0E';
+      ctx.font = '300 74px Inter, sans-serif';
+      ctx.fillText('RECNEO PRINT SAMPLE', 180, 1280);
+      ctx.font = '400 42px monospace';
+      ctx.fillStyle = '#2B2926';
+      ctx.fillText('2400 × 1600 px · 72 DPI Source (8 × 5.33 in @ 300 DPI)', 180, 1380);
+
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.92));
+      const rawBuf = await blob.arrayBuffer();
+      // Stamp explicit 72 DPI in JFIF & EXIF so demo shows realistic camera/web source
+      const stamped = window.RecneoExif.writeImageDpi(rawBuf, 72, 72);
+      const demoFile = new File([stamped ? stamped.bytes : rawBuf], 'sample-print-photo-72dpi.jpg', { type: 'image/jpeg' });
+      await handleFiles([demoFile]);
+    }
+
+    async function convertItem(item) {
+      if (item.converted && item.converted.dpiX === targetDpi) return;
+
+      let res = window.RecneoExif.writeImageDpi(item.buffer, targetDpi, targetDpi);
+      if (!res) {
+        // Fallback for WebP / HEIC: render to 100% JPEG and write lossless DPI headers
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = item.thumbUrl;
+        });
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0);
+        const jpegBlob = await new Promise(r => c.toBlob(r, 'image/jpeg', 1.0));
+        const jpegBuf = await jpegBlob.arrayBuffer();
+        res = window.RecneoExif.writeImageDpi(jpegBuf, targetDpi, targetDpi);
+        if (res) res.lossless = false;
+      }
+
+      item.converted = res;
+      const verifyBuf = res.bytes.buffer.slice(res.bytes.byteOffset, res.bytes.byteOffset + res.bytes.byteLength);
+      item.postDpi = window.RecneoExif.readImageDpi(verifyBuf);
+    }
+
+    function outputFileName(item) {
+      const base = item.name.replace(/\.[^.]+$/, '');
+      const ext = item.converted ? item.converted.ext : (item.dpiInfo.format === 'PNG' ? 'png' : 'jpg');
+      return `${base}-${targetDpi}dpi.${ext}`;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function downloadSingle(id) {
+      const item = queue.find(x => x.id === id);
+      if (!item) return;
+      await convertItem(item);
+      renderQueue();
+      const blob = new Blob([item.converted.bytes], { type: item.converted.mime });
+      triggerDownload(blob, outputFileName(item));
+      showToast(`Saved ${outputFileName(item)} (${item.postDpi.dpiX} DPI verified).`);
+    }
+
+    async function handlePrimaryAction() {
+      if (!queue.length) return;
+      const btn = document.getElementById('dpi-primary-btn');
+      btn.disabled = true;
+      try {
+        for (const item of queue) {
+          await convertItem(item);
+        }
+        renderQueue();
+
+        if (queue.length === 1) {
+          const item = queue[0];
+          const blob = new Blob([item.converted.bytes], { type: item.converted.mime });
+          triggerDownload(blob, outputFileName(item));
+          showToast(`Converted & verified ${item.postDpi.dpiX} DPI (${item.converted.lossless ? 'lossless' : 'JPEG'}).`);
+        } else {
+          const entries = queue.map(item => ({
+            name: outputFileName(item),
+            bytes: item.converted.bytes
+          }));
+          const zipBlob = window.RecneoExif.createZipBlob(entries);
+          triggerDownload(zipBlob, `recneo-${targetDpi}dpi-${queue.length}-images.zip`);
+          showToast(`Downloaded ${queue.length} verified ${targetDpi} DPI images as ZIP.`);
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function removeItem(id) {
+      const idx = queue.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      URL.revokeObjectURL(queue[idx].thumbUrl);
+      queue.splice(idx, 1);
+      renderQueue();
+    }
+
+    function clearQueue() {
+      for (const item of queue) URL.revokeObjectURL(item.thumbUrl);
+      queue.length = 0;
+      renderQueue();
+    }
+
+    function renderQueue() {
+      const dropzone = document.getElementById('dpi-dropzone');
+      const dropEmpty = document.getElementById('dpi-drop-empty');
+      const dropCompact = document.getElementById('dpi-drop-compact');
+      const queueBar = document.getElementById('dpi-queue-bar');
+      const list = document.getElementById('dpi-list');
+
+      const hasItems = queue.length > 0;
+      dropEmpty.classList.toggle('hidden', hasItems);
+      dropCompact.classList.toggle('hidden', !hasItems);
+      dropzone.classList.toggle('min-h-[340px]', !hasItems);
+      dropzone.classList.toggle('sm:min-h-[400px]', !hasItems);
+      dropzone.classList.toggle('p-8', !hasItems);
+      dropzone.classList.toggle('px-5', hasItems);
+      dropzone.classList.toggle('py-4', hasItems);
+
+      queueBar.classList.toggle('hidden', !hasItems);
+      list.classList.toggle('hidden', !hasItems);
+
+      if (!hasItems) {
+        list.innerHTML = '';
+        return;
+      }
+
+      document.getElementById('dpi-count').textContent = `${queue.length} image${queue.length > 1 ? 's' : ''}`;
+      document.getElementById('dpi-primary-label').textContent = queue.length === 1
+        ? `Convert to ${targetDpi} DPI & Download`
+        : `Convert All to ${targetDpi} DPI (ZIP)`;
+
+      const allConverted = queue.every(i => i.converted && i.postDpi && i.postDpi.dpiX === targetDpi);
+      const verifiedEl = document.getElementById('dpi-verified-badge');
+      if (allConverted) {
+        verifiedEl.textContent = `✓ All verified ${targetDpi} DPI`;
+        verifiedEl.classList.remove('hidden');
+      } else {
+        verifiedEl.classList.add('hidden');
+      }
+
+      list.innerHTML = queue.map(item => {
+        const curDpiLabel = item.dpiInfo.dpiX
+          ? `${item.dpiInfo.dpiX} DPI`
+          : 'Not set (72)';
+        const isDone = Boolean(item.converted && item.postDpi);
+        const dimText = item.width && item.height ? `${item.width} × ${item.height} px` : '—';
+        const curPrint = formatPrintSize(item.width, item.height, item.dpiInfo.effectiveDpiX, printUnit);
+        const newPrint = formatPrintSize(item.width, item.height, targetDpi, printUnit);
+        const fmtBadge = item.dpiInfo.losslessDpiSupported
+          ? `${item.dpiInfo.format} · Lossless`
+          : `${item.dpiInfo.format} → JPEG`;
+        const targetsInfo = isDone && item.converted.updatedTargets
+          ? item.converted.updatedTargets.join(' + ')
+          : formatDpiSources(item.dpiInfo);
+
+        return `
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="flex items-start gap-3.5 flex-1 min-w-0">
+              <img src="${item.thumbUrl}" alt="${escapeHtml(item.name)}" class="w-14 h-14 object-cover bg-stoneBg border border-hairline shrink-0" />
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[13px] font-normal text-ink truncate max-w-[260px] sm:max-w-[340px]" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 bg-stoneBg border border-hairline text-muted">${escapeHtml(fmtBadge)}</span>
+                  <span class="text-[11px] font-mono text-muted">${formatBytes(item.size)}</span>
+                </div>
+
+                <!-- DPI Transition + Pixel Readout -->
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-mono">
+                  <span class="text-muted">${curDpiLabel}</span>
+                  <span class="text-muted">→</span>
+                  <span class="${isDone ? 'text-emerald-700 font-medium' : 'text-ink font-medium'}">${isDone ? `✓ ${item.postDpi.dpiX} DPI` : `${targetDpi} DPI`}</span>
+                  <span class="text-hairline">|</span>
+                  <span class="text-muted">${dimText}</span>
+                </div>
+
+                <!-- Live Physical Print Size -->
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-muted">
+                  <span>Print @ ${targetDpi} DPI: <strong class="font-normal text-ink">${newPrint}</strong></span>
+                  <span class="hidden sm:inline text-hairline">·</span>
+                  <span class="hidden sm:inline">Was: ${curPrint}</span>
+                  <span class="text-hairline">·</span>
+                  <span>${escapeHtml(targetsInfo)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 shrink-0">
+              <button type="button" onclick="downloadSingle(${item.id})" class="px-3.5 py-2 border border-ink bg-white text-ink hover:bg-ink hover:text-white text-[12px] font-mono transition-colors">
+                ${isDone ? 'Download Again' : `Save ${targetDpi} DPI`}
+              </button>
+              <button type="button" onclick="removeItem(${item.id})" class="p-2 text-muted hover:text-red-700 transition-colors" aria-label="Remove ${escapeHtml(item.name)}" title="Remove">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Clipboard Paste Support (Cmd+V / Ctrl+V)
+    document.addEventListener('paste', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      const pasted = [];
+      for (const it of items) {
+        if (it.type && it.type.startsWith('image/')) {
+          const f = it.getAsFile();
+          if (f) pasted.push(f);
+        }
+      }
+      if (pasted.length) {
+        e.preventDefault();
+        handleFiles(pasted);
+      }
+    });
+
+    // Init
+    updateControlStyles();
+  </script>
+</body>
+</html>
