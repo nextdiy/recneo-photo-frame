@@ -47,6 +47,11 @@
 - [사진 합치기 · 이미지 이어붙이기](https://recneo.com/ko/combine-photos): 최대 20장의 사진·이미지를 가로 나란히, 세로 이어붙이기, 2~4열 그리드 콜라주로 병합. 자르기 없음 자동 정렬, 흰 여백·투명 배경(PNG/WebP), 개별 회전·반전·드래그 순서 변경, EXIF 자동 제거 지원.
 - [이미지 분할 · 사진 3분할/9분할](https://recneo.com/ko/split-image): 한 장의 사진을 3×3(9분할)·2×2(4분할)·1×3(3분할)·2분할 및 인스타그램 파노라마 캐러셀(4:5·3:4·1:1)로 고화질 분할. 드래그 구도 조정, 인스타 역순 번호, ZIP 일괄 및 개별 저장, EXIF 자동 제거 지원.
 
+## Indonesian & Portuguese Tools (Bahasa Indonesia / Português)
+
+- [Grid IG & Potong Foto Instagram Online (Bahasa Indonesia)](https://recneo.com/id/split-image): Instagram grid maker dan alat potong foto untuk feed IG 3×3, 2×2, 1×3, 1×2, atau carousel panorama 2–6 slide (4:5, 3:4, 1:1, 9:16) secara lokal di browser dengan ekspor ZIP penuh, urutan balik profil IG, dan penghapusan EXIF otomatis.
+- [Dividir Imagem Online & Instagram Grid Maker (Português — Brasil)](https://recneo.com/pt/split-image): Instagram grid maker grátis para dividir imagem online em grade 3×3 (mosaico), 2×2, 1×3 ou carrossel contínuo de 2 a 6 slides (4:5, 3:4, 1:1, 9:16) 100% no navegador, com ordem invertida para perfil IG, download em ZIP ou individual e remoção de EXIF.
+
 ## Key Differentiators
 
 - **100% Client-Side Privacy**: Every image is processed strictly inside the user's web browser—photos are never uploaded to any server.

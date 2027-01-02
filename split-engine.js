@@ -433,12 +433,112 @@
     });
   }
 
+  /**
+   * Generates a crisp minimalist 1800x1800 architectural sunset scene locally on Canvas for 3x3 Grid demos.
+   */
+  async function createDemoGrid() {
+    const W = 1800;
+    const H = 1800;
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const ctx = c.getContext('2d');
+
+    const sky = ctx.createLinearGradient(0, 0, W, H * 0.65);
+    sky.addColorStop(0, '#2C3E50');
+    sky.addColorStop(0.45, '#8A6F63');
+    sky.addColorStop(0.82, '#E0A878');
+    sky.addColorStop(1, '#F3D2A2');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(1220, 620, 24, 1220, 620, 460);
+    glow.addColorStop(0, 'rgba(255, 245, 224, 0.95)');
+    glow.addColorStop(0.35, 'rgba(248, 198, 138, 0.45)');
+    glow.addColorStop(1, 'rgba(248, 198, 138, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = '#FFF7E8';
+    ctx.beginPath();
+    ctx.arc(1220, 620, 92, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#4B4A58';
+    ctx.beginPath();
+    ctx.moveTo(0, 1020);
+    ctx.lineTo(340, 760);
+    ctx.lineTo(680, 940);
+    ctx.lineTo(1060, 720);
+    ctx.lineTo(1460, 960);
+    ctx.lineTo(W, 840);
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#2B2F3B';
+    ctx.beginPath();
+    ctx.moveTo(0, 1140);
+    ctx.lineTo(440, 950);
+    ctx.lineTo(900, 1110);
+    ctx.lineTo(1360, 930);
+    ctx.lineTo(W, 1070);
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.fill();
+
+    const water = ctx.createLinearGradient(0, 1140, 0, H);
+    water.addColorStop(0, '#3C3946');
+    water.addColorStop(0.42, '#594C52');
+    water.addColorStop(1, '#1A1E26');
+    ctx.fillStyle = water;
+    ctx.fillRect(0, 1140, W, H - 1140);
+
+    ctx.fillStyle = 'rgba(255, 228, 184, 0.45)';
+    for (let i = 0; i < 20; i++) {
+      const y = 1170 + i * 24;
+      const w = Math.max(36, 260 - i * 11);
+      ctx.fillRect(1220 - w / 2 + ((i % 3) - 1) * 16, y, w, 5);
+    }
+
+    ctx.fillStyle = '#14171D';
+    ctx.fillRect(0, 1280, 740, 26);
+    for (let x = 70; x < 720; x += 120) {
+      ctx.fillRect(x, 1306, 18, 494);
+    }
+    ctx.fillRect(676, 1060, 42, 220);
+    ctx.fillStyle = '#FFF3D6';
+    ctx.fillRect(686, 1080, 22, 22);
+
+    const imgData = ctx.getImageData(0, 0, W, H);
+    const d = imgData.data;
+    let seed = 20270102;
+    for (let i = 0; i < d.length; i += 4) {
+      seed = (seed * 1664525 + 1013904223) | 0;
+      const n = ((seed >>> 24) & 31) - 16;
+      d[i] = clamp(d[i] + n * 0.4, 0, 255);
+      d[i + 1] = clamp(d[i + 1] + n * 0.4, 0, 255);
+      d[i + 2] = clamp(d[i + 2] + n * 0.4, 0, 255);
+    }
+    ctx.putImageData(imgData, 0, 0);
+
+    return new Promise((resolve, reject) => {
+      c.toBlob(b => {
+        if (!b) return reject(new Error('Demo grid image generation failed'));
+        resolve(new File([b], 'coastal-grid-demo.jpg', { type: 'image/jpeg' }));
+      }, 'image/jpeg', 0.94);
+    });
+  }
+
   global.RecneoSplit = {
     computeSplit,
     renderPreview,
     exportTile,
     generateTilePreviews,
     exportAllAsZip,
+    createDemoGrid,
     createDemoPanorama
   };
 })(window);

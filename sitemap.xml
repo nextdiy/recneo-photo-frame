@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://recneo.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/" />
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://recneo.com/photo-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/photo-frame" />
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://recneo.com/white-border</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/white-border" />
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://recneo.com/exif-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/exif-frame" />
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://recneo.com/film-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/film-frame" />
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://recneo.com/combine-photos</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/combine-photos" />
@@ -63,17 +63,19 @@
   </url>
   <url>
     <loc>https://recneo.com/split-image</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/split-image" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://recneo.com/ja/split-image" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://recneo.com/ko/split-image" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://recneo.com/id/split-image" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://recneo.com/pt/split-image" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recneo.com/split-image" />
   </url>
   <url>
     <loc>https://recneo.com/remove-exif</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/remove-exif" />
@@ -83,7 +85,7 @@
   </url>
   <url>
     <loc>https://recneo.com/remove-gps</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/remove-gps" />
@@ -93,7 +95,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ai-metadata-remover</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/ai-metadata-remover" />
@@ -103,7 +105,7 @@
   </url>
   <url>
     <loc>https://recneo.com/exif-editor</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/exif-editor" />
@@ -113,7 +115,7 @@
   </url>
   <url>
     <loc>https://recneo.com/redact-image</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/redact-image" />
@@ -123,7 +125,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/" />
@@ -133,7 +135,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/photo-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/photo-frame" />
@@ -143,7 +145,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/white-border</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/white-border" />
@@ -153,7 +155,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/exif-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/exif-frame" />
@@ -163,7 +165,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/film-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/film-frame" />
@@ -173,7 +175,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/combine-photos</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/combine-photos" />
@@ -183,17 +185,19 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/split-image</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/split-image" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://recneo.com/ja/split-image" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://recneo.com/ko/split-image" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://recneo.com/id/split-image" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://recneo.com/pt/split-image" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recneo.com/split-image" />
   </url>
   <url>
     <loc>https://recneo.com/ja/remove-exif</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/remove-exif" />
@@ -203,7 +207,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/remove-gps</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/remove-gps" />
@@ -213,7 +217,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/ai-metadata-remover</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/ai-metadata-remover" />
@@ -223,7 +227,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/exif-editor</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/exif-editor" />
@@ -233,7 +237,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ja/redact-image</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/redact-image" />
@@ -243,7 +247,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/" />
@@ -253,7 +257,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/photo-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/photo-frame" />
@@ -263,7 +267,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/white-border</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/white-border" />
@@ -273,7 +277,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/exif-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/exif-frame" />
@@ -283,7 +287,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/film-frame</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/film-frame" />
@@ -293,7 +297,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/combine-photos</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/combine-photos" />
@@ -303,17 +307,19 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/split-image</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/split-image" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://recneo.com/ja/split-image" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://recneo.com/ko/split-image" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://recneo.com/id/split-image" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://recneo.com/pt/split-image" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recneo.com/split-image" />
   </url>
   <url>
     <loc>https://recneo.com/ko/remove-exif</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/remove-exif" />
@@ -323,7 +329,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/remove-gps</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/remove-gps" />
@@ -333,7 +339,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/ai-metadata-remover</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/ai-metadata-remover" />
@@ -343,7 +349,7 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/exif-editor</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/exif-editor" />
@@ -353,12 +359,36 @@
   </url>
   <url>
     <loc>https://recneo.com/ko/redact-image</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/redact-image" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://recneo.com/ja/redact-image" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://recneo.com/ko/redact-image" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recneo.com/redact-image" />
+  </url>
+  <url>
+    <loc>https://recneo.com/id/split-image</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/split-image" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recneo.com/ja/split-image" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recneo.com/ko/split-image" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://recneo.com/id/split-image" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://recneo.com/pt/split-image" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recneo.com/split-image" />
+  </url>
+  <url>
+    <loc>https://recneo.com/pt/split-image</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recneo.com/split-image" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recneo.com/ja/split-image" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recneo.com/ko/split-image" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://recneo.com/id/split-image" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://recneo.com/pt/split-image" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recneo.com/split-image" />
   </url>
 </urlset>

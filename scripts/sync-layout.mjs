@@ -17,7 +17,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CHECK_ONLY = process.argv.includes('--check');
 const SITE_ORIGIN = 'https://recneo.com';
-const LASTMOD = '2026-12-29';
+const LASTMOD = '2027-01-02';
+const LOCALE_ORDER = ['en', 'ja', 'ko', 'id', 'pt'];
 
 const PAGES = [
   { slug: 'index',               route: '/',                    priority: '1.0', group: 'home' },
@@ -146,14 +147,96 @@ const LOCALES = {
       { slug: 'split-image',    short: '사진 분할' },
     ],
   },
+  id: {
+    prefix: '/id',
+    onlyPages: ['split-image'],
+    homeHref: '/',
+    homeLabel: 'Beranda',
+    menuAria: 'Menu',
+    primaryAria: 'Navigasi Utama',
+    tagline: 'Buat setiap frame jadi milikmu. Alat foto lokal di browser tanpa unggah ke server.',
+    localBadge: '100% Lokal di Browser · Tanpa Unggah',
+    friendTitle: 'BoxFrame — Bingkai Kayu Pajangan CD & Album',
+    nav: {
+      frameGroup: 'Bingkai Foto',
+      combine: 'Gabung Foto',
+      split: 'Potong Grid',
+      privacyGroup: 'EXIF & Privasi',
+    },
+    footerCols: {
+      studio: 'Studio Foto',
+      privacy: 'EXIF & Privasi',
+    },
+    frameItems: [
+      { slug: 'photo-frame',  title: 'Semua Bingkai Foto',           short: 'Bingkai Foto',      desc: 'Bingkai putih, galeri mat, EXIF, film 35mm & kaca buram' },
+      { slug: 'white-border', title: 'Bingkai Putih Instagram',      short: 'Bingkai Putih IG',  desc: 'Tambah margin 3:4, 4:5, atau 1:1 tanpa memotong foto' },
+      { slug: 'exif-frame',   title: 'Bingkai EXIF Kamera',          short: 'Bingkai EXIF',      desc: 'Tampilkan model kamera, focal length, bukaan & ISO' },
+      { slug: 'film-frame',   title: 'Bingkai Film 35mm',            short: 'Bingkai Film 35mm', desc: 'Tepi klise analog klasik dengan nomor frame' },
+    ],
+    privacyItems: [
+      { slug: 'remove-exif',         title: 'Hapus EXIF (Batch)',           short: 'Hapus EXIF',           desc: 'Hapus GPS, info kamera & metadata tanpa turun kualitas' },
+      { slug: 'remove-gps',          title: 'Hapus Lokasi & GPS',           short: 'Hapus GPS',            desc: 'Bersihkan koordinat GPS sambil menjaga EXIF kamera' },
+      { slug: 'ai-metadata-remover', title: 'Hapus Metadata AI & C2PA',     short: 'Hapus Metadata AI',    desc: 'Bersihkan C2PA, label AI Instagram, prompt PNG & NAI' },
+      { slug: 'exif-editor',         title: 'Viewer & Editor EXIF',         short: 'Editor EXIF',          desc: 'Cek dan edit tag kamera, lensa, tanggal & GPS lokal' },
+      { slug: 'redact-image',        title: 'Sensor & Blur Gambar',         short: 'Sensor Gambar',        desc: 'Tutup teks sensitif, wajah & plat nomor di screenshot' },
+    ],
+    mobileExtra: [
+      { slug: 'combine-photos', short: 'Gabung Foto' },
+      { slug: 'split-image',    short: 'Potong Grid' },
+    ],
+  },
+  pt: {
+    prefix: '/pt',
+    onlyPages: ['split-image'],
+    homeHref: '/',
+    homeLabel: 'Início',
+    menuAria: 'Menu',
+    primaryAria: 'Navegação Principal',
+    tagline: 'Deixe cada foto com a sua cara. Ferramentas de fotografia 100% locais no navegador.',
+    localBadge: '100% Local no Navegador · Sem Upload',
+    friendTitle: 'BoxFrame — Molduras de Madeira para CDs e Álbuns',
+    nav: {
+      frameGroup: 'Molduras',
+      combine: 'Juntar Fotos',
+      split: 'Dividir Imagem',
+      privacyGroup: 'EXIF e Privacidade',
+    },
+    footerCols: {
+      studio: 'Estúdio de Fotos',
+      privacy: 'EXIF e Privacidade',
+    },
+    frameItems: [
+      { slug: 'photo-frame',  title: 'Todas as Molduras',             short: 'Moldura para Foto', desc: 'Borda branca, galeria, EXIF, filme 35mm e vidro fosco' },
+      { slug: 'white-border', title: 'Borda Branca para Instagram',   short: 'Borda Branca IG',   desc: 'Ajuste para 3:4, 4:5 ou 1:1 sem cortar a foto' },
+      { slug: 'exif-frame',   title: 'Moldura com EXIF da Câmera',    short: 'Moldura EXIF',      desc: 'Imprima câmera, distância focal, abertura e ISO' },
+      { slug: 'film-frame',   title: 'Moldura de Filme 35mm',         short: 'Moldura Filme 35mm', desc: 'Borda analógica clássica com numeração de quadro' },
+    ],
+    privacyItems: [
+      { slug: 'remove-exif',         title: 'Remover EXIF (Em Lote)',       short: 'Remover EXIF',        desc: 'Apague GPS, câmera e metadados sem perder qualidade' },
+      { slug: 'remove-gps',          title: 'Remover Localização e GPS',    short: 'Remover GPS',         desc: 'Limpe coordenadas GPS mantendo os dados da câmera' },
+      { slug: 'ai-metadata-remover', title: 'Remover Metadados IA e C2PA',  short: 'Remover Metadados IA', desc: 'Limpe C2PA, selo IA do Instagram, prompts PNG e NAI' },
+      { slug: 'exif-editor',         title: 'Visualizar e Editar EXIF',     short: 'Editor EXIF',         desc: 'Veja e edite tags de câmera, lente, data e GPS' },
+      { slug: 'redact-image',        title: 'Censurar e Borrar Imagem',     short: 'Censurar Imagem',     desc: 'Oculte textos sensíveis, rostos e placas em prints' },
+    ],
+    mobileExtra: [
+      { slug: 'combine-photos', short: 'Juntar Fotos' },
+      { slug: 'split-image',    short: 'Dividir Imagem' },
+    ],
+  },
 };
+
+function localeHasPage(locale, slug) {
+  const only = LOCALES[locale].onlyPages;
+  return !only || only.includes(slug);
+}
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function pageUrl(locale, slug) {
-  const prefix = LOCALES[locale].prefix;
+  const targetLocale = localeHasPage(locale, slug) ? locale : 'en';
+  const prefix = LOCALES[targetLocale].prefix;
   if (slug === 'index') return prefix ? `${prefix}/` : '/';
   return `${prefix}/${slug}`;
 }
@@ -163,7 +246,9 @@ function renderLangLinks(currentLocale, slug, separator = false) {
     { code: 'en', label: 'EN' },
     { code: 'ja', label: '日本語' },
     { code: 'ko', label: '한국어' },
-  ];
+    { code: 'id', label: 'Indonesia' },
+    { code: 'pt', label: 'Português' },
+  ].filter(({ code }) => localeHasPage(code, slug));
   return langs.map(({ code, label }) => {
     if (code === currentLocale) return `<span class="text-ink">${label}</span>`;
     return `<a href="${pageUrl(code, slug)}" hreflang="${code}" class="hover:text-ink transition-colors">${label}</a>`;
@@ -253,7 +338,7 @@ ${cfg.mobileExtra.map(i => mobileLink(i.slug, i.short)).join('\n')}
           <div class="text-[10px] font-mono uppercase tracking-widest text-muted pb-1">${esc(cfg.footerCols.privacy)}</div>
 ${cfg.privacyItems.map(i => mobileLink(i.slug, i.short)).join('\n')}
         </div>
-        <div class="pt-3 border-t border-hairline flex items-center gap-4 text-[12px] font-mono text-muted">
+        <div class="pt-3 border-t border-hairline flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] font-mono text-muted">
           ${renderLangLinks(locale, page.slug)}
         </div>
       </div>
@@ -305,7 +390,7 @@ ${privacyLinks.map(liHtml).join('\n')}
       </div>
       <div class="pt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted">
         ${copyrightHtml}
-        <div class="flex items-center gap-4 font-mono text-[11px]">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px]">
           <span>${esc(cfg.localBadge)}</span>
           <span class="text-hairline">|</span>
           ${renderLangLinks(locale, page.slug)}
@@ -318,20 +403,21 @@ ${privacyLinks.map(liHtml).join('\n')}
 
 function renderSitemap() {
   const entries = [];
-  for (const locale of ['en', 'ja', 'ko']) {
+  for (const locale of LOCALE_ORDER) {
     for (const page of PAGES) {
+      if (!localeHasPage(locale, page.slug)) continue;
+      const availableLocales = LOCALE_ORDER.filter(l => localeHasPage(l, page.slug));
       const enUrl = `${SITE_ORIGIN}${pageUrl('en', page.slug)}`;
-      const jaUrl = `${SITE_ORIGIN}${pageUrl('ja', page.slug)}`;
-      const koUrl = `${SITE_ORIGIN}${pageUrl('ko', page.slug)}`;
-      const loc = locale === 'en' ? enUrl : (locale === 'ja' ? jaUrl : koUrl);
+      const loc = `${SITE_ORIGIN}${pageUrl(locale, page.slug)}`;
+      const altLinks = availableLocales
+        .map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_ORIGIN}${pageUrl(l, page.slug)}" />`)
+        .join('\n');
       entries.push(`  <url>
     <loc>${loc}</loc>
     <lastmod>${LASTMOD}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${page.priority}</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />
-    <xhtml:link rel="alternate" hreflang="ja" href="${jaUrl}" />
-    <xhtml:link rel="alternate" hreflang="ko" href="${koUrl}" />
+${altLinks}
     <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />
   </url>`);
     }
@@ -387,8 +473,9 @@ let changedCount = 0;
 let totalPages = 0;
 const outOfSync = [];
 
-for (const locale of ['en', 'ja', 'ko']) {
+for (const locale of LOCALE_ORDER) {
   for (const page of PAGES) {
+    if (!localeHasPage(locale, page.slug)) continue;
     totalPages++;
     const res = syncFile(locale, page);
     if (res.changed) {

@@ -11,6 +11,8 @@
   <link rel="alternate" hreflang="en" href="https://recneo.com/split-image" />
   <link rel="alternate" hreflang="ja" href="https://recneo.com/ja/split-image" />
   <link rel="alternate" hreflang="ko" href="https://recneo.com/ko/split-image" />
+  <link rel="alternate" hreflang="id" href="https://recneo.com/id/split-image" />
+  <link rel="alternate" hreflang="pt" href="https://recneo.com/pt/split-image" />
   <link rel="alternate" hreflang="x-default" href="https://recneo.com/split-image" />
 
   <!-- Open Graph / Social Sharing -->
@@ -309,10 +311,12 @@
           <a href="/ko/exif-editor" class="py-1.5 text-left text-muted hover:text-ink">EXIF 확인·편집</a>
           <a href="/ko/redact-image" class="py-1.5 text-left text-muted hover:text-ink">사진 모자이크</a>
         </div>
-        <div class="pt-3 border-t border-hairline flex items-center gap-4 text-[12px] font-mono text-muted">
+        <div class="pt-3 border-t border-hairline flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] font-mono text-muted">
           <a href="/split-image" hreflang="en" class="hover:text-ink transition-colors">EN</a>
           <a href="/ja/split-image" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
           <span class="text-ink">한국어</span>
+          <a href="/id/split-image" hreflang="id" class="hover:text-ink transition-colors">Indonesia</a>
+          <a href="/pt/split-image" hreflang="pt" class="hover:text-ink transition-colors">Português</a>
         </div>
       </div>
     </div>
@@ -369,9 +373,9 @@
             <!-- Top Status Bar -->
             <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
               <div class="flex items-center gap-2.5">
-                <span id="sp-tile-summary" class="text-ink">3분할</span>
+                <span id="sp-tile-summary" class="text-ink">9분할</span>
                 <span class="text-hairline">·</span>
-                <span id="sp-mode-summary" class="text-muted">IG 캐러셀 (4:5)</span>
+                <span id="sp-mode-summary" class="text-muted">3×3 그리드</span>
               </div>
               <span id="sp-pan-hint" class="hidden text-muted">이미지를 드래그해 자르기 위치 조정</span>
             </div>
@@ -415,7 +419,7 @@
             <div class="pt-1 space-y-2">
               <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-muted">
                 <span>분할 조각 (원하는 조각을 클릭해 개별 저장)</span>
-                <span id="sp-strip-order">순서: 1 → 3</span>
+                <span id="sp-strip-order">순서: 1 → 9</span>
               </div>
               <div id="sp-tile-strip" class="flex items-center gap-2.5 overflow-x-auto pb-1"></div>
             </div>
@@ -439,13 +443,13 @@
             <div class="space-y-3">
               <div class="text-[11px] font-mono uppercase tracking-widest text-muted">분할 모드</div>
               <div class="grid grid-cols-2 gap-1.5 text-[12px]">
-                <button type="button" data-mode="carousel" onclick="setMode('carousel')" class="sp-mode-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">IG 캐러셀</button>
                 <button type="button" data-mode="grid" onclick="setMode('grid')" class="sp-mode-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">그리드 분할</button>
+                <button type="button" data-mode="carousel" onclick="setMode('carousel')" class="sp-mode-btn py-2 px-1 border text-center whitespace-nowrap transition-colors">IG 캐러셀</button>
               </div>
             </div>
 
             <!-- Carousel Controls -->
-            <div id="sp-carousel-controls" class="space-y-4">
+            <div id="sp-carousel-controls" class="hidden space-y-4">
               <div class="space-y-2.5">
                 <div class="text-[11px] font-mono uppercase tracking-widest text-muted">슬라이드 장수</div>
                 <div class="grid grid-cols-5 gap-1.5 text-[12px] font-mono">
@@ -469,7 +473,7 @@
             </div>
 
             <!-- Grid Controls -->
-            <div id="sp-grid-controls" class="hidden space-y-4">
+            <div id="sp-grid-controls" class="space-y-4">
               <div class="space-y-2.5">
                 <div class="text-[11px] font-mono uppercase tracking-widest text-muted">프리셋</div>
                 <div class="grid grid-cols-5 gap-1.5 text-[11px] font-mono">
@@ -573,7 +577,7 @@
                 disabled
                 class="flex-1 py-3.5 bg-ink text-white text-[13px] tracking-wide hover:bg-neutral-800 disabled:opacity-35 transition-colors flex items-center justify-center gap-2">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
-                <span id="sp-download-label">ZIP 일괄 저장 (3)</span>
+                <span id="sp-download-label">ZIP 일괄 저장 (9)</span>
               </button>
             </div>
           </div>
@@ -589,7 +593,7 @@
             <h2 class="text-[11px] font-mono uppercase tracking-widest text-muted">사용 방법</h2>
             <ol class="space-y-2.5 text-[14px] font-light text-ink leading-relaxed">
               <li>01 — 분할할 사진이나 이미지를 끌어다 놓으세요 (Cmd+V / Ctrl+V 붙여넣기 지원).</li>
-              <li>02 — IG 캐러셀(2~6장) 또는 그리드(3×3·2×2·1×3·1×2 등)를 선택하고 드래그해 구도를 맞춥니다.</li>
+              <li>02 — 그리드(3×3·2×2·1×3·1×2 등) 또는 IG 캐러셀(2~6장)을 선택하고 드래그해 구도를 맞춥니다.</li>
               <li>03 — ZIP으로 모든 조각을 한 번에 저장하거나 아래 미리보기에서 원하는 조각만 개별로 받으세요.</li>
             </ol>
           </div>
@@ -701,12 +705,14 @@
           <span class="text-hairline">·</span>
           <a href="https://www.boxframe.cn/en/" target="_blank" rel="noopener" title="BoxFrame — CD·앨범 원목 디스플레이 액자" class="hover:text-ink transition-colors">BoxFrame</a>
         </div>
-        <div class="flex items-center gap-4 font-mono text-[11px]">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px]">
           <span>100% 브라우저 로컬 처리 · 서버 업로드 없음</span>
           <span class="text-hairline">|</span>
           <a href="/split-image" hreflang="en" class="hover:text-ink transition-colors">EN</a>
           <a href="/ja/split-image" hreflang="ja" class="hover:text-ink transition-colors">日本語</a>
           <span class="text-ink">한국어</span>
+          <a href="/id/split-image" hreflang="id" class="hover:text-ink transition-colors">Indonesia</a>
+          <a href="/pt/split-image" hreflang="pt" class="hover:text-ink transition-colors">Português</a>
         </div>
       </div>
     </div>
@@ -722,7 +728,7 @@
       img: null,
       imgUrl: null,
       fileName: '',
-      mode: 'carousel',
+      mode: 'grid',
       slides: 3,
       carouselRatio: '4:5',
       rows: 3,
@@ -839,9 +845,12 @@
 
     async function loadDemoPanorama() {
       try {
-        const file = await window.RecneoSplit.createDemoPanorama();
+        const isGrid = state.mode === 'grid';
+        const file = isGrid && window.RecneoSplit.createDemoGrid
+          ? await window.RecneoSplit.createDemoGrid()
+          : await window.RecneoSplit.createDemoPanorama();
         loadImageFile(file);
-        showToast('샘플 파노라마 이미지를 불러왔습니다.');
+        showToast(isGrid ? '샘플 이미지를 불러왔습니다.' : '샘플 파노라마 이미지를 불러왔습니다.');
       } catch (_) {
         showToast('샘플 이미지를 생성할 수 없습니다.');
       }
